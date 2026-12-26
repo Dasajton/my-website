@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             <p>
               David Sajitz
               <br />
-              E-Mail: davidsajitz@gmail.de
+              E-Mail: davidsajitz@gmail.com
             </p>
           </section>
 
