@@ -13,7 +13,7 @@ export const socialLinks = [
   },
   {
     name: "E-Mail",
-    href: "mailto:davidsajitz@gmail.de",
+    href: "mailto:davidsajitz@gmail.com",
     icon: Mail,
   },
 ] as const;

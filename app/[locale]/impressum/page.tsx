@@ -52,7 +52,7 @@ export default function ImpressumPage() {
               {locale === "de" ? "Kontakt" : "Contact"}
             </h2>
             <p>
-              E-Mail: davidsajitz@gmail.de
+              E-Mail: davidsajitz@gmail.com
             </p>
           </section>
 
