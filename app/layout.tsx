@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, National_Park } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { getLocale } from "next-intl/server";
 import { MotionProvider } from "@/components/shared/motion-provider";
 import Script from "next/script";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nationalPark = National_Park({
+  variable: "--font-national-park",
   subsets: ["latin"],
+  // Next has no metrics for this font, so name the fallback ourselves.
+  adjustFontFallback: false,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 const geistMono = Geist_Mono({
@@ -19,11 +22,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://davidsajitz.de"),
   title: {
-    default: "David Sajitz — Webentwickler & Softwareentwickler",
+    default: "David Sajitz, Fullstack-Entwickler",
     template: "%s | David Sajitz",
   },
   description:
-    "Persönliche Website von David Sajitz. Fullstack-Entwickler für Websites, Web-Apps und mehr.",
+    "Web-Apps, gebaut und betrieben von David Sajitz: von der Datenbank bis zum eigenen Server.",
   openGraph: {
     type: "website",
     siteName: "David Sajitz",
@@ -43,10 +46,14 @@ export default async function RootLayout({
   const locale = await getLocale();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    // The font variables must sit on <html>: Tailwind sets the font there, and a
+    // variable defined further down on <body> would not exist yet.
+    <html
+      lang={locale}
+      className={`${nationalPark.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
           <Script
             async

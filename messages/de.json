@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "David Sajitz — Webentwickler & Softwareentwickler",
-    "description": "Persönliche Website von David Sajitz. Fullstack-Entwickler für Websites, Web-Apps und mehr."
+    "title": "David Sajitz, Fullstack-Entwickler",
+    "description": "Web-Apps, gebaut und betrieben von David Sajitz: von der Datenbank bis zum eigenen Server."
   },
   "nav": {
     "home": "Start",
@@ -11,11 +11,29 @@
     "open_menu": "Menü öffnen"
   },
   "hero": {
-    "greeting": "Hallo, ich bin",
-    "name": "David Sajitz",
-    "tagline": "Fullstack-Entwickler mit Leidenschaft für moderne Webtechnologien",
-    "cta_projects": "Meine Projekte",
-    "cta_contact": "Kontakt aufnehmen"
+    "title": "Ich baue <nb>Web-Apps</nb> und betreibe sie danach auch selbst.",
+    "intro": "Ich bin David Sajitz, Fullstack-Entwickler. Bei mir endet ein Projekt nicht mit dem letzten Commit: Ich richte auch den Server ein, auf dem es läuft. Diese Seite ist ein Beispiel dafür.",
+    "cta_mail": "Mail schreiben",
+    "cta_projects": "Projekte ansehen"
+  },
+  "rack": {
+    "title": "Projekte",
+    "tech": "Gebaut mit",
+    "screen_missing": "Screenshot fehlt noch",
+    "steps": "Der Weg einer Änderung"
+  },
+  "help": {
+    "title": "Wobei ich helfen kann",
+    "apps_title": "Web-Apps",
+    "apps_text": "Vom Datenmodell bis zur Oberfläche, meist mit TypeScript, Next.js und PostgreSQL. Wenn es passt, auch installierbar auf dem Handy.",
+    "automation_title": "Automatisierung",
+    "automation_text": "Wenn du Daten regelmäßig von einem Programm ins nächste kopierst, übernimmt das ein Workflow in n8n.",
+    "hosting_title": "Hosting und Betrieb",
+    "hosting_text": "Ich richte Linux-Server mit Docker und Traefik ein, damit neue Versionen von selbst online gehen."
+  },
+  "home_contact": {
+    "title": "Was soll bei dir laufen?",
+    "text": "Schreib mir kurz, was du vorhast. Ein paar Sätze reichen für den Anfang."
   },
   "about": {
     "title": "Über mich",

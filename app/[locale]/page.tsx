@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { CableStage } from "@/components/home/cable-stage";
+import { Help, HomeContact } from "@/components/home/help";
 import { Hero } from "@/components/home/hero";
+import { Rack } from "@/components/home/rack";
 
 export async function generateMetadata({
   params,
@@ -9,7 +12,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata" });
   return {
-    title: t("title"),
+    // "absolute" skips the "| David Sajitz" suffix from the root layout.
+    title: { absolute: t("title") },
     description: t("description"),
     alternates: {
       canonical: `/${locale}`,
@@ -47,7 +51,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
+      <CableStage>
+        <Hero />
+        <Rack />
+      </CableStage>
+      <Help />
+      <HomeContact />
     </>
   );
 }

@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "David Sajitz — Web Developer & Software Developer",
-    "description": "Personal website of David Sajitz. Fullstack developer for websites, web apps and more."
+    "title": "David Sajitz, full-stack developer",
+    "description": "Web apps built and operated by David Sajitz, from the database to a self-managed server."
   },
   "nav": {
     "home": "Home",
@@ -11,11 +11,29 @@
     "open_menu": "Open menu"
   },
   "hero": {
-    "greeting": "Hi, I'm",
-    "name": "David Sajitz",
-    "tagline": "Fullstack developer with a passion for modern web technologies",
-    "cta_projects": "My Projects",
-    "cta_contact": "Get in Touch"
+    "title": "I build <nb>web apps</nb>, and then I run them myself.",
+    "intro": "I'm David Sajitz, a full-stack developer. My projects don't end with the last commit: I also set up the server they run on. This site is one example.",
+    "cta_mail": "Send an email",
+    "cta_projects": "See the projects"
+  },
+  "rack": {
+    "title": "Projects",
+    "tech": "Built with",
+    "screen_missing": "Screenshot to follow",
+    "steps": "How a change goes live"
+  },
+  "help": {
+    "title": "What I can help with",
+    "apps_title": "Web apps",
+    "apps_text": "From the data model to the interface, mostly with TypeScript, Next.js and PostgreSQL. Installable on a phone where that makes sense.",
+    "automation_title": "Automation",
+    "automation_text": "If you keep copying data from one program to the next, an n8n workflow can do it for you.",
+    "hosting_title": "Hosting and operations",
+    "hosting_text": "I set up Linux servers with Docker and Traefik, so new versions go live on their own."
+  },
+  "home_contact": {
+    "title": "What do you want to get running?",
+    "text": "Tell me briefly what you have in mind. A few sentences are enough to start."
   },
   "about": {
     "title": "About Me",

@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border/50">
-      <div className="mx-auto max-w-5xl px-6 py-8">
+      <div className="mx-auto max-w-6xl px-6 py-8">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
           <SocialLinks />
 
