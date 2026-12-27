@@ -1,3 +1,4 @@
+import { Arm, Head, INK, Leg, Torso } from "./body";
 import { figures } from "./figures";
 
 const svgProps = {
@@ -50,8 +51,6 @@ export function TrainingScene({ label }: { label: string }) {
 
 /** Steht bei "Über mich", bis es ein Porträt gibt (siehe data/site.ts). */
 export function DeskScene({ label }: { label: string }) {
-  const ink = "var(--color-ink)";
-
   return (
     <svg
       {...svgProps}
@@ -66,14 +65,15 @@ export function DeskScene({ label }: { label: string }) {
         fill="var(--color-hill-day-back)"
       />
       <path d="M0 346 C 120 330 270 332 400 350 V400 H0 Z" fill="#ffffff" />
-      <path d="M212 248 H362" stroke={ink} strokeWidth="12" />
-      <path d="M232 250 L224 346 M342 250 L350 346" stroke={ink} strokeWidth="10" />
-      <path d="M262 236 H306 L326 184" stroke={ink} strokeWidth="9" />
-      <path d="M92 292 H152 M122 292 V346" stroke={ink} strokeWidth="10" />
-      <path d="M124 270 L190 272 L186 340 L202 342" stroke={ink} strokeWidth="17" />
-      <path d="M122 248 L130 186" stroke="#ffffff" strokeWidth="48" />
-      <path d="M140 184 L180 230 L256 226" stroke={ink} strokeWidth="15" />
-      <circle cx="140" cy="124" r="23" fill={ink} />
+      <path d="M212 248 H362" stroke={INK} strokeWidth="12" />
+      <path d="M232 250 L224 346 M342 250 L350 346" stroke={INK} strokeWidth="10" />
+      <path d="M262 236 H306 L326 184" stroke={INK} strokeWidth="9" />
+      <path d="M92 292 H152 M122 292 V346" stroke={INK} strokeWidth="10" />
+      <Leg hip={[126, 268]} knee={[190, 272]} foot={[187, 339]} size={0.8} />
+      <path d="M187 340 H204" stroke={INK} strokeWidth="14" />
+      <Torso chest={[132, 188]} hip={[124, 244]} size={0.66} />
+      <Head at={[142, 122]} r={23} />
+      <Arm shoulder={[134, 190]} elbow={[178, 234]} hand={[256, 226]} size={0.82} />
     </svg>
   );
 }

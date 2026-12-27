@@ -1,50 +1,51 @@
 import { cn } from "@/lib/utils";
-
-const INK = "var(--color-ink)";
-const SHIRT = "#ffffff";
+import { Arm, Head, INK, Leg, Torso } from "./body";
 
 /** Alle Figuren stehen mit den Händen oder Füßen auf y = 441 (300 Einheiten breit). */
+const handstandUpperBody = (
+  <>
+    <Torso chest={[150, 282]} hip={[150, 212]} />
+    <Head at={[150, 374]} />
+    <Arm shoulder={[111, 290]} elbow={[98, 364]} hand={[91, 431]} />
+    <Arm shoulder={[189, 290]} elbow={[202, 364]} hand={[209, 431]} />
+  </>
+);
+
 const handstand = (
   <>
-    <path d="M95 430 L128 292" stroke={INK} strokeWidth="22" />
-    <path d="M205 430 L172 292" stroke={INK} strokeWidth="22" />
-    <path d="M150 278 L150 200" stroke={SHIRT} strokeWidth="64" />
-    <path d="M137 186 L137 34" stroke={INK} strokeWidth="22" />
-    <path d="M163 186 L163 34" stroke={INK} strokeWidth="22" />
-    <circle cx="150" cy="372" r="25" fill={INK} />
+    <Leg hip={[135, 186]} knee={[136, 112]} foot={[137, 32]} />
+    <Leg hip={[165, 186]} knee={[164, 112]} foot={[163, 32]} />
+    {handstandUpperBody}
   </>
 );
 
 const wall = (
   <>
     <path d="M282 20 V441" stroke={INK} strokeWidth="20" strokeLinecap="butt" />
-    <path d="M78 430 L120 296" stroke={INK} strokeWidth="22" />
-    <path d="M176 430 L158 300" stroke={INK} strokeWidth="22" />
-    <path d="M142 284 L170 208" stroke={SHIRT} strokeWidth="64" />
-    <path d="M172 190 L240 46" stroke={INK} strokeWidth="22" />
-    <path d="M194 200 L254 62" stroke={INK} strokeWidth="22" />
-    <circle cx="128" cy="376" r="25" fill={INK} />
+    <Leg hip={[166, 188]} knee={[200, 118]} foot={[236, 44]} />
+    <Leg hip={[193, 200]} knee={[225, 132]} foot={[258, 62]} />
+    <Torso chest={[138, 286]} hip={[166, 218]} />
+    <Head at={[128, 376]} />
+    <Arm shoulder={[100, 278]} elbow={[82, 356]} hand={[70, 431]} />
+    <Arm shoulder={[170, 308]} elbow={[179, 370]} hand={[184, 431]} />
   </>
 );
 
 const tuck = (
   <>
-    <path d="M95 430 L128 292" stroke={INK} strokeWidth="22" />
-    <path d="M205 430 L172 292" stroke={INK} strokeWidth="22" />
-    <path d="M150 278 L150 206" stroke={SHIRT} strokeWidth="64" />
-    <path d="M150 184 L238 232 L262 142" stroke={INK} strokeWidth="22" />
-    <circle cx="150" cy="372" r="25" fill={INK} />
+    <Leg hip={[152, 188]} knee={[236, 232]} foot={[262, 142]} />
+    {handstandUpperBody}
   </>
 );
 
 const tree = (
   <>
-    <path d="M150 430 L150 262" stroke={INK} strokeWidth="22" />
-    <path d="M150 268 L218 312 L160 350" stroke={INK} strokeWidth="22" />
-    <path d="M150 246 L150 186" stroke={SHIRT} strokeWidth="56" />
-    <path d="M124 172 L100 104 L148 34" stroke={INK} strokeWidth="20" />
-    <path d="M176 172 L200 104 L152 34" stroke={INK} strokeWidth="20" />
-    <circle cx="150" cy="116" r="25" fill={INK} />
+    <Leg hip={[150, 268]} knee={[150, 348]} foot={[150, 431]} />
+    <Leg hip={[154, 270]} knee={[220, 312]} foot={[162, 350]} />
+    <Torso chest={[150, 190]} hip={[150, 248]} size={0.92} />
+    <Head at={[150, 116]} />
+    <Arm shoulder={[115, 184]} elbow={[92, 106]} hand={[144, 36]} size={0.9} />
+    <Arm shoulder={[185, 184]} elbow={[208, 106]} hand={[156, 36]} size={0.9} />
   </>
 );
 
@@ -53,13 +54,13 @@ const painterBlank = (
     <path d="M330 430 L372 190 M470 430 L428 190" stroke={INK} strokeWidth="14" />
     <path d="M300 330 H500" stroke={INK} strokeWidth="14" />
     <rect x="306" y="112" width="188" height="212" rx="6" fill="#ffffff" />
-    <path d="M112 430 L122 290" stroke={INK} strokeWidth="22" />
-    <path d="M172 430 L152 290" stroke={INK} strokeWidth="22" />
-    <path d="M137 270 L137 186" stroke={SHIRT} strokeWidth="64" />
-    <path d="M160 176 L226 214 L288 168" stroke={INK} strokeWidth="20" />
+    <Leg hip={[121, 284]} knee={[117, 356]} foot={[111, 431]} />
+    <Leg hip={[152, 284]} knee={[161, 356]} foot={[171, 431]} />
+    <Torso chest={[137, 188]} hip={[137, 262]} />
+    <Head at={[137, 112]} r={27} />
     <path d="M288 168 L336 134" stroke={INK} strokeWidth="8" />
-    <path d="M112 178 L86 244 L112 288" stroke={INK} strokeWidth="20" />
-    <circle cx="137" cy="112" r="27" fill={INK} />
+    <Arm shoulder={[176, 184]} elbow={[228, 224]} hand={[288, 168]} />
+    <Arm shoulder={[98, 184]} elbow={[74, 240]} hand={[113, 266]} />
   </>
 );
 
