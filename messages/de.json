@@ -40,7 +40,7 @@
     },
     "kpi": {
       "title": "KPI-Dashboard",
-      "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Noch in Arbeit, hier als Entwurf."
+      "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Du kannst es direkt ausprobieren."
     }
   },
   "home": {
@@ -165,8 +165,9 @@
   },
   "kpi": {
     "title": "KPI-Dashboard",
-    "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Noch in Arbeit.",
-    "note": "Entwurf mit Beispieldaten",
+    "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Noch in Arbeit, aber schon zum Ausprobieren.",
+    "demo": "Demo starten",
+    "note": "Die Zahlen sind erfunden. Du brauchst kein Konto, dein Bereich läuft nach einem Tag ab.",
     "questions": {
       "title": "Eine Zahl allein sagt nichts.",
       "what": {
@@ -190,7 +191,7 @@
       },
       "next": {
         "title": "Das kommt",
-        "text": "Excel-Dateien, Warnungen und Berichte."
+        "text": "Excel-Dateien, Warnungen und Berichte. Einige Seiten findest du schon als Ankündigung in der Demo."
       }
     },
     "ai": {

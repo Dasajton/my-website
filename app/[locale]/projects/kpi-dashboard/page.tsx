@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { BackToPortfolio } from "@/components/projects/back-to-portfolio";
 import { ProjectImage } from "@/components/projects/project-image";
 import { Hills, Sun } from "@/components/scene/landscape";
+import { ButtonLink } from "@/components/site/button-link";
 import { ContactSection } from "@/components/site/contact-section";
 import { FactList } from "@/components/site/fact-list";
 import { Shell } from "@/components/site/shell";
@@ -12,6 +13,7 @@ import { pageMetadata } from "@/lib/metadata";
 type Props = { params: LocaleParams };
 
 const path = "/projects/kpi-dashboard";
+const demoUrl = "https://dashboard.davidsajitz.de/demo";
 
 const questions = ["what", "good", "compared"] as const;
 const status = ["done", "next"] as const;
@@ -35,6 +37,9 @@ export default async function KpiDashboardPage({ params }: Props) {
           <BackToPortfolio locale={locale} />
           <h1 className="heading-1 text-[clamp(42px,7.6vw,98px)]">{t("title")}</h1>
           <p className="max-w-[25em] text-2xl leading-[1.4]">{t("text")}</p>
+          <p>
+            <ButtonLink href={demoUrl}>{t("demo")}</ButtonLink>
+          </p>
           <ProjectImage
             locale={locale}
             name="kpiOverview"

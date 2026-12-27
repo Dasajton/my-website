@@ -40,7 +40,7 @@
     },
     "kpi": {
       "title": "KPI dashboard",
-      "text": "Key figures for small and mid-sized companies, clear without a controlling department. Still in progress, shown here as a draft."
+      "text": "Key figures for small and mid-sized companies, clear without a controlling department. You can try it right away."
     }
   },
   "home": {
@@ -165,8 +165,9 @@
   },
   "kpi": {
     "title": "KPI dashboard",
-    "text": "Key figures for small and mid-sized companies, clear without a controlling department. Still in progress.",
-    "note": "Draft with sample data, interface in German",
+    "text": "Key figures for small and mid-sized companies, clear without a controlling department. Still in progress, but ready to try.",
+    "demo": "Start the demo",
+    "note": "The numbers are made up and the interface is in German. You don't need an account, and your area expires after a day.",
     "questions": {
       "title": "A number alone says nothing.",
       "what": {
@@ -190,7 +191,7 @@
       },
       "next": {
         "title": "Coming next",
-        "text": "Excel files, alerts and reports."
+        "text": "Excel files, alerts and reports. Some of these pages are already announced in the demo."
       }
     },
     "ai": {

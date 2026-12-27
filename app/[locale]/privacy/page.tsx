@@ -126,6 +126,18 @@ export default async function PrivacyPage({ params }: Props) {
             </p>
           </section>
 
+          {/* Demo des KPI-Dashboards */}
+          <section>
+            <h2 className="heading-3 mb-3">
+              {isDE ? "Demo des KPI-Dashboards" : "KPI Dashboard Demo"}
+            </h2>
+            <p>
+              {isDE
+                ? "Die Demo unter dashboard.davidsajitz.de läuft auf demselben Server. Sie können sie ohne Namen und E-Mail-Adresse nutzen. Beim Start speichert Ihr Browser die Anmeldung auf Ihrem Gerät (Local Storage), damit Sie in Ihrem Bereich bleiben. Dashboards und Einstellungen, die Sie dort anlegen, liegen auf dem Server. Ihr Bereich läuft nach einem Tag ab und wird danach geleert. Zur Demo-Sitzung werden weder IP-Adresse noch Gerät gespeichert. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO, die Speicherung auf Ihrem Gerät auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG."
+                : "The demo at dashboard.davidsajitz.de runs on the same server. You can use it without giving a name or email address. When you start it, your browser stores the login on your device (local storage) so that you stay in your area. Dashboards and settings you create there are kept on the server. Your area expires after one day and is then cleared. Neither your IP address nor your device is stored with the demo session. Processing is based on Art. 6(1)(f) GDPR, storage on your device on Section 25(2) No. 2 TDDDG."}
+            </p>
+          </section>
+
           {/* SSL/TLS */}
           <section>
             <h2 className="heading-3 mb-3">
