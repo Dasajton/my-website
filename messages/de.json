@@ -1,61 +1,257 @@
 {
   "metadata": {
-    "title": "David Sajitz — Webentwickler & Softwareentwickler",
-    "description": "Persönliche Website von David Sajitz. Fullstack-Entwickler für Websites, Web-Apps und mehr."
+    "title": "David Sajitz: Websites und Web-Apps",
+    "description": "Ich bin David aus Schalksmühle. Ich plane und baue Websites, Web-Apps und Automatisierungen für kleine Betriebe."
   },
   "nav": {
-    "home": "Start",
+    "label": "Hauptmenü",
+    "skip": "Zum Inhalt springen",
+    "portfolio": "Portfolio",
+    "hobby": "Hobby",
     "about": "Über mich",
-    "projects": "Projekte",
+    "contact": "Kontakt",
     "blog": "Blog",
-    "open_menu": "Menü öffnen"
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "otherLanguage": "English"
   },
-  "hero": {
-    "greeting": "Hallo, ich bin",
-    "name": "David Sajitz",
-    "tagline": "Fullstack-Entwickler mit Leidenschaft für moderne Webtechnologien",
-    "cta_projects": "Meine Projekte",
-    "cta_contact": "Kontakt aufnehmen"
+  "contact": {
+    "cta": "Projekt anfragen",
+    "text": "Zwei Sätze reichen für den Anfang.",
+    "subject": "Projektanfrage",
+    "address": "Oder direkt an <mail></mail>"
   },
-  "about": {
-    "title": "Über mich",
-    "intro_1": "Hallo! Ich bin David, ein leidenschaftlicher Fullstack-Entwickler aus Deutschland. Ich arbeite mit modernen Webtechnologien und entwickle Websites, Web-Apps und digitale Lösungen für verschiedene Anforderungen.",
-    "intro_2": "Meine Schwerpunkte liegen in der Entwicklung mit React und Next.js, aber ich bin auch mit Backend-Technologien, WordPress und Netzwerktechnik vertraut. Ich lerne ständig dazu und begeistere mich für neue Technologien und Herangehensweisen.",
-    "skills_title": "Technologien",
-    "services_title": "Leistungen"
+  "images": {
+    "financepalOverview": "FinancePal: verfügbarer Betrag und Kontostand-Vorschau als Kurve",
+    "financepalReport": "FinancePal: Monatsauswertung mit Einnahmen, Fixkosten und Rest",
+    "financepalCalendar": "FinancePal: Monatskalender mit Tagen, an denen Geld kommt oder geht",
+    "financepalHints": "FinancePal: Hinweise zu Lebensmitteln, einem teurer gewordenen Abo und einer Rate",
+    "kpiOverview": "KPI-Dashboard: Monatsumsatz, offene Aufträge und Umsatzverlauf auf einen Blick",
+    "kpiTile": "Kachel Materialkosten-Quote: 42,1 Prozent, in Rot 2,1 Prozentpunkte mehr, Ziel unter 40 Prozent",
+    "game": "3D-Spiel: Figur vor einem roten Tor unter Sternenhimmel"
   },
-  "projects": {
-    "title": "Projekte",
-    "description": "Eine Auswahl meiner bisherigen Arbeiten und Projekte.",
-    "view_project": "Projekt ansehen",
-    "learn_more": "Mehr erfahren",
-    "tech_stack": "Tech-Stack"
+  "projectCards": {
+    "financepal": {
+      "title": "FinancePal",
+      "text": "Zeigt, was bis zum nächsten Gehalt wirklich übrig ist. Ich habe die App für mich gebaut und nutze sie selbst."
+    },
+    "kpi": {
+      "title": "KPI-Dashboard",
+      "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Noch in Arbeit, hier als Entwurf."
+    }
+  },
+  "home": {
+    "title": "Software, die dir Arbeit abnimmt.",
+    "text": "Ich bin David. Ich plane und baue Websites und <nb>Web-Apps</nb> für kleine Betriebe.",
+    "services": {
+      "title": "Das kannst du bei mir anfragen",
+      "websites": {
+        "title": "Websites",
+        "text": "Neu gebaut oder aufgeräumt, auch mit WordPress. So, dass du Texte und Bilder selbst ändern kannst."
+      },
+      "webapps": {
+        "title": "Web-Apps",
+        "text": "Wenn es für dein Problem noch kein passendes Werkzeug gibt."
+      },
+      "automation": {
+        "title": "Automatisierung",
+        "text": "Für alles, was ihr jede Woche von Hand abtippt."
+      },
+      "other": {
+        "title": "Etwas anderes",
+        "text": "Frag einfach. Ich sage dir ehrlich, ob ich der Richtige bin."
+      }
+    },
+    "work": {
+      "title": "Was ich gebaut habe",
+      "all": "Zum Portfolio"
+    },
+    "process": {
+      "title": "So läuft ein Projekt bei mir",
+      "listen": {
+        "title": "Zuhören",
+        "text": "Du erzählst mir, was nervt. Ich frage nach, bis ich es verstanden habe."
+      },
+      "plan": {
+        "title": "Planen",
+        "text": "Ich schreibe den Plan, lasse die KI nach Lücken suchen und überarbeite ihn, bis er hält."
+      },
+      "build": {
+        "title": "Bauen",
+        "text": "Viel Code schreibt die KI. Was gebaut wird, entscheide ich, und ich prüfe alles."
+      },
+      "handOver": {
+        "title": "Übergeben",
+        "text": "Du bekommst etwas, das läuft, und weißt, wie du damit umgehst."
+      }
+    },
+    "about": {
+      "title": "Über mich",
+      "consulting": "Bei meiner Arbeit stehe ich Kunden beratend zur Seite, die neue Funktionen für ihr ERP oder CRM brauchen. Dazu kommt Erfahrung im Telefonvertrieb für Mobilfunk. Ich höre also erst zu und erkläre dann so, dass man es versteht.",
+      "training": "Ich wohne in Schalksmühle und mache eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung, Abschluss im Sommer 2027. Aufträge nehme ich schon jetzt an.",
+      "portraitAlt": "David Sajitz",
+      "sceneAlt": "Gezeichnete Figur, die am Schreibtisch am Laptop arbeitet"
+    },
+    "contactTitle": "Was kostet dich Zeit?",
+    "evening": {
+      "title": "Und dann ist Feierabend.",
+      "text": "Da übe ich den Handstand und fange 2027 mit dem Malen an.",
+      "link": "Hobby ansehen",
+      "figureAlt": "Figur im Handstand vor der Abendsonne"
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "text": "Alles hier ist privat entstanden. Eigene Probleme löse ich am liebsten mit eigener Software.",
+    "metaDescription": "Private Projekte von David Sajitz: FinancePal, ein KPI-Dashboard und ein 3D-Spiel im Browser.",
+    "listLabel": "Projekte",
+    "back": "Zurück zum Portfolio",
+    "financepalText": "Eine Finanz-App, die zeigt, was bis zum nächsten Gehalt wirklich übrig ist.",
+    "financepalStatus": "Steht und wird aktiv genutzt",
+    "game": {
+      "title": "A Game",
+      "text": "Ein kleines 3D-Spiel im Browser, mein Abschlussprojekt am Digital Career Institute. Three.js habe ich mir dafür selbst beigebracht.",
+      "link": "Direkt spielen"
+    },
+    "contactTitle": "Hast du auch so ein Problem?"
+  },
+  "financepal": {
+    "title": "FinancePal",
+    "text": "Eine Finanz-App für eine einzige Frage: Was kann ich heute noch ausgeben?",
+    "problem": {
+      "title": "Mein Kontostand sah gut aus. Bis die Miete abging.",
+      "text": "Raten, Versicherung und Abos kommen verteilt über den Monat. Was davor wirklich übrig ist, zeigt keine Banking-App, die ich kannte. Also habe ich meine eigene gebaut."
+    },
+    "features": {
+      "title": "Was sie mir abnimmt",
+      "report": {
+        "title": "Sie erklärt den Monat",
+        "text": "Ein Satz und ein paar Balken zeigen, wo das Geld geblieben ist."
+      },
+      "hints": {
+        "title": "Sie denkt mit",
+        "text": "Sie meldet sich, wenn ein Budget zu schnell schrumpft oder ein Abo teurer wird."
+      },
+      "calendar": {
+        "title": "Sie schaut voraus",
+        "text": "Der Kalender zeigt, an welchen Tagen Geld kommt und an welchen es geht."
+      },
+      "note": "Alle Bilder zeigen Beispieldaten."
+    },
+    "details": {
+      "title": "Worauf ich geachtet habe",
+      "offline": {
+        "title": "Funktioniert ohne Netz",
+        "text": "Was ich im Funkloch eintrage, wird gespeichert und später übertragen."
+      },
+      "bank": {
+        "title": "Holt Umsätze von der Bank",
+        "text": "Über eine Bankanbindung, damit ich nicht alles abtippen muss."
+      },
+      "server": {
+        "title": "Läuft auf meinem Server",
+        "text": "Ich betreibe die App selbst und entscheide, wer sie nutzt."
+      },
+      "tests": {
+        "title": "Wird bei Änderungen geprüft",
+        "text": "Über 100 Testdateien achten darauf, dass Neues nichts Altes kaputt macht."
+      }
+    },
+    "stack": "<b>Gebaut mit</b> Next.js, TypeScript und Supabase. Geplant von mir, umgesetzt zusammen mit KI, seit Mai 2026.",
+    "contactTitle": "Fehlt dir auch ein Werkzeug?"
+  },
+  "kpi": {
+    "title": "KPI-Dashboard",
+    "text": "Kennzahlen für kleine und mittlere Firmen, verständlich ohne Fachabteilung. Noch in Arbeit.",
+    "note": "Entwurf mit Beispieldaten",
+    "questions": {
+      "title": "Eine Zahl allein sagt nichts.",
+      "what": {
+        "title": "Was ist passiert?",
+        "text": "Das Material kostet 42,1 Prozent vom Umsatz."
+      },
+      "good": {
+        "title": "Ist das gut oder schlecht?",
+        "text": "Zu hoch, deshalb ist der Wert rot."
+      },
+      "compared": {
+        "title": "Woran wird gemessen?",
+        "text": "Am eigenen Ziel. Es liegt unter 40 Prozent."
+      }
+    },
+    "status": {
+      "title": "So weit bin ich",
+      "done": {
+        "title": "Das steht",
+        "text": "Daten anbinden, Kennzahlen festlegen und im Dashboard anzeigen. Bisher mit PostgreSQL-Datenbanken."
+      },
+      "next": {
+        "title": "Das kommt",
+        "text": "Excel-Dateien, Warnungen und Berichte."
+      }
+    },
+    "ai": {
+      "title": "Warum hier noch keine KI drin ist",
+      "text": "Beim Bauen nutze ich sie jeden Tag. Im Produkt müssen aber erst die Zahlen stimmen. Eine KI, die falsche Zahlen gut erklärt, hilft niemandem."
+    },
+    "stack": "<b>Gebaut mit</b> Next.js, Python und PostgreSQL, seit Juli 2026.",
+    "contactTitle": "Stecken deine Zahlen auch fest?"
+  },
+  "hobby": {
+    "title": "Feierabend.",
+    "metaTitle": "Hobby",
+    "metaDescription": "Kunst, Calisthenics und Yoga: was David Sajitz nach der Arbeit macht.",
+    "text": "Hier geht es nicht um Aufträge. Hier sammle ich, was ich übe, und wie es besser wird.",
+    "sectionsLabel": "Bereiche",
+    "art": {
+      "title": "Kunst",
+      "text": "2027 fange ich an: malen, zeichnen, formen. Hier hängt alles, auch die ersten Versuche.",
+      "soon": "2027 fange ich an: malen, zeichnen, formen. Die ersten Versuche zeige ich dann hier.",
+      "empty": {
+        "title": "Hier gibt es noch nichts zu sehen.",
+        "text": "2027 fange ich an zu malen, zu zeichnen und zu formen. Bald kommen hier die ersten Werke dazu.",
+        "figureAlt": "Figur steht mit dem Pinsel vor einer leeren Leinwand"
+      },
+      "figureAlt": "Figur malt an einer Staffelei",
+      "worksLabel": "Werke",
+      "motto": {
+        "title": "Es muss nicht gut sein. Es muss mehr werden.",
+        "text": "Ich fange bei null an und zeige es trotzdem. In einem Jahr sieht man dann, was regelmäßiges Üben bringt."
+      }
+    },
+    "training": {
+      "title": "Calisthenics & Yoga",
+      "text": "Mein Ziel ist der freie, saubere Handstand. Hier siehst du, wie weit ich bin.",
+      "soon": "Mein Ziel ist der freie, saubere Handstand. Den Weg dahin zeige ich hier ab 2027.",
+      "empty": {
+        "title": "Hier gibt es noch nichts zu sehen.",
+        "text": "Ich übe den freien, sauberen Handstand. Bald kommen hier die ersten Fotos und Fortschritte dazu.",
+        "figureAlt": "Figur übt den Handstand an der Wand"
+      },
+      "figureAlt": "Figur im Handstand vor der Abendsonne",
+      "sceneAlt": "Zwei Figuren, eine in der Yoga-Haltung Baum, eine im Handstand",
+      "path": {
+        "title": "Der Weg dahin",
+        "wall": { "title": "An der Wand", "alt": "Figur im Handstand an der Wand" },
+        "tuck": { "title": "Beine angezogen", "alt": "Figur im Handstand mit angezogenen Beinen" },
+        "handstand": { "title": "Frei und gerade", "alt": "Figur im freien Handstand vor der Sonne" }
+      },
+      "photosTitle": "Früher und heute",
+      "yoga": {
+        "title": "Yoga gehört dazu",
+        "text": "Für Beweglichkeit und Ruhe. Beides brauche ich im Handstand genauso wie vor einem kniffligen Fehler im Code."
+      }
+    }
   },
   "blog": {
     "title": "Blog",
-    "description": "Artikel und Gedanken zu Webentwicklung und Technologie.",
-    "read_more": "Weiterlesen"
+    "text": "Was ich beim Bauen lerne.",
+    "back": "Zurück zum Blog",
+    "empty": "Noch keine Artikel vorhanden."
   },
-  "contact": {
-    "title": "Kontakt",
-    "description": "Du hast ein Projekt im Kopf oder möchtest einfach Hallo sagen? Schreib mir gerne eine E-Mail oder vernetze dich mit mir.",
-    "email_label": "E-Mail",
-    "social_label": "Social Media"
-  },
-  "footer": {
-    "copyright": "David Sajitz. Alle Rechte vorbehalten.",
-    "impressum": "Impressum",
-    "privacy": "Datenschutz"
-  },
-  "theme": {
-    "light": "Hell",
-    "dark": "Dunkel",
-    "system": "System",
-    "toggle": "Theme wechseln"
-  },
-  "locale": {
-    "switch": "Sprache wechseln",
-    "de": "Deutsch",
-    "en": "English"
+  "notFound": {
+    "title": "Diese Seite gibt es nicht.",
+    "text": "Vielleicht ist sie umgezogen, vielleicht war der Link falsch.",
+    "link": "Zur Startseite"
   }
 }

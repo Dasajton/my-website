@@ -2,18 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
-const contentDirectory = path.join(process.cwd(), "content");
-
-export type ProjectFrontmatter = {
-  title: string;
-  description: string;
-  date: string;
-  tech: string[];
-  image?: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  featured?: boolean;
-};
+const blogDirectory = path.join(process.cwd(), "content", "blog");
 
 export type BlogFrontmatter = {
   title: string;
@@ -23,91 +12,53 @@ export type BlogFrontmatter = {
   image?: string;
 };
 
-export type ContentEntry<T> = {
+export type BlogPost = {
   slug: string;
-  frontmatter: T;
+  frontmatter: BlogFrontmatter;
   content: string;
 };
 
-function getContentEntries<T>(
-  type: "projects" | "blog",
-  locale: string
-): ContentEntry<T>[] {
-  const dir = path.join(contentDirectory, type, locale);
-
-  if (!fs.existsSync(dir)) {
-    return [];
-  }
-
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"));
-
-  return files
-    .map((filename) => {
-      const filePath = path.join(dir, filename);
-      const fileContent = fs.readFileSync(filePath, "utf-8");
-      const { data, content } = matter(fileContent);
-
-      return {
-        slug: filename.replace(/\.mdx$/, ""),
-        frontmatter: data as T,
-        content,
-      };
-    })
-    .sort(
-      (a, b) =>
-        new Date((b.frontmatter as Record<string, unknown>).date as string).getTime() -
-        new Date((a.frontmatter as Record<string, unknown>).date as string).getTime()
-    );
-}
-
-function getContentEntry<T>(
-  type: "projects" | "blog",
-  locale: string,
-  slug: string
-): ContentEntry<T> | null {
-  const filePath = path.join(contentDirectory, type, locale, `${slug}.mdx`);
+export function getBlogPost(locale: string, slug: string): BlogPost | null {
+  const filePath = path.join(blogDirectory, locale, `${slug}.mdx`);
 
   if (!fs.existsSync(filePath)) {
     return null;
   }
 
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(fileContent);
+  const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
 
-  return {
-    slug,
-    frontmatter: data as T,
-    content,
-  };
+  return { slug, frontmatter: data as BlogFrontmatter, content };
 }
 
-// Projects
-export function getProjects(locale: string) {
-  return getContentEntries<ProjectFrontmatter>("projects", locale);
+export function getBlogSlugs(locale: string): string[] {
+  const dir = path.join(blogDirectory, locale);
+
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => file.replace(/\.mdx$/, ""));
 }
 
-export function getProject(locale: string, slug: string) {
-  return getContentEntry<ProjectFrontmatter>("projects", locale, slug);
+/** Alle Artikel einer Sprache, neueste zuerst */
+export function getBlogPosts(locale: string): BlogPost[] {
+  return getBlogSlugs(locale)
+    .map((slug) => getBlogPost(locale, slug))
+    .filter((post) => post !== null)
+    .sort(
+      (a, b) =>
+        new Date(b.frontmatter.date).getTime() -
+        new Date(a.frontmatter.date).getTime()
+    );
 }
 
-export function getFeaturedProjects(locale: string) {
-  return getProjects(locale).filter((p) => p.frontmatter.featured);
-}
-
-// Blog
-export function getBlogPosts(locale: string) {
-  return getContentEntries<BlogFrontmatter>("blog", locale);
-}
-
-export function getBlogPost(locale: string, slug: string) {
-  return getContentEntry<BlogFrontmatter>("blog", locale, slug);
-}
-
-// Slugs for generateStaticParams
-export function getProjectSlugs(locale: string) {
-  return getProjects(locale).map((p) => p.slug);
-}
-
-export function getBlogSlugs(locale: string) {
-  return getBlogPosts(locale).map((p) => p.slug);
+export function formatDate(date: string, locale: string): string {
+  return new Date(date).toLocaleDateString(locale === "de" ? "de-DE" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }

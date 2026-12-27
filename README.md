@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# davidsajitz.de
 
-## Getting Started
+Persönliche Website mit Next.js, Tailwind CSS und next-intl (Deutsch und Englisch).
+Die Arbeit liegt unter dem Tageshimmel, das Hobby unter dem Sonnenuntergang.
 
-First, run the development server:
+## Lokal starten
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev -- -H 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`-H 127.0.0.1` ist wichtig, wenn das Projekt auf einem Server mit öffentlicher
+Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Inhalte ändern
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Was | Wo |
+| --- | --- |
+| Alle Texte | `messages/de.json` und `messages/en.json` |
+| E-Mail-Adresse und Profile | `data/site.ts` |
+| Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
+| Projektbilder | `public/images/projects/` und `data/images.ts` |
+| Blogartikel | `content/blog/de/` und `content/blog/en/`, gleicher Dateiname |
+| Farben und Schriftgrößen | `app/globals.css` |
 
-## Learn More
+Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.
 
-To learn more about Next.js, take a look at the following resources:
+## Kunst und Calisthenics & Yoga füllen
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Beide Seiten sind online. Solange sie leer sind, weisen sie darauf hin, dass bald
+die ersten Inhalte kommen.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Bilder nach `public/images/hobby/` legen.
+2. In `data/hobby.ts` eintragen.
 
-## Deploy on Vercel
+Mit dem ersten Eintrag erscheint automatisch die Galerie oder die Trainingsseite.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Veröffentlichen
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Jeder Push auf `main` baut das Docker-Image und stellt es sofort online.
+Änderungen deshalb zuerst auf einem Branch prüfen.

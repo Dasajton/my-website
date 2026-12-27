@@ -1,40 +1,36 @@
-import { useTranslations, useLocale } from "next-intl";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { PageTransition } from "@/components/shared/page-transition";
+import { PageHeader } from "@/components/site/page-header";
+import { Shell } from "@/components/site/shell";
+import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import { pageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "footer" });
-  return {
-    title: t("privacy"),
-    alternates: {
-      canonical: `/${locale}/privacy`,
-      languages: { de: "/de/privacy", en: "/en/privacy" },
-    },
-  };
+type Props = { params: LocaleParams };
+
+const path = "/privacy";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "nav" });
+  return pageMetadata({ locale, path, title: t("privacy") });
 }
 
-export default function PrivacyPage() {
-  const t = useTranslations("footer");
-  const locale = useLocale();
-
+export default async function PrivacyPage({ params }: Props) {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "nav" });
   const isDE = locale === "de";
 
   return (
-    <PageTransition>
-      <div className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("privacy")}
-        </h1>
-
-        <div className="space-y-6 text-muted-foreground">
+    <Shell locale={locale} path={path} footerClassName="bg-white">
+      <PageHeader>
+        <h1 className="heading-1 text-[clamp(42px,7vw,88px)]">{t("privacy")}</h1>
+      </PageHeader>
+      <div className="bg-white">
+        <div className="wrap pt-4 pb-24">
+          <div className="max-w-[38em] space-y-10">
           {/* Allgemein */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {isDE ? "Allgemeine Hinweise" : "General Information"}
             </h2>
             <p>
@@ -46,7 +42,7 @@ export default function PrivacyPage() {
 
           {/* Verantwortlicher */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {isDE
                 ? "Verantwortlicher für die Datenverarbeitung"
                 : "Controller for data processing"}
@@ -60,7 +56,7 @@ export default function PrivacyPage() {
 
           {/* Hosting */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               Hosting
             </h2>
             <p>
@@ -103,7 +99,7 @@ export default function PrivacyPage() {
 
           {/* Analytics */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {isDE ? "Webanalyse" : "Web Analytics"}
             </h2>
             <p>
@@ -120,7 +116,7 @@ export default function PrivacyPage() {
 
           {/* SSL/TLS */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {isDE ? "SSL/TLS-Verschlüsselung" : "SSL/TLS Encryption"}
             </h2>
             <p>
@@ -132,7 +128,7 @@ export default function PrivacyPage() {
 
           {/* Betroffenenrechte */}
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {isDE ? "Ihre Rechte" : "Your Rights"}
             </h2>
             <p>
@@ -141,8 +137,9 @@ export default function PrivacyPage() {
                 : "You have the right to information about your stored personal data, its origin and recipients, and the purpose of data processing at any time, as well as the right to correction, blocking or deletion of this data. You can contact me at any time at the email address given above for this and other questions on the subject of data protection."}
             </p>
           </section>
+          </div>
         </div>
       </div>
-    </PageTransition>
+    </Shell>
   );
 }
