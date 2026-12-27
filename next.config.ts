@@ -3,6 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Fotos kommen über das Dockerfile ins Image, sonst lägen sie doppelt drin.
+  outputFileTracingExcludes: { "/*": ["./public/**/*"] },
   // Alte Adressen aus der Zeit vor dem Relaunch
   async redirects() {
     return [

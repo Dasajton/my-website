@@ -5,16 +5,18 @@
   },
   "nav": {
     "label": "Hauptmenü",
+    "menu": "Menü",
+    "language": "Sprache",
     "night": "Nachtansicht",
     "skip": "Zum Inhalt springen",
     "portfolio": "Portfolio",
     "hobby": "Hobby",
+    "travel": "Reisen",
     "about": "Über mich",
     "contact": "Kontakt",
     "blog": "Blog",
     "impressum": "Impressum",
-    "privacy": "Datenschutz",
-    "otherLanguage": "English"
+    "privacy": "Datenschutz"
   },
   "contact": {
     "cta": "Projekt anfragen",
@@ -242,6 +244,25 @@
         "title": "Yoga gehört dazu",
         "text": "Für Beweglichkeit und Ruhe. Beides brauche ich im Handstand genauso wie vor einem kniffligen Fehler im Code."
       }
+    }
+  },
+  "travel": {
+    "title": "Unterwegs.",
+    "metaTitle": "Reisen",
+    "metaDescription": "Reisen, Ausflüge und Abenteuer von David Sajitz, mit vielen Fotos.",
+    "text": "Reisen, Ausflüge und kleine Abenteuer. Für mich zum Erinnern, für dich zum Stöbern.",
+    "figureAlt": "Figur mit Rucksack und Wanderstock vor einer Bergkette",
+    "empty": {
+      "title": "Hier gibt es noch nichts zu sehen.",
+      "text": "Bald kommen die ersten Beiträge mit Fotos von meinen Reisen und Ausflügen dazu."
+    },
+    "listLabel": "Beiträge",
+    "back": "Alle Reisen",
+    "lightbox": {
+      "title": "Fotos in groß",
+      "close": "Schließen",
+      "previous": "Zurück",
+      "next": "Weiter"
     }
   },
   "blog": {

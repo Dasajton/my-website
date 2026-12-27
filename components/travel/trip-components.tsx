@@ -1,0 +1,34 @@
+import { Children, isValidElement } from "react";
+import type { MDXComponents } from "mdx/types";
+import { mdxComponents } from "@/components/blog/mdx-components";
+import { Gallery, type GalleryPhoto } from "./gallery";
+
+type ImageProps = { src?: string; alt?: string; title?: string };
+
+/** Besteht ein Absatz nur aus Bildern, kommen hier die Fotos zurück. */
+function photosIn(children: React.ReactNode): GalleryPhoto[] | null {
+  const parts = Children.toArray(children).filter(
+    (child) => typeof child !== "string" || child.trim() !== ""
+  );
+  const photos = parts.flatMap((child) => {
+    if (!isValidElement<ImageProps>(child) || !child.props.src) return [];
+    const { src, alt = "", title } = child.props;
+    return [{ file: src, alt, caption: title }];
+  });
+  return photos.length > 0 && photos.length === parts.length ? photos : null;
+}
+
+/** Wie im Blog, nur werden aufeinanderfolgende Bilder zur Galerie. */
+export function tripComponents(slug: string): MDXComponents {
+  return {
+    ...mdxComponents,
+    p: ({ children }) => {
+      const photos = photosIn(children);
+      return photos ? (
+        <Gallery slug={slug} photos={photos} />
+      ) : (
+        <p className="mb-5">{children}</p>
+      );
+    },
+  };
+}

@@ -47,6 +47,28 @@ export function Hills({ time, className }: HillsProps) {
   );
 }
 
+/** Bergkette für die Reisen, steht hinter den Hügeln. Links bleibt sie flach, dort liegt der Text. */
+export function Mountains({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="-480 0 2400 460"
+      preserveAspectRatio="xMidYMax slice"
+      strokeLinejoin="round"
+      strokeWidth="10"
+      className={cn("absolute inset-x-0 bottom-0 w-full", className)}
+    >
+      <g fill="var(--color-mountain)" stroke="var(--color-mountain)">
+        <path d="M-520 460 L-300 330 L-120 430 L96 352 L210 420 L372 318 L500 420 L652 246 L860 460 Z" />
+        <path d="M650 460 L934 66 L1130 300 L1262 176 L1430 350 L1580 226 L1810 460 Z" />
+      </g>
+      <g fill="var(--color-snow)" stroke="var(--color-snow)">
+        <path d="M934 66 L1002 148 L966 176 L936 146 L900 180 L860 162 Z" />
+      </g>
+    </svg>
+  );
+}
+
 type SunProps = {
   time: "day" | "evening";
   className?: string;

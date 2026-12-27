@@ -6,9 +6,11 @@ import { cn } from "@/lib/utils";
 /**
  * Stimmt die Adresse schon, lässt Next die Seite stehen, etwa beim zweiten Klick auf
  * "Kontakt". In einem Menü, das immer da ist, soll jeder Klick ans Ziel führen.
+ * Das aufgeklappte Menü auf dem Handy schließt sich dabei.
  */
-function scrollToCurrent(event: React.MouseEvent) {
+function followLink(event: React.MouseEvent) {
   const link = (event.target as Element).closest("a");
+  link?.closest<HTMLElement>("[popover]")?.hidePopover?.();
   const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
   if (newTab || link?.href !== location.href) return;
   event.preventDefault();
@@ -57,7 +59,7 @@ export function FloatingHeader({ className, ...props }: React.ComponentProps<"he
       <header
         ref={header}
         className={cn("site-header", className)}
-        onClickCapture={scrollToCurrent}
+        onClickCapture={followLink}
         {...props}
       />
     </>

@@ -4,8 +4,8 @@
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
 
 /*
- * "Tag und Abend": Die Arbeit liegt unter dem Tageshimmel, das Hobby unter dem
- * Sonnenuntergang. Radien: Karten und Bilder 24px, Buttons immer Pille.
+ * "Tag und Abend": Arbeit und Reisen liegen unter dem Tageshimmel, das Hobby unter
+ * dem Sonnenuntergang. Radien: Karten und Bilder 24px, Buttons immer Pille.
  * Jede Farbe hat weiter unten ihr Gegenstück für die Nacht.
  */
 @theme static {
@@ -30,6 +30,8 @@
   --color-sun-desk: #ffffff;
   --color-hill-day-back: #b4d5fd;
   --color-hill-day-mid: #d3e6ff;
+  --color-mountain: #9cc3f4;
+  --color-snow: #ffffff;
 
   --color-cream: #fff6ef;
   --color-card: #ffffff;
@@ -91,6 +93,8 @@
   --color-sun-desk: #f4ecd6;
   --color-hill-day-back: #2a4280;
   --color-hill-day-mid: #1b2c5a;
+  --color-mountain: #38529a;
+  --color-snow: #b9c9ee;
 
   --color-cream: #1c1530;
   --color-card: #2c2145;
@@ -241,7 +245,7 @@
 
 /*
  * Mitlaufendes Menü: Ganz oben liegt es frei im Himmel. Beim Scrollen rücken Name,
- * Links und Sonne zu einer schmalen Leiste zusammen (components/site/floating-header.tsx).
+ * Links, Sprache und Sonne zu einer schmalen Leiste zusammen (components/site/floating-header.tsx).
  * Alles folgt aus --float: 0 ist oben, 1 ist die Leiste. Der Platz im Kopf bleibt
  * dabei gleich, die Seite darunter springt also nicht.
  */
@@ -249,18 +253,6 @@
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
-}
-
-/* Sehr schmale Handys: Die Links stehen oben unter dem Namen und rücken in der Leiste daneben. */
-@utility menu-two-lines {
-  --bar-y: 11px;
-  --row-middle: 23px;
-  --links-x: calc(58px + (100cqw - 320px) * 0.45);
-  --links-y: -100%;
-  & .menu-links {
-    order: 9999;
-    width: 100%;
-  }
 }
 
 .site-header {
@@ -272,7 +264,7 @@
     position: sticky;
     top: 0;
     pointer-events: none;
-    & :is(a, button) {
+    & :is(a, button, [popover]) {
       pointer-events: auto;
     }
   }
@@ -289,57 +281,195 @@
   .menu-bar {
     --bar-y: -4px;
     --bar-height: 52px;
-    --row-middle: 38px;
     --name-x: 4px;
-    --links-x: -24px;
-    --links-y: 0px;
-    --toggle-x: 0px;
+    --tools-x: -2px;
     --edge: 8px;
     --stretch: 0.03;
     position: relative;
     transform: translateY(calc(var(--bar-y) * var(--float)));
 
     @media (width >= 40rem) {
+      --content: 720px;
       --pad: clamp(20px, 3vw, 32px); /* wie bei wrap */
-      --tuck: max(0px, (min(100cqw, 1240px) - 2 * var(--pad) - 720px) / 2);
-      --name-x: max(4px, var(--tuck));
-      --links-x: calc(-1 * var(--tuck));
-      --toggle-x: calc(-1 * var(--tuck));
+      --tuck: max(0px, (min(100cqw, 1240px) - 2 * var(--pad) - var(--content)) / 2);
+      --name-x: var(--tuck);
+      --tools-x: calc(-1 * var(--tuck));
       --edge: max(8px, var(--pad) + var(--tuck) - 26px);
     }
     @media (width >= 56rem) {
       --stretch: 0.33;
     }
-    @media (width >= 68rem) {
-      --stretch: 0.6;
+    @media (width >= 64rem) {
+      --content: 930px;
     }
     @media (width >= 40rem) and (height >= 30rem) {
       --bar-y: 6px;
       --bar-height: 60px;
     }
   }
+
+  .menu-link {
+    padding-block: 12px;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    &:hover {
+      color: var(--color-link-hover);
+    }
+  }
 }
 
 .menu-name,
-.menu-links,
-.menu-toggle {
-  transform: translate(calc(var(--x) * var(--float)), calc(var(--y, 0px) * var(--float)));
+.menu-tools {
+  transform: translateX(calc(var(--x) * var(--float)));
 }
 .menu-name {
   --x: var(--name-x);
 }
-.menu-links {
-  --x: var(--links-x);
-  --y: var(--links-y);
-}
-.menu-toggle {
-  --x: var(--toggle-x);
+.menu-tools {
+  --x: var(--tools-x);
 }
 
-/* Auf dem Handy reicht in der Leiste der Vorname, so bekommen die Links Luft. */
-.menu-surname {
-  @media (width < 40rem) {
-    opacity: calc(1 - var(--float) * 1.5);
+@media (width >= 64rem) {
+  .menu-links {
+    /* Hier stehen die Links immer offen im Menü, vom Popover bleibt nichts übrig. */
+    display: flex;
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+    gap: 32px;
+    font-size: 18px;
+    font-weight: 500;
+    transform: translateX(calc(var(--tools-x) * var(--float)));
+  }
+}
+
+/* Aufgeklapptes Menü auf Handy und Tablet */
+@media (width < 64rem) {
+  .menu-links {
+    display: none;
+    position: fixed;
+    inset: 70px var(--edge) auto;
+    width: auto;
+    max-height: calc(100dvh - 78px);
+    margin: 0;
+    padding: 10px;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--color-bar);
+    color: var(--color-ink);
+    box-shadow:
+      0 24px 50px -16px var(--screen-shadow),
+      inset 0 0 0 1px var(--color-bar-edge);
+    font-size: 23px;
+    font-weight: 600;
+
+    &:popover-open {
+      display: grid;
+    }
+    @media (width >= 40rem) {
+      left: auto;
+      width: 340px;
+    }
+    @media (width >= 40rem) and (height >= 30rem) {
+      top: 82px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transform-origin: 100% 0;
+      transition:
+        opacity 0.25s,
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        display 0.35s allow-discrete,
+        overlay 0.35s allow-discrete;
+      &:not(:popover-open) {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+      }
+      @starting-style {
+        &:popover-open {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.97);
+        }
+      }
+    }
+  }
+  .menu-link {
+    border-radius: 16px;
+    padding: 11px 16px;
+    &:hover {
+      background-color: var(--color-mist);
+    }
+  }
+  .menu-contact {
+    margin-top: 8px;
+    border-radius: 999px;
+    background-color: var(--color-button);
+    color: var(--color-on-button);
+    text-align: center;
+    &:hover {
+      background-color: var(--color-button-hover);
+      color: var(--color-on-button);
+    }
+  }
+}
+
+/*
+ * Ältere Browser ohne Popover (z. B. iPhones bis iOS 16): Die Links stehen offen in
+ * einer eigenen Zeile und das Menü läuft nicht mit.
+ */
+@supports not selector(:popover-open) {
+  .menu-burger {
+    display: none;
+  }
+  @media (width < 64rem) {
+    .site-header[data-floating] {
+      --float: 0;
+      position: relative;
+    }
+    .menu-bar {
+      flex-wrap: wrap;
+    }
+    .menu-links {
+      display: flex;
+      flex-wrap: wrap;
+      position: static;
+      order: 1;
+      width: 100%;
+      padding: 0;
+      gap: 0 20px;
+      background: none;
+      box-shadow: none;
+      font-size: 18px;
+    }
+    .menu-link {
+      margin: 0;
+      padding: 10px 0;
+      background: none;
+      color: inherit;
+    }
+  }
+}
+
+/* Aus dem Burger wird ein Kreuz, solange das Menü offen ist. */
+.menu-burger span {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s;
+  }
+  .menu-bar:has(:popover-open) & {
+    &:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
   }
 }
 
@@ -348,7 +478,7 @@
     /* Beginnt breiter und zieht sich zusammen. Der Radius gleicht die Dehnung aus. */
     --scale: calc(1 + var(--stretch) * (1 - var(--float)));
     position: absolute;
-    top: calc(var(--row-middle) - var(--bar-height) / 2);
+    top: calc(38px - var(--bar-height) / 2);
     height: var(--bar-height);
     inset-inline: var(--edge);
     border-radius: calc(var(--bar-height) / 2 / var(--scale)) / calc(var(--bar-height) / 2);
@@ -362,7 +492,7 @@
 }
 
 /* Ist gerade kein Anfragebutton zu sehen, übernimmt "Kontakt" in der Leiste diese Rolle. */
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   .menu-contact {
     position: relative;
     isolation: isolate;
@@ -390,6 +520,37 @@
       }
     }
   }
+}
+
+/*
+ * Galerie in Reisebeiträgen: Alle Fotos einer Zeile sind gleich hoch, nichts wird
+ * beschnitten. Den Anteil an der Zeile rechnet components/travel/gallery.tsx aus,
+ * --wide für große und --narrow für schmale Bildschirme.
+ */
+.gallery {
+  --gap: 10px;
+  --share: var(--narrow);
+  --gaps: var(--narrow-gaps);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px var(--gap);
+
+  & > li {
+    width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.05px);
+  }
+  @media (width >= 48rem) {
+    --gap: 16px;
+    row-gap: 24px;
+    & > li {
+      --share: var(--wide);
+      --gaps: var(--wide-gaps);
+    }
+  }
+}
+
+/* Hinter der Großansicht scrollt die Seite nicht mit. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* Code in Blogartikeln (rehype-pretty-code) */

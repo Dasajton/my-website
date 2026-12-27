@@ -56,7 +56,7 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-pressed={night}
       aria-label={label}
       title={label}
-      className="menu-toggle -mx-2.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-pill"
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-pill"
     >
       <span
         aria-hidden="true"

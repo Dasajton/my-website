@@ -2,9 +2,10 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Stars } from "@/components/scene/landscape";
 import { contact } from "@/data/site";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { FloatingHeader } from "./floating-header";
+import { LanguageSwitch } from "./language-switch";
 import { ThemeToggle } from "./theme-toggle";
 
 type ShellProps = {
@@ -12,7 +13,7 @@ type ShellProps = {
   /** Pfad ohne Sprache, zum Beispiel "/projects". Startseite: "". */
   path: string;
   sky?: "day" | "evening";
-  active?: "portfolio" | "hobby";
+  active?: "portfolio" | "hobby" | "travel";
   footerClassName?: string;
   children: React.ReactNode;
 };
@@ -26,12 +27,12 @@ export async function Shell({
   children,
 }: ShellProps) {
   const t = await getTranslations({ locale, namespace: "nav" });
-  const otherLocale = routing.locales.find((l) => l !== locale)!;
 
   const navItems = [
     { key: "portfolio", href: `/${locale}/projects` },
     { key: "hobby", href: `/${locale}/hobby` },
-    { key: "about", href: `/${locale}#ueber-mich`, className: "max-md:hidden" },
+    { key: "travel", href: `/${locale}/travel` },
+    { key: "about", href: `/${locale}#ueber-mich` },
     { key: "contact", href: `/${locale}#kontakt` },
   ] as const;
 
@@ -50,45 +51,48 @@ export async function Shell({
         {t("skip")}
       </a>
 
-      <FloatingHeader className="z-1">
-        <div
-          className={cn(
-            "menu-bar wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-2 min-[390px]:gap-x-3 md:gap-x-9",
-            // Passt das Menü nicht neben den Namen, rutscht es in eine zweite Zeile.
-            locale === "de" ? "max-[359px]:menu-two-lines" : "max-[389px]:menu-two-lines"
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn("menu-surface", sky === "evening" && "night:bg-card")}
-          />
+      <FloatingHeader
+        className={cn("z-1", sky === "evening" && "night:[--color-bar:var(--color-card)]")}
+      >
+        <div className="menu-bar wrap flex min-h-[76px] items-center gap-x-3 lg:gap-x-8">
+          <span aria-hidden="true" className="menu-surface" />
           <Link
             href={`/${locale}`}
-            className="menu-name py-2.5 text-[17px] font-bold min-[375px]:text-lg min-[430px]:text-xl whitespace-nowrap hover:text-link-hover"
+            className="menu-name mr-auto py-2.5 text-lg font-bold whitespace-nowrap hover:text-link-hover min-[390px]:text-xl"
           >
-            David<span className="menu-surname"> Sajitz</span>
+            David Sajitz
           </Link>
-          <nav
-            aria-label={t("label")}
-            className="menu-links flex gap-3 text-[15px] font-medium max-[374px]:gap-2.5 max-[374px]:text-sm min-[430px]:gap-[18px] min-[430px]:text-base md:ml-auto md:gap-9 md:text-lg"
-          >
+          {/* Unter lg ist das Menü ein Popover, das der Burgerbutton öffnet. */}
+          <nav id="menu" popover="auto" aria-label={t("label")} className="menu-links">
             {navItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 aria-current={item.key === active ? "page" : undefined}
                 className={cn(
-                  "py-3 decoration-2 underline-offset-8 hover:text-link-hover",
+                  "menu-link",
                   item.key === active && "underline",
-                  item.key === "contact" && "menu-contact",
-                  "className" in item && item.className
+                  item.key === "contact" && "menu-contact"
                 )}
               >
                 {t(item.key)}
               </Link>
             ))}
           </nav>
-          <ThemeToggle label={t("night")} />
+          <div className="menu-tools -mr-2.5 flex items-center">
+            <LanguageSwitch locale={locale} path={path} label={t("language")} />
+            <ThemeToggle label={t("night")} />
+            <button
+              type="button"
+              popoverTarget="menu"
+              aria-label={t("menu")}
+              className="menu-burger grid size-11 shrink-0 cursor-pointer place-content-center gap-[5px] rounded-full hover:bg-pill lg:hidden"
+            >
+              {["top", "middle", "bottom"].map((line) => (
+                <span key={line} className="h-[2.5px] w-[22px] rounded-full bg-current" />
+              ))}
+            </button>
+          </div>
         </div>
       </FloatingHeader>
 
@@ -106,13 +110,6 @@ export async function Shell({
           <div className="flex flex-wrap gap-x-7 gap-y-3">
             <Link href={`/${locale}/impressum`}>{t("impressum")}</Link>
             <Link href={`/${locale}/privacy`}>{t("privacy")}</Link>
-            <Link
-              href={`/${otherLocale}${path}`}
-              hrefLang={otherLocale}
-              lang={otherLocale}
-            >
-              {t("otherLanguage")}
-            </Link>
           </div>
         </div>
       </footer>
