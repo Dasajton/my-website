@@ -49,12 +49,12 @@ export default async function FinancePalPage({ params }: Props) {
             name="financepalOverview"
             sizes="300px"
             preload
-            className="mx-auto aspect-[780/1560] max-w-[300px] rounded-card border-[6px] border-white shadow-[0_30px_70px_rgba(20,58,120,0.3)]"
+            className="mx-auto aspect-[780/1560] max-w-[300px] rounded-card border-[6px] border-frame shadow-[0_30px_70px_var(--screen-shadow)]"
           />
         </div>
       </section>
 
-      <div className="bg-white">
+      <div className="bg-page">
         <section className="wrap py-[104px]">
           <h2 className="heading-2 mb-6 max-w-[13em]">
             <Sentences text={t("problem.title")} />

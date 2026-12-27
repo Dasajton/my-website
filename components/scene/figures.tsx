@@ -53,7 +53,7 @@ const painterBlank = (
   <>
     <path d="M330 430 L372 190 M470 430 L428 190" stroke={INK} strokeWidth="14" />
     <path d="M300 330 H500" stroke={INK} strokeWidth="14" />
-    <rect x="306" y="112" width="188" height="212" rx="6" fill="#ffffff" />
+    <rect x="306" y="112" width="188" height="212" rx="6" fill="var(--color-canvas)" />
     <Leg hip={[121, 284]} knee={[117, 356]} foot={[111, 431]} />
     <Leg hip={[152, 284]} knee={[161, 356]} foot={[171, 431]} />
     <Torso chest={[137, 188]} hip={[137, 262]} />
@@ -69,7 +69,7 @@ const painter = (
     {painterBlank}
     <path
       d="M340 268 C 366 196 392 214 402 250 S 440 270 462 188"
-      stroke="#f2704a"
+      stroke="var(--color-paint)"
       strokeWidth="20"
     />
   </>

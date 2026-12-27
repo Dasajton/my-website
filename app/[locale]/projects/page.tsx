@@ -39,7 +39,7 @@ export default async function PortfolioPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="bg-white">
+      <div className="bg-page">
         <section aria-label={t("listLabel")} className="wrap grid gap-6 pt-4 pb-24">
           <Link
             href={`/${locale}/projects/financepal`}

@@ -1,28 +1,121 @@
 @import "tailwindcss";
 
+/* Nachtansicht: gilt, sobald <html data-theme="night"> gesetzt ist (components/site/theme-toggle.tsx). */
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
 /*
  * "Tag und Abend": Die Arbeit liegt unter dem Tageshimmel, das Hobby unter dem
  * Sonnenuntergang. Radien: Karten und Bilder 24px, Buttons immer Pille.
+ * Jede Farbe hat weiter unten ihr Gegenstück für die Nacht.
  */
-@theme {
+@theme static {
   --color-ink: #0d2145;
-  --color-ink-hover: #24427d;
   --color-link-hover: #24509f;
+  --color-button: #0d2145;
+  --color-button-hover: #24427d;
+  --color-on-button: #ffffff;
+  --color-pill: rgb(255 255 255 / 0.75);
+  --color-pill-hover: #ffffff;
 
+  --color-page: #ffffff;
   --color-sky: #b4d6ff;
   --color-sky-soft: #d8e9ff;
   --color-mist: #edf4fe;
+  --color-panel: #0d2145;
+  --color-frame: #ffffff;
+  --color-orbit: #c7defb;
+  --color-sun-day: rgb(255 255 255 / 0.75);
+  --color-sun-desk: #ffffff;
   --color-hill-day-back: #b4d5fd;
   --color-hill-day-mid: #d3e6ff;
 
   --color-cream: #fff6ef;
-  --color-peach-soft: #ffe3d0;
+  --color-card: #ffffff;
   --color-peach: #ffdcc0;
   --color-sun-evening: #ffa97c;
   --color-hill-evening-back: #fbb08c;
   --color-hill-evening-mid: #ffcda8;
 
+  --color-figure: #0d2145;
+  --color-shirt: #ffffff;
+  --color-canvas: #ffffff;
+  --color-paint: #f2704a;
+
+  --color-moon: #f4ecd6;
+  --color-moon-shade: #2a3f75;
+
   --radius-card: 24px;
+}
+
+:root {
+  --sky-day: linear-gradient(180deg, #a5ceff 0%, #cfe5ff 520px, #e9f3ff 900px);
+  --sky-evening: linear-gradient(
+    180deg,
+    #8fbdf0 0%,
+    #c9d3e8 170px,
+    #fbc8b2 400px,
+    #ffdcc0 760px
+  );
+  --sky-dusk: linear-gradient(
+    180deg,
+    #b4d6ff 0%,
+    #dad5e0 22%,
+    #fbc8b2 56%,
+    #ffdcc0 100%
+  );
+  --screen-shadow: rgb(20 58 120 / 0.3);
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --color-ink: #eaf0fc;
+  --color-link-hover: #a9c8ff;
+  --color-button: #f4ecd6;
+  --color-button-hover: #ffffff;
+  --color-on-button: #0f1a38;
+  --color-pill: rgb(255 255 255 / 0.14);
+  --color-pill-hover: rgb(255 255 255 / 0.24);
+
+  --color-page: #0f1a38;
+  --color-sky: #1c2e60;
+  --color-sky-soft: #1c2c57;
+  --color-mist: #16234a;
+  --color-panel: #294380;
+  --color-frame: #3a5393;
+  --color-orbit: #3a5393;
+  --color-sun-desk: #f4ecd6;
+  --color-hill-day-back: #2a4280;
+  --color-hill-day-mid: #1b2c5a;
+
+  --color-cream: #1c1530;
+  --color-card: #2c2145;
+  --color-peach: #4a2b4e;
+  --color-sun-evening: #b4472f;
+  --color-hill-evening-back: #6d3150;
+  --color-hill-evening-mid: #412443;
+
+  --color-figure: #eaf0fc;
+  --color-shirt: #2a2a66;
+  --color-canvas: #1f1a3d;
+  --color-paint: #ff9a6b;
+
+  --sky-day: linear-gradient(180deg, #0a1230 0%, #14224c 420px, #223870 900px);
+  --sky-evening: linear-gradient(
+    180deg,
+    #10173a 0%,
+    #2b2350 190px,
+    #5d2f57 430px,
+    #8a3f4f 760px
+  );
+  --sky-dusk: linear-gradient(
+    180deg,
+    #1c2e60 0%,
+    #33295a 24%,
+    #5d2f57 58%,
+    #8a3f4f 100%
+  );
+  --screen-shadow: rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
@@ -37,28 +130,25 @@
 }
 
 @utility sky-day {
-  background: linear-gradient(180deg, #a5ceff 0%, #cfe5ff 520px, #e9f3ff 900px);
+  background: var(--sky-day);
 }
 
 @utility sky-evening {
-  background: linear-gradient(
-    180deg,
-    #8fbdf0 0%,
-    #c9d3e8 170px,
-    #fbc8b2 400px,
-    #ffdcc0 760px
-  );
+  background: var(--sky-evening);
 }
 
 /* Übergang vom Kontaktbereich in den Feierabend am Ende der Startseite */
 @utility sky-dusk {
-  background: linear-gradient(
-    180deg,
-    #b4d6ff 0%,
-    #dad5e0 22%,
-    #fbc8b2 56%,
-    #ffdcc0 100%
-  );
+  background: var(--sky-dusk);
+}
+
+/* Vollmond mit drei flachen Kratern */
+@utility moon {
+  background:
+    radial-gradient(circle at 33% 36%, #e3d8ba 0 11%, transparent 11.5%),
+    radial-gradient(circle at 62% 62%, #e3d8ba 0 15%, transparent 15.5%),
+    radial-gradient(circle at 66% 27%, #e3d8ba 0 6%, transparent 6.5%),
+    var(--color-moon);
 }
 
 @utility heading-1 {
@@ -130,7 +220,7 @@
     }
   }
   body {
-    @apply bg-white text-ink;
+    @apply bg-page text-ink;
     font-size: 19px;
     line-height: 1.55;
   }
@@ -144,7 +234,8 @@
 [data-rehype-pretty-code-figure] pre {
   overflow-x: auto;
   border-radius: var(--radius-card);
-  background-color: var(--color-mist);
+  background-color: #edf4fe; /* Die Codefarben sind für hellen Grund gemacht, auch nachts. */
+  color: #0d2145;
   padding: 1.25rem 1.5rem;
   font-size: 0.9375rem;
   line-height: 1.7;
@@ -152,4 +243,10 @@
 
 [data-rehype-pretty-code-figure] code {
   display: grid;
+}
+
+/* Beim Umschalten blendet die ganze Seite von Tag zu Nacht über. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
 }

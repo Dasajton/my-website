@@ -21,11 +21,11 @@ export default async function PrivacyPage({ params }: Props) {
   const isDE = locale === "de";
 
   return (
-    <Shell locale={locale} path={path} footerClassName="bg-white">
+    <Shell locale={locale} path={path} footerClassName="bg-page">
       <PageHeader>
         <h1 className="heading-1 text-[clamp(42px,7vw,88px)]">{t("privacy")}</h1>
       </PageHeader>
-      <div className="bg-white">
+      <div className="bg-page">
         <div className="wrap pt-4 pb-24">
           <div className="max-w-[38em] space-y-10">
           {/* Allgemein */}
@@ -111,6 +111,18 @@ export default async function PrivacyPage({ params }: Props) {
               {isDE
                 ? "Es werden keine Daten an Dritte übermittelt. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO."
                 : "No data is transmitted to third parties. Processing is carried out on the basis of Art. 6(1)(f) GDPR."}
+            </p>
+          </section>
+
+          {/* Tag- und Nachtansicht */}
+          <section>
+            <h2 className="heading-3 mb-3">
+              {isDE ? "Tag- und Nachtansicht" : "Day and Night View"}
+            </h2>
+            <p>
+              {isDE
+                ? `Wenn Sie im Menü zwischen Tag- und Nachtansicht wechseln, speichert Ihr Browser diese Wahl auf Ihrem Gerät (Local Storage, Eintrag \u201Eansicht\u201C), damit sie beim nächsten Besuch erhalten bleibt. Die Wahl wird nicht an mich oder an Dritte übertragen. Sie können den Eintrag jederzeit löschen, indem Sie die Websitedaten in Ihrem Browser entfernen. Die Speicherung erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG.`
+                : `If you switch between day and night view in the menu, your browser stores this choice on your device (local storage, entry "ansicht") so that it is kept for your next visit. The choice is not transmitted to me or to third parties. You can delete the entry at any time by clearing the website data in your browser. The storage is based on Section 25(2) No. 2 TDDDG.`}
             </p>
           </section>
 

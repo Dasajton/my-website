@@ -52,8 +52,8 @@ export async function HobbyHero({
                 className={cn(
                   "rounded-full px-[22px] py-3 font-semibold",
                   area.key === active
-                    ? "bg-ink text-white hover:bg-ink-hover"
-                    : "bg-white/75 hover:bg-white"
+                    ? "bg-button text-on-button hover:bg-button-hover"
+                    : "bg-pill hover:bg-pill-hover"
                 )}
               >
                 {t(`${area.key}.title`)}

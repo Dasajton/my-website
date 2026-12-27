@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Stars } from "@/components/scene/landscape";
 import { contact } from "@/data/site";
 import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./theme-toggle";
 
 type ShellProps = {
   locale: Locale;
@@ -35,28 +37,35 @@ export async function Shell({
   return (
     <div
       className={cn(
-        "flex min-h-dvh flex-col overflow-x-clip",
+        "relative isolate flex min-h-dvh flex-col overflow-x-clip",
         sky === "day" ? "sky-day" : "sky-evening"
       )}
     >
+      <Stars />
       <a
         href="#inhalt"
-        className="fixed top-4 left-4 z-2 -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:translate-y-0"
+        className="fixed top-4 left-4 z-2 -translate-y-24 rounded-full bg-button px-5 py-3 font-semibold text-on-button focus:translate-y-0"
       >
         {t("skip")}
       </a>
 
       <header className="relative z-1">
-        <div className="wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-3">
+        <div className="wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-2 min-[390px]:gap-x-3 md:gap-x-9">
           <Link
             href={`/${locale}`}
-            className="py-2.5 text-lg font-bold min-[390px]:text-xl whitespace-nowrap hover:text-link-hover"
+            className="py-2.5 text-[17px] font-bold min-[375px]:text-lg min-[430px]:text-xl whitespace-nowrap hover:text-link-hover"
           >
             David Sajitz
           </Link>
           <nav
             aria-label={t("label")}
-            className="flex gap-3 text-[15px] font-medium min-[390px]:gap-[18px] min-[390px]:text-base md:gap-9 md:text-lg"
+            className={cn(
+              "flex gap-3 text-[15px] font-medium max-[374px]:gap-2.5 max-[374px]:text-sm min-[430px]:gap-[18px] min-[430px]:text-base md:ml-auto md:gap-9 md:text-lg",
+              // Passt das Menü nicht neben den Namen, rutscht es in eine zweite Zeile.
+              locale === "de"
+                ? "max-[359px]:order-last max-[359px]:w-full"
+                : "max-[389px]:order-last max-[389px]:w-full"
+            )}
           >
             {navItems.map((item) => (
               <Link
@@ -73,6 +82,7 @@ export async function Shell({
               </Link>
             ))}
           </nav>
+          <ThemeToggle label={t("night")} />
         </div>
       </header>
 

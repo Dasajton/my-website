@@ -22,7 +22,7 @@ export function PainterScene({ label }: { label: string }) {
         d="M0 340 C 160 300 300 330 420 350 S 580 350 640 326 V440 H0 Z"
         fill="var(--color-hill-evening-mid)"
       />
-      <path d="M0 392 C 180 366 420 376 640 396 V440 H0 Z" fill="#ffffff" />
+      <path d="M0 392 C 180 366 420 376 640 396 V440 H0 Z" fill="var(--color-card)" />
       <g transform="translate(110 78) scale(.74)">{figures.painter}</g>
     </svg>
   );
@@ -42,7 +42,7 @@ export function TrainingScene({ label }: { label: string }) {
         d="M0 330 C 160 350 300 320 420 334 S 580 360 640 340 V440 H0 Z"
         fill="var(--color-hill-evening-mid)"
       />
-      <path d="M0 396 C 180 376 420 366 640 392 V440 H0 Z" fill="#ffffff" />
+      <path d="M0 396 C 180 376 420 366 640 392 V440 H0 Z" fill="var(--color-card)" />
       <g transform="translate(300 62) scale(.74)">{figures.handstand}</g>
       <g transform="translate(90 112) scale(.64)">{figures.tree}</g>
     </svg>
@@ -59,12 +59,12 @@ export function DeskScene({ label }: { label: string }) {
       className="block h-auto w-full rounded-t-card"
     >
       <rect width="400" height="400" fill="var(--color-sky-soft)" />
-      <circle cx="268" cy="124" r="78" fill="#ffffff" />
+      <circle cx="268" cy="124" r="78" fill="var(--color-sun-desk)" />
       <path
         d="M0 270 C 80 226 170 236 240 266 S 350 282 400 250 V400 H0 Z"
         fill="var(--color-hill-day-back)"
       />
-      <path d="M0 346 C 120 330 270 332 400 350 V400 H0 Z" fill="#ffffff" />
+      <path d="M0 346 C 120 330 270 332 400 350 V400 H0 Z" fill="var(--color-page)" />
       <path d="M212 248 H362" stroke={INK} strokeWidth="12" />
       <path d="M232 250 L224 346 M342 250 L350 346" stroke={INK} strokeWidth="10" />
       <path d="M262 236 H306 L326 184" stroke={INK} strokeWidth="9" />

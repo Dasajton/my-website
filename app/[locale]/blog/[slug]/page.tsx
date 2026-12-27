@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { frontmatter, content } = post;
 
   return (
-    <Shell locale={locale} path={`/blog/${slug}`} footerClassName="bg-white">
+    <Shell locale={locale} path={`/blog/${slug}`} footerClassName="bg-page">
       <article>
         <PageHeader>
           <Link href={`/${locale}/blog`} className="text-link py-2">
@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
             {formatDate(frontmatter.date, locale)}
           </time>
         </PageHeader>
-        <div className="bg-white">
+        <div className="bg-page">
           <div className="wrap pt-4 pb-24">
             <div className="max-w-[38em]">
               {frontmatter.image && (

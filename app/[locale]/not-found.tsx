@@ -9,7 +9,7 @@ export default async function NotFound() {
   const t = await getTranslations("notFound");
 
   return (
-    <Shell locale={locale} path="" footerClassName="bg-white">
+    <Shell locale={locale} path="" footerClassName="bg-page">
       <section className="relative flex min-h-[70dvh] items-start">
         <Sun time="day" className="top-6 right-[12%] w-[clamp(130px,19vw,240px)]" />
         <Hills time="day" className="h-[clamp(120px,17vw,220px)]" />

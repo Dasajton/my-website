@@ -20,11 +20,11 @@ export default async function ImpressumPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <Shell locale={locale} path={path} footerClassName="bg-white">
+    <Shell locale={locale} path={path} footerClassName="bg-page">
       <PageHeader>
         <h1 className="heading-1 text-[clamp(42px,7vw,88px)]">{t("impressum")}</h1>
       </PageHeader>
-      <div className="bg-white">
+      <div className="bg-page">
         <div className="wrap pt-4 pb-24">
           <div className="max-w-[38em] space-y-10">
           <section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Script from "next/script";
 import { getTranslations } from "next-intl/server";
+import { themeScript } from "@/components/site/theme-toggle";
 import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
@@ -47,7 +48,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   const locale = await getPageLocale(params);
 
   return (
-    <html lang={locale} className={figtree.variable}>
+    <html lang={locale} className={figtree.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
           <Script

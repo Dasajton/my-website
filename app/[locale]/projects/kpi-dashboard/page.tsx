@@ -40,13 +40,13 @@ export default async function KpiDashboardPage({ params }: Props) {
             name="kpiOverview"
             sizes="(min-width: 1240px) 1176px, 94vw"
             preload
-            className="mt-7 rounded-card shadow-[0_40px_90px_rgba(20,58,120,0.28)] max-sm:rounded-2xl"
+            className="mt-7 rounded-card shadow-[0_40px_90px_var(--screen-shadow)] night:outline night:outline-frame max-sm:rounded-2xl"
           />
           <p className="text-[17px]">{t("note")}</p>
         </div>
       </section>
 
-      <div className="bg-white">
+      <div className="bg-page">
         <section aria-labelledby="fragen" className="wrap pt-20 pb-[104px]">
           <h2 id="fragen" className="heading-2 mb-11 max-w-[14em]">
             {t("questions.title")}

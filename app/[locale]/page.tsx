@@ -49,12 +49,24 @@ const jsonLd = {
 
 const services = ["websites", "webapps", "automation", "other"] as const;
 
-/** Der Ablauf folgt der Sonne: morgens blass, abends kräftig. */
+/** Der Ablauf folgt der Sonne: morgens blass, abends kräftig. Nachts wird der Mond voll. */
 const steps = [
-  { key: "listen", sun: "bg-[#ffe9b0]", offset: "lg:mt-[110px]" },
-  { key: "plan", sun: "bg-[#ffd58f]", offset: "lg:mt-5" },
-  { key: "build", sun: "bg-[#ffb87f]", offset: "lg:mt-5" },
-  { key: "handOver", sun: "bg-[#ff9a6b]", offset: "lg:mt-[110px]" },
+  {
+    key: "listen",
+    disc: "bg-[#ffe9b0] night:bg-moon-shade night:shadow-[inset_-13px_0_0_0_var(--color-moon)]",
+    offset: "lg:mt-[110px]",
+  },
+  {
+    key: "plan",
+    disc: "bg-[#ffd58f] night:bg-[linear-gradient(90deg,var(--color-moon-shade)_50%,var(--color-moon)_50%)]",
+    offset: "lg:mt-5",
+  },
+  {
+    key: "build",
+    disc: "bg-[#ffb87f] night:bg-moon night:shadow-[inset_13px_0_0_0_var(--color-moon-shade)]",
+    offset: "lg:mt-5",
+  },
+  { key: "handOver", disc: "bg-[#ff9a6b] night:bg-moon", offset: "lg:mt-[110px]" },
 ] as const;
 
 const eveningColumn = "w-[260px] lg:mr-[clamp(0px,7vw,100px)] lg:w-[300px]";
@@ -90,20 +102,20 @@ export default async function HomePage({ params }: Props) {
               name="kpiOverview"
               sizes="(min-width: 1100px) 950px, 92vw"
               preload
-              className="rounded-card shadow-[0_40px_90px_rgba(20,58,120,0.28)] max-sm:rounded-2xl"
+              className="rounded-card shadow-[0_40px_90px_var(--screen-shadow)] night:outline night:outline-frame max-sm:rounded-2xl"
             />
             <ProjectImage
               locale={locale}
               name="financepalOverview"
               sizes="(min-width: 1100px) 220px, 21vw"
               preload
-              className="absolute right-0 -bottom-12 aspect-[780/1620] w-[21%] rounded-card border-[6px] border-white shadow-[0_30px_70px_rgba(20,58,120,0.35)] max-sm:rounded-2xl max-sm:border-[3px]"
+              className="absolute right-0 -bottom-12 aspect-[780/1620] w-[21%] rounded-card border-[6px] border-frame shadow-[0_30px_70px_var(--screen-shadow)] max-sm:rounded-2xl max-sm:border-[3px]"
             />
           </div>
         </div>
       </section>
 
-      <div className="bg-white">
+      <div className="bg-page">
         <section aria-labelledby="angebot" className="wrap pt-[72px] pb-28">
           <h2 id="angebot" className="heading-2 mb-11">
             {t("services.title")}
@@ -149,16 +161,16 @@ export default async function HomePage({ params }: Props) {
             >
               <path
                 d="M28 138 C 120 84 220 48 330 48 C 430 26 532 26 632 48 C 742 48 842 84 934 138"
-                stroke="#c7defb"
+                stroke="var(--color-orbit)"
                 strokeWidth="3"
                 strokeDasharray="2 10"
                 strokeLinecap="round"
               />
             </svg>
             <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map(({ key, sun, offset }) => (
+              {steps.map(({ key, disc, offset }) => (
                 <li key={key} className={cn("flex flex-col gap-3", offset)}>
-                  <span aria-hidden="true" className={cn("size-14 rounded-full", sun)} />
+                  <span aria-hidden="true" className={cn("size-14 rounded-full", disc)} />
                   <h3 className="heading-3 mt-1.5">{t(`process.${key}.title`)}</h3>
                   <p className="max-w-[30em]">{t(`process.${key}.text`)}</p>
                 </li>

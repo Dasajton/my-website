@@ -16,7 +16,7 @@ type HillsProps = {
 /** Hügelkette am unteren Rand. Der vordere Hügel geht in den nächsten Abschnitt über. */
 export function Hills({ time, className }: HillsProps) {
   const { back, mid } = hillColors[time];
-  const front = time === "day" ? "#ffffff" : "var(--color-cream)";
+  const front = time === "day" ? "var(--color-page)" : "var(--color-cream)";
 
   return (
     <svg
@@ -52,9 +52,35 @@ export function Sun({ time, className }: SunProps) {
       aria-hidden="true"
       className={cn(
         "absolute aspect-square rounded-full",
-        time === "day" ? "bg-white/75" : "bg-sun-evening",
+        time === "day" ? "bg-sun-day night:moon night:w-[clamp(46px,9vw,120px)] max-md:night:top-0" : "bg-sun-evening",
         className
       )}
     />
+  );
+}
+
+/** x, y und Radius. In der Mitte stehen nur wenige, dort liegt der Text. */
+const stars = [
+  [64, 112, 1.6], [138, 262, 1.2], [222, 76, 1.1], [262, 176, 2], [318, 318, 1.2],
+  [372, 96, 1.3], [438, 226, 1.1], [500, 44, 1.7], [548, 150, 1], [566, 300, 1.4],
+  [640, 86, 1.1], [716, 96, 1.4], [806, 80, 1], [934, 118, 1.6], [902, 330, 1.1],
+  [964, 206, 1.2], [1018, 82, 1.9], [1072, 288, 1.4], [1130, 150, 1.1], [1188, 362, 1.6],
+  [1252, 244, 1.2], [1300, 92, 1.4], [1356, 318, 1.9], [1402, 178, 1.2],
+] as const;
+
+/** Sternenhimmel hinter der Seite, nur nachts */
+export function Stars() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 420"
+      preserveAspectRatio="xMidYMin slice"
+      fill="var(--color-moon)"
+      className="absolute inset-x-0 top-0 -z-1 hidden h-[420px] w-full night:block"
+    >
+      {stars.map(([x, y, r]) => (
+        <circle key={x} cx={x} cy={y} r={r} opacity={r > 1.5 ? 0.95 : 0.6} />
+      ))}
+    </svg>
   );
 }

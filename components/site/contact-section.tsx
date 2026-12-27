@@ -26,7 +26,7 @@ export async function ContactSection({
       id={id}
       className={cn(
         "bg-linear-to-b to-sky",
-        from === "white" ? "from-white" : "from-mist"
+        from === "white" ? "from-page" : "from-mist"
       )}
     >
       <div className="wrap flex flex-col items-center gap-[22px] pt-[88px] pb-[104px] text-center">

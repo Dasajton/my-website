@@ -2,8 +2,8 @@
  * Baukasten für die Figuren: Strichmännchen mit athletischem Körperbau.
  * Eine Pose gibt nur Gelenkpunkte an, die Form entsteht hier.
  */
-export const INK = "var(--color-ink)";
-export const SHIRT = "#ffffff";
+export const INK = "var(--color-figure)";
+export const SHIRT = "var(--color-shirt)";
 
 type Point = readonly [x: number, y: number];
 /** Stelle auf der Achse (0 bis 1) und halbe Dicke auf beiden Seiten */

@@ -34,7 +34,7 @@ function AreaCard({ href, scene, title, text }: AreaCardProps) {
   return (
     <Link
       href={href}
-      className="lift block min-w-0 overflow-hidden rounded-card bg-white"
+      className="lift block min-w-0 overflow-hidden rounded-card bg-card"
     >
       {scene}
       <div className="px-[clamp(24px,3vw,36px)] pt-7 pb-9">

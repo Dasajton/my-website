@@ -20,9 +20,9 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | Alle Texte | `messages/de.json` und `messages/en.json` |
 | E-Mail-Adresse und Profile | `data/site.ts` |
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
-| Projektbilder | `public/images/projects/` und `data/images.ts` |
+| Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
 | Blogartikel | `content/blog/de/` und `content/blog/en/`, gleicher Dateiname |
-| Farben und Schriftgrößen | `app/globals.css` |
+| Farben und Schriftgrößen | `app/globals.css`, Nachtfarben im Block `[data-theme="night"]` |
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.
 

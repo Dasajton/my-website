@@ -40,7 +40,7 @@ export async function KpiCard({ locale, heading: Heading = "h3" }: CardProps) {
   return (
     <Link
       href={`/${locale}/projects/kpi-dashboard`}
-      className="lift flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-ink pt-10 pl-[clamp(24px,3vw,40px)] text-white"
+      className="lift flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-panel pt-10 pl-[clamp(24px,3vw,40px)] text-white"
     >
       <div className="pr-10">
         <Heading className={titleClass}>{t("title")}</Heading>

@@ -23,12 +23,12 @@ export default async function BlogPage({ params }: Props) {
   const posts = getBlogPosts(locale);
 
   return (
-    <Shell locale={locale} path={path} footerClassName="bg-white">
+    <Shell locale={locale} path={path} footerClassName="bg-page">
       <PageHeader>
         <h1 className="heading-1 text-[clamp(56px,9.4vw,122px)]">{t("title")}</h1>
         <p className="text-[22px]">{t("text")}</p>
       </PageHeader>
-      <div className="bg-white">
+      <div className="bg-page">
         <div className="wrap flex flex-col gap-14 pt-8 pb-28">
           {posts.length === 0 && <p>{t("empty")}</p>}
           {posts.map(({ slug, frontmatter }) => (
