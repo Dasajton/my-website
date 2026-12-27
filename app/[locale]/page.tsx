@@ -198,7 +198,7 @@ export default async function HomePage({ params }: Props) {
           </PlayOnView>
         </section>
 
-        <section id="ueber-mich" className="wrap scroll-mt-10 pb-28">
+        <section id="ueber-mich" className="wrap scroll-mt-27 pb-28">
           <div className="grid items-center gap-x-16 gap-y-10 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
             <div className="w-full max-w-[380px]">
               {portrait ? (

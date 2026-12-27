@@ -22,6 +22,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
 | Blogartikel | `content/blog/de/` und `content/blog/en/`, gleicher Dateiname |
+| Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |
 | Bewegung (Sonne, Mond, Hügel) | `app/globals.css`, Block "Bewegung", gestartet von `components/scene/play-on-view.tsx` |
 | Farben und Schriftgrößen | `app/globals.css`, Nachtfarben im Block `[data-theme="night"]` |
 

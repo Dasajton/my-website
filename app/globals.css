@@ -18,6 +18,8 @@
   --color-pill-hover: #ffffff;
 
   --color-page: #ffffff;
+  --color-bar: #ffffff;
+  --color-bar-edge: rgb(13 33 69 / 0.05);
   --color-sky: #b4d6ff;
   --color-sky-soft: #d8e9ff;
   --color-mist: #edf4fe;
@@ -78,6 +80,8 @@
   --color-pill-hover: rgb(255 255 255 / 0.24);
 
   --color-page: #0f1a38;
+  --color-bar: #22356a;
+  --color-bar-edge: rgb(255 255 255 / 0.1);
   --color-sky: #1c2e60;
   --color-sky-soft: #1c2c57;
   --color-mist: #16234a;
@@ -224,9 +228,167 @@
     font-size: 19px;
     line-height: 1.55;
   }
+  /* Platz für das mitlaufende Menü, damit es weder Sprungziele noch Fokus verdeckt */
+  main,
+  :is(main, footer) :is(a, button, [id]) {
+    scroll-margin-top: 84px;
+  }
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 4px;
+  }
+}
+
+/*
+ * Mitlaufendes Menü: Ganz oben liegt es frei im Himmel. Beim Scrollen rücken Name,
+ * Links und Sonne zu einer schmalen Leiste zusammen (components/site/floating-header.tsx).
+ * Alles folgt aus --float: 0 ist oben, 1 ist die Leiste. Der Platz im Kopf bleibt
+ * dabei gleich, die Seite darunter springt also nicht.
+ */
+@property --float {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Sehr schmale Handys: Die Links stehen oben unter dem Namen und rücken in der Leiste daneben. */
+@utility menu-two-lines {
+  --bar-y: 11px;
+  --row-middle: 23px;
+  --links-x: calc(58px + (100cqw - 320px) * 0.45);
+  --links-y: -100%;
+  & .menu-links {
+    order: 9999;
+    width: 100%;
+  }
+}
+
+.site-header {
+  position: relative;
+  container-type: inline-size;
+
+  /* Ohne JavaScript fehlt data-floating, dann bleibt das Menü einfach oben. */
+  &[data-floating] {
+    position: sticky;
+    top: 0;
+    pointer-events: none;
+    & :is(a, button) {
+      pointer-events: auto;
+    }
+  }
+  &[data-floating="true"] {
+    --float: 1;
+    --color-pill: var(--color-mist);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: --float 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+@layer components {
+  .menu-bar {
+    --bar-y: -4px;
+    --bar-height: 52px;
+    --row-middle: 38px;
+    --name-x: 4px;
+    --links-x: -24px;
+    --links-y: 0px;
+    --toggle-x: 0px;
+    --edge: 8px;
+    --stretch: 0.03;
+    position: relative;
+    transform: translateY(calc(var(--bar-y) * var(--float)));
+
+    @media (width >= 40rem) {
+      --pad: clamp(20px, 3vw, 32px); /* wie bei wrap */
+      --tuck: max(0px, (min(100cqw, 1240px) - 2 * var(--pad) - 720px) / 2);
+      --name-x: max(4px, var(--tuck));
+      --links-x: calc(-1 * var(--tuck));
+      --toggle-x: calc(-1 * var(--tuck));
+      --edge: max(8px, var(--pad) + var(--tuck) - 26px);
+    }
+    @media (width >= 56rem) {
+      --stretch: 0.33;
+    }
+    @media (width >= 68rem) {
+      --stretch: 0.6;
+    }
+    @media (width >= 40rem) and (height >= 30rem) {
+      --bar-y: 6px;
+      --bar-height: 60px;
+    }
+  }
+}
+
+.menu-name,
+.menu-links,
+.menu-toggle {
+  transform: translate(calc(var(--x) * var(--float)), calc(var(--y, 0px) * var(--float)));
+}
+.menu-name {
+  --x: var(--name-x);
+}
+.menu-links {
+  --x: var(--links-x);
+  --y: var(--links-y);
+}
+.menu-toggle {
+  --x: var(--toggle-x);
+}
+
+/* Auf dem Handy reicht in der Leiste der Vorname, so bekommen die Links Luft. */
+.menu-surname {
+  @media (width < 40rem) {
+    opacity: calc(1 - var(--float) * 1.5);
+  }
+}
+
+@layer components {
+  .menu-surface {
+    /* Beginnt breiter und zieht sich zusammen. Der Radius gleicht die Dehnung aus. */
+    --scale: calc(1 + var(--stretch) * (1 - var(--float)));
+    position: absolute;
+    top: calc(var(--row-middle) - var(--bar-height) / 2);
+    height: var(--bar-height);
+    inset-inline: var(--edge);
+    border-radius: calc(var(--bar-height) / 2 / var(--scale)) / calc(var(--bar-height) / 2);
+    transform: scaleX(var(--scale));
+    opacity: var(--float);
+    background-color: var(--color-bar);
+    box-shadow:
+      0 14px 34px -14px var(--screen-shadow),
+      inset 0 0 0 1px var(--color-bar-edge);
+  }
+}
+
+/* Ist gerade kein Anfragebutton zu sehen, übernimmt "Kontakt" in der Leiste diese Rolle. */
+@media (width >= 48rem) {
+  .menu-contact {
+    position: relative;
+    isolation: isolate;
+    transition: color 0.35s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 5px -18px;
+      z-index: -1;
+      border-radius: 999px;
+      background-color: var(--color-button);
+      opacity: 0;
+      transition:
+        opacity 0.35s,
+        background-color 0.2s;
+    }
+    [data-contact="true"] & {
+      color: var(--color-on-button);
+      &::before {
+        opacity: 1;
+      }
+      &:hover::before {
+        background-color: var(--color-button-hover);
+      }
+    }
   }
 }
 

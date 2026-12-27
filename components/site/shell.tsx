@@ -4,6 +4,7 @@ import { Stars } from "@/components/scene/landscape";
 import { contact } from "@/data/site";
 import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { FloatingHeader } from "./floating-header";
 import { ThemeToggle } from "./theme-toggle";
 
 type ShellProps = {
@@ -49,23 +50,27 @@ export async function Shell({
         {t("skip")}
       </a>
 
-      <header className="relative z-1">
-        <div className="wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-2 min-[390px]:gap-x-3 md:gap-x-9">
+      <FloatingHeader className="z-1">
+        <div
+          className={cn(
+            "menu-bar wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-2 min-[390px]:gap-x-3 md:gap-x-9",
+            // Passt das Menü nicht neben den Namen, rutscht es in eine zweite Zeile.
+            locale === "de" ? "max-[359px]:menu-two-lines" : "max-[389px]:menu-two-lines"
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn("menu-surface", sky === "evening" && "night:bg-card")}
+          />
           <Link
             href={`/${locale}`}
-            className="py-2.5 text-[17px] font-bold min-[375px]:text-lg min-[430px]:text-xl whitespace-nowrap hover:text-link-hover"
+            className="menu-name py-2.5 text-[17px] font-bold min-[375px]:text-lg min-[430px]:text-xl whitespace-nowrap hover:text-link-hover"
           >
-            David Sajitz
+            David<span className="menu-surname"> Sajitz</span>
           </Link>
           <nav
             aria-label={t("label")}
-            className={cn(
-              "flex gap-3 text-[15px] font-medium max-[374px]:gap-2.5 max-[374px]:text-sm min-[430px]:gap-[18px] min-[430px]:text-base md:ml-auto md:gap-9 md:text-lg",
-              // Passt das Menü nicht neben den Namen, rutscht es in eine zweite Zeile.
-              locale === "de"
-                ? "max-[359px]:order-last max-[359px]:w-full"
-                : "max-[389px]:order-last max-[389px]:w-full"
-            )}
+            className="menu-links flex gap-3 text-[15px] font-medium max-[374px]:gap-2.5 max-[374px]:text-sm min-[430px]:gap-[18px] min-[430px]:text-base md:ml-auto md:gap-9 md:text-lg"
           >
             {navItems.map((item) => (
               <Link
@@ -75,6 +80,7 @@ export async function Shell({
                 className={cn(
                   "py-3 decoration-2 underline-offset-8 hover:text-link-hover",
                   item.key === active && "underline",
+                  item.key === "contact" && "menu-contact",
                   "className" in item && item.className
                 )}
               >
@@ -84,7 +90,7 @@ export async function Shell({
           </nav>
           <ThemeToggle label={t("night")} />
         </div>
-      </header>
+      </FloatingHeader>
 
       <main id="inhalt" className="flex flex-1 flex-col *:last:grow">
         {children}
