@@ -1,35 +1,54 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { EmptyArea } from "@/components/hobby/empty-area";
 import { HobbyHero } from "@/components/hobby/hobby-hero";
-import { Placeholder } from "@/components/hobby/placeholder";
 import { Figure } from "@/components/scene/figures";
 import { ClimbScene } from "@/components/scene/scenes";
 import { Shell } from "@/components/site/shell";
-import { training, trainingVisible } from "@/data/hobby";
+import { hasTraining, trainingPhotos } from "@/data/hobby";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: LocaleParams };
 
 const path = "/hobby/calisthenics-yoga";
+const titleClassName = "text-[clamp(48px,7.4vw,96px)]";
+const figureClassName = "h-[clamp(300px,36vw,460px)] w-auto";
 
 const steps = ["wall", "tuck", "handstand"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "hobby.training" });
-  return pageMetadata({ locale, path, title: t("title"), description: t("text") });
+  return pageMetadata({
+    locale,
+    path,
+    title: t("title"),
+    description: hasTraining ? t("text") : t("soon"),
+  });
 }
 
 export default async function TrainingPage({ params }: Props) {
   const locale = await getPageLocale(params);
-  if (!trainingVisible) notFound();
   const t = await getTranslations({ locale, namespace: "hobby.training" });
 
-  const photos = [training.firstTry, training.today].filter((p) => p !== null);
-  const showPhotos = photos.length > 0 || !training.published;
+  if (!hasTraining) {
+    return (
+      <EmptyArea
+        locale={locale}
+        path={path}
+        area="training"
+        titleClassName={titleClassName}
+      >
+        <Figure
+          pose="wall"
+          label={t("empty.figureAlt")}
+          className={figureClassName}
+        />
+      </EmptyArea>
+    );
+  }
 
   return (
     <Shell
@@ -42,13 +61,14 @@ export default async function TrainingPage({ params }: Props) {
       <HobbyHero
         locale={locale}
         active="training"
-        titleClassName="text-[clamp(48px,7.4vw,96px)]"
+        titleClassName={titleClassName}
+        text={t("text")}
       >
         <Figure
           pose="handstand"
           label={t("figureAlt")}
           sway
-          className="h-[clamp(300px,36vw,460px)] w-auto"
+          className={figureClassName}
         />
       </HobbyHero>
 
@@ -71,32 +91,24 @@ export default async function TrainingPage({ params }: Props) {
           </ol>
         </section>
 
-        {showPhotos && (
-          <section aria-labelledby="fotos" className="wrap pb-[104px]">
-            <h2 id="fotos" className="heading-2 mb-8">
-              {t("photosTitle")}
-            </h2>
-            <div className="grid items-end gap-6 md:grid-cols-2">
-              {photos.map((photo) => (
-                <Image
-                  key={photo.src}
-                  src={photo.src}
-                  alt={photo.alt[locale]}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(min-width: 768px) 46vw, 92vw"
-                  className="h-auto w-full rounded-card"
-                />
-              ))}
-              {photos.length === 0 && (
-                <>
-                  <Placeholder label="Dein erster Versuch" className="aspect-square" />
-                  <Placeholder label="Dein aktueller Stand" className="aspect-4/5" />
-                </>
-              )}
-            </div>
-          </section>
-        )}
+        <section aria-labelledby="fotos" className="wrap pb-[104px]">
+          <h2 id="fotos" className="heading-2 mb-8">
+            {t("photosTitle")}
+          </h2>
+          <div className="grid items-end gap-6 md:grid-cols-2">
+            {trainingPhotos.map((photo) => (
+              <Image
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt[locale]}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 768px) 46vw, 92vw"
+                className="h-auto w-full rounded-card"
+              />
+            ))}
+          </div>
+        </section>
 
         <section className="wrap pb-[120px]">
           <h2 className="heading-2 mb-5">{t("yoga.title")}</h2>

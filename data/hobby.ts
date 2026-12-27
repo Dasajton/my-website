@@ -1,9 +1,10 @@
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Kunst und Calisthenics & Yoga sind fertig gebaut, aber noch verborgen.
- * Zum Freischalten Bilder nach public/images/hobby/ legen, unten eintragen und
- * published auf true setzen. Mit `npm run dev` sind beide Seiten schon jetzt zu sehen.
+ * Inhalte für Kunst und Calisthenics & Yoga.
+ * Bilder nach public/images/hobby/ legen und hier eintragen. Solange ein Bereich
+ * leer ist, zeigt seine Seite den Hinweis, dass bald die ersten Inhalte kommen.
+ * Mit dem ersten Eintrag erscheint automatisch die richtige Seite.
  */
 export type Photo = {
   src: string;
@@ -18,22 +19,10 @@ export type Artwork = Photo & {
   details: Record<Locale, string>;
 };
 
-export const art: { published: boolean; works: Artwork[] } = {
-  published: false,
-  works: [],
-};
+export const artworks: Artwork[] = [];
 
-export const training: {
-  published: boolean;
-  firstTry: Photo | null;
-  today: Photo | null;
-} = {
-  published: false,
-  firstTry: null,
-  today: null,
-};
+/** Handstandfotos, ältestes zuerst: erster Versuch, aktueller Stand */
+export const trainingPhotos: Photo[] = [];
 
-const showDrafts = process.env.NODE_ENV === "development";
-
-export const artVisible = art.published || showDrafts;
-export const trainingVisible = training.published || showDrafts;
+export const hasArt = artworks.length > 0;
+export const hasTraining = trainingPhotos.length > 0;

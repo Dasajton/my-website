@@ -26,14 +26,15 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.
 
-## Kunst und Calisthenics & Yoga freischalten
+## Kunst und Calisthenics & Yoga füllen
 
-Beide Unterseiten sind fertig, aber online noch verborgen. Lokal sind sie mit
-Platzhaltern zu sehen: `/de/hobby/kunst` und `/de/hobby/calisthenics-yoga`.
+Beide Seiten sind online. Solange sie leer sind, weisen sie darauf hin, dass bald
+die ersten Inhalte kommen.
 
 1. Bilder nach `public/images/hobby/` legen.
 2. In `data/hobby.ts` eintragen.
-3. Dort `published` auf `true` setzen.
+
+Mit dem ersten Eintrag erscheint automatisch die Galerie oder die Trainingsseite.
 
 ## Veröffentlichen
 

@@ -1,30 +1,52 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { EmptyArea } from "@/components/hobby/empty-area";
 import { HobbyHero } from "@/components/hobby/hobby-hero";
-import { Placeholder } from "@/components/hobby/placeholder";
 import { Figure } from "@/components/scene/figures";
 import { Sentences } from "@/components/site/sentences";
 import { Shell } from "@/components/site/shell";
-import { art, artVisible } from "@/data/hobby";
+import { artworks, hasArt } from "@/data/hobby";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: LocaleParams };
 
 const path = "/hobby/kunst";
+const titleClassName = "text-[clamp(64px,11vw,142px)]";
+const figureClassName = "h-auto w-full max-w-[470px]";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "hobby.art" });
-  return pageMetadata({ locale, path, title: t("title"), description: t("text") });
+  return pageMetadata({
+    locale,
+    path,
+    title: t("title"),
+    description: hasArt ? t("text") : t("soon"),
+  });
 }
 
 export default async function ArtPage({ params }: Props) {
   const locale = await getPageLocale(params);
-  if (!artVisible) notFound();
   const t = await getTranslations({ locale, namespace: "hobby.art" });
+
+  if (!hasArt) {
+    return (
+      <EmptyArea
+        locale={locale}
+        path={path}
+        area="art"
+        titleClassName={titleClassName}
+      >
+        <Figure
+          pose="painterBlank"
+          label={t("empty.figureAlt")}
+          className={figureClassName}
+        />
+      </EmptyArea>
+    );
+  }
 
   return (
     <Shell
@@ -34,8 +56,13 @@ export default async function ArtPage({ params }: Props) {
       active="hobby"
       footerClassName="bg-cream"
     >
-      <HobbyHero locale={locale} active="art" titleClassName="text-[clamp(64px,11vw,142px)]">
-        <Figure pose="painter" label={t("figureAlt")} className="h-auto w-full max-w-[470px]" />
+      <HobbyHero
+        locale={locale}
+        active="art"
+        titleClassName={titleClassName}
+        text={t("text")}
+      >
+        <Figure pose="painter" label={t("figureAlt")} className={figureClassName} />
       </HobbyHero>
 
       <div className="bg-cream">
@@ -43,7 +70,7 @@ export default async function ArtPage({ params }: Props) {
           aria-label={t("worksLabel")}
           className="wrap gap-6 pt-[72px] pb-[88px] sm:columns-2 lg:columns-3"
         >
-          {art.works.map((work) => (
+          {artworks.map((work) => (
             <figure key={work.src} className="mb-10 break-inside-avoid">
               <Image
                 src={work.src}
@@ -59,13 +86,6 @@ export default async function ArtPage({ params }: Props) {
               </figcaption>
             </figure>
           ))}
-          {art.works.length === 0 && (
-            <>
-              <Placeholder label="Gemaltes" className="mb-10 aspect-4/5" />
-              <Placeholder label="Gezeichnetes" className="mb-10 aspect-square" />
-              <Placeholder label="Geformtes" className="mb-10 aspect-3/4" />
-            </>
-          )}
         </section>
         <section className="wrap pb-[120px]">
           <h2 className="heading-2 mb-5 max-w-[15em]">

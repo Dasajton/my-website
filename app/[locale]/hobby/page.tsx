@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Hills, Sun } from "@/components/scene/landscape";
 import { PainterScene, TrainingScene } from "@/components/scene/scenes";
 import { Shell } from "@/components/site/shell";
-import { artVisible, trainingVisible } from "@/data/hobby";
+import { hasArt, hasTraining } from "@/data/hobby";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -24,16 +24,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 type AreaCardProps = {
-  /** Ohne Adresse ist die Unterseite noch verborgen, die Karte bleibt reiner Text. */
-  href?: string;
+  href: string;
   scene: React.ReactNode;
   title: string;
   text: string;
 };
 
 function AreaCard({ href, scene, title, text }: AreaCardProps) {
-  const content = (
-    <>
+  return (
+    <Link
+      href={href}
+      className="lift block min-w-0 overflow-hidden rounded-card bg-white"
+    >
       {scene}
       <div className="px-[clamp(24px,3vw,36px)] pt-7 pb-9">
         <h2 className="mb-2 text-4xl leading-[1.1] font-bold tracking-[-0.03em]">
@@ -41,16 +43,7 @@ function AreaCard({ href, scene, title, text }: AreaCardProps) {
         </h2>
         <p className="max-w-[30em]">{text}</p>
       </div>
-    </>
-  );
-  const className = "block min-w-0 overflow-hidden rounded-card bg-white";
-
-  return href ? (
-    <Link href={href} className={`lift ${className}`}>
-      {content}
     </Link>
-  ) : (
-    <div className={className}>{content}</div>
   );
 }
 
@@ -86,16 +79,16 @@ export default async function HobbyPage({ params }: Props) {
           className="wrap relative -top-10 grid items-start gap-6 pb-[72px] md:grid-cols-2"
         >
           <AreaCard
-            href={artVisible ? `/${locale}/hobby/kunst` : undefined}
+            href={`/${locale}/hobby/kunst`}
             scene={<PainterScene label={t("art.figureAlt")} />}
             title={t("art.title")}
-            text={artVisible ? t("art.text") : t("art.soon")}
+            text={hasArt ? t("art.text") : t("art.soon")}
           />
           <AreaCard
-            href={trainingVisible ? `/${locale}/hobby/calisthenics-yoga` : undefined}
+            href={`/${locale}/hobby/calisthenics-yoga`}
             scene={<TrainingScene label={t("training.sceneAlt")} />}
             title={t("training.title")}
-            text={trainingVisible ? t("training.text") : t("training.soon")}
+            text={hasTraining ? t("training.text") : t("training.soon")}
           />
         </section>
       </div>

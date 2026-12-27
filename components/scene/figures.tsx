@@ -48,16 +48,11 @@ const tree = (
   </>
 );
 
-const painter = (
+const painterBlank = (
   <>
     <path d="M330 430 L372 190 M470 430 L428 190" stroke={INK} strokeWidth="14" />
     <path d="M300 330 H500" stroke={INK} strokeWidth="14" />
     <rect x="306" y="112" width="188" height="212" rx="6" fill="#ffffff" />
-    <path
-      d="M340 268 C 366 196 392 214 402 250 S 440 270 462 188"
-      stroke="#f2704a"
-      strokeWidth="20"
-    />
     <path d="M112 430 L122 290" stroke={INK} strokeWidth="22" />
     <path d="M172 430 L152 290" stroke={INK} strokeWidth="22" />
     <path d="M137 270 L137 186" stroke={SHIRT} strokeWidth="64" />
@@ -68,7 +63,18 @@ const painter = (
   </>
 );
 
-export const figures = { handstand, wall, tuck, tree, painter };
+const painter = (
+  <>
+    {painterBlank}
+    <path
+      d="M340 268 C 366 196 392 214 402 250 S 440 270 462 188"
+      stroke="#f2704a"
+      strokeWidth="20"
+    />
+  </>
+);
+
+export const figures = { handstand, wall, tuck, tree, painter, painterBlank };
 
 const viewBoxes: Record<keyof typeof figures, string> = {
   handstand: "0 0 300 441",
@@ -76,6 +82,7 @@ const viewBoxes: Record<keyof typeof figures, string> = {
   tuck: "0 0 300 441",
   tree: "0 0 300 441",
   painter: "60 70 460 372",
+  painterBlank: "60 70 460 372",
 };
 
 type FigureProps = {

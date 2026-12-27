@@ -207,6 +207,11 @@
       "title": "Kunst",
       "text": "2027 fange ich an: malen, zeichnen, formen. Hier hängt alles, auch die ersten Versuche.",
       "soon": "2027 fange ich an: malen, zeichnen, formen. Die ersten Versuche zeige ich dann hier.",
+      "empty": {
+        "title": "Hier gibt es noch nichts zu sehen.",
+        "text": "2027 fange ich an zu malen, zu zeichnen und zu formen. Bald kommen hier die ersten Werke dazu.",
+        "figureAlt": "Figur steht mit dem Pinsel vor einer leeren Leinwand"
+      },
       "figureAlt": "Figur malt an einer Staffelei",
       "worksLabel": "Werke",
       "motto": {
@@ -218,6 +223,11 @@
       "title": "Calisthenics & Yoga",
       "text": "Mein Ziel ist der freie, saubere Handstand. Hier siehst du, wie weit ich bin.",
       "soon": "Mein Ziel ist der freie, saubere Handstand. Den Weg dahin zeige ich hier ab 2027.",
+      "empty": {
+        "title": "Hier gibt es noch nichts zu sehen.",
+        "text": "Ich übe den freien, sauberen Handstand. Bald kommen hier die ersten Fotos und Fortschritte dazu.",
+        "figureAlt": "Figur übt den Handstand an der Wand"
+      },
       "figureAlt": "Figur im Handstand vor der Abendsonne",
       "sceneAlt": "Zwei Figuren, eine in der Yoga-Haltung Baum, eine im Handstand",
       "path": {

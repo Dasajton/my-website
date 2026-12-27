@@ -207,6 +207,11 @@
       "title": "Art",
       "text": "I'm starting in 2027: painting, drawing, sculpting. Everything hangs here, first attempts included.",
       "soon": "I'm starting in 2027: painting, drawing, sculpting. My first attempts will go up here.",
+      "empty": {
+        "title": "Nothing to see here yet.",
+        "text": "In 2027 I'm starting to paint, draw and sculpt. The first works will be up here soon.",
+        "figureAlt": "Figure holding a brush in front of an empty canvas"
+      },
       "figureAlt": "Figure painting at an easel",
       "worksLabel": "Works",
       "motto": {
@@ -218,6 +223,11 @@
       "title": "Calisthenics & yoga",
       "text": "My goal is a clean, free-standing handstand. Here you can see how far I've got.",
       "soon": "My goal is a clean, free-standing handstand. I'll show the way there from 2027.",
+      "empty": {
+        "title": "Nothing to see here yet.",
+        "text": "I'm practising a clean, free-standing handstand. The first photos and progress will be up here soon.",
+        "figureAlt": "Figure practising a handstand against a wall"
+      },
       "figureAlt": "Figure in a handstand in front of the setting sun",
       "sceneAlt": "Two figures, one in the yoga tree pose, one in a handstand",
       "path": {

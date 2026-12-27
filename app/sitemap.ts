@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { art, training } from "@/data/hobby";
 import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { getBlogPost, getBlogSlugs } from "@/lib/mdx";
@@ -10,8 +9,8 @@ const pages = [
   "/projects/financepal",
   "/projects/kpi-dashboard",
   "/hobby",
-  ...(art.published ? ["/hobby/kunst"] : []),
-  ...(training.published ? ["/hobby/calisthenics-yoga"] : []),
+  "/hobby/kunst",
+  "/hobby/calisthenics-yoga",
   "/blog",
   "/impressum",
   "/privacy",
