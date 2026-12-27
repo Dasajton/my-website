@@ -49,7 +49,10 @@ const jsonLd = {
 
 const services = ["websites", "webapps", "automation", "other"] as const;
 
-/** Der Ablauf folgt der Sonne: morgens blass, abends kräftig. Nachts wird der Mond voll. */
+/**
+ * Der Ablauf folgt der Sonne: morgens blass, abends kräftig. Nachts wird der Mond voll.
+ * Beim Scrollen wandert sie von Schritt zu Schritt (app/globals.css, "Bewegung beim Scrollen").
+ */
 const steps = [
   {
     key: "listen",
@@ -151,7 +154,7 @@ export default async function HomePage({ params }: Props) {
           <h2 id="ablauf" className="heading-2 mb-10">
             {t("process.title")}
           </h2>
-          <div className="relative">
+          <div className="walk relative">
             <svg
               aria-hidden="true"
               viewBox="0 0 1176 180"
@@ -168,14 +171,24 @@ export default async function HomePage({ params }: Props) {
               />
             </svg>
             <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map(({ key, disc, offset }) => (
+              {steps.map(({ key, disc, offset }, index) => (
                 <li key={key} className={cn("flex flex-col gap-3", offset)}>
-                  <span aria-hidden="true" className={cn("size-14 rounded-full", disc)} />
+                  <span aria-hidden="true" className="walk-stop size-14 rounded-full">
+                    <span
+                      className={cn("walk-light block size-full rounded-full", disc)}
+                      style={{ "--step": index } as React.CSSProperties}
+                    />
+                  </span>
                   <h3 className="heading-3 mt-1.5">{t(`process.${key}.title`)}</h3>
                   <p className="max-w-[30em]">{t(`process.${key}.text`)}</p>
                 </li>
               ))}
             </ol>
+            <span aria-hidden="true" className="walker absolute top-0 left-0 hidden">
+              <span className="walker-height block">
+                <span className="walker-disc relative block size-14 overflow-hidden rounded-full" />
+              </span>
+            </span>
           </div>
         </section>
 
@@ -206,13 +219,13 @@ export default async function HomePage({ params }: Props) {
 
       <ContactSection locale={locale} id="kontakt" title={t("contactTitle")} />
 
-      <section aria-labelledby="feierabend" className="sky-dusk relative">
+      <section aria-labelledby="feierabend" className="evening sky-dusk relative">
         {/* Sonne und Figur teilen sich dieselbe Spalte, die Hügel liegen dazwischen. */}
-        <div className="wrap absolute inset-0 flex justify-end">
+        <div className="wrap absolute inset-x-0 -top-44 bottom-0 flex justify-end overflow-hidden">
           <div className={cn("relative", eveningColumn)}>
             <Sun
               time="evening"
-              className="bottom-[30px] left-1/2 w-[clamp(220px,30vw,390px)] -translate-x-1/2"
+              className="sunset [--sun-from:-50%] [--sun-to:34%] bottom-[30px] left-1/2 w-[clamp(220px,30vw,390px)] -translate-x-1/2"
             />
           </div>
         </div>

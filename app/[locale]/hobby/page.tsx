@@ -60,10 +60,12 @@ export default async function HobbyPage({ params }: Props) {
       footerClassName="bg-cream"
     >
       <section className="relative pb-[clamp(190px,27vw,350px)]">
-        <Sun
-          time="evening"
-          className="top-9 left-1/2 w-[clamp(300px,42vw,540px)] -translate-x-1/2"
-        />
+        <div className="absolute inset-0 overflow-hidden">
+          <Sun
+            time="evening"
+            className="sunset-top [--sun-to:62%] top-9 left-1/2 w-[clamp(300px,42vw,540px)] -translate-x-1/2"
+          />
+        </div>
         <Hills time="evening" className="h-[clamp(150px,22vw,290px)]" />
         <div className="wrap relative flex flex-col items-center gap-5 pt-[76px] text-center">
           <h1 className="heading-1 text-[clamp(52px,9.4vw,122px)]">{t("title")}</h1>

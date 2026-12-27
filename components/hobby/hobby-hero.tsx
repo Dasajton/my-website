@@ -32,11 +32,11 @@ export async function HobbyHero({
   return (
     <section className="relative">
       {/* Sonne und Figur teilen sich dieselbe Spalte, die Hügel liegen dazwischen. */}
-      <div className={cn("wrap absolute inset-0 grid", columns)}>
+      <div className={cn("wrap absolute inset-0 grid overflow-hidden", columns)}>
         <div className="relative md:col-start-2">
           <Sun
             time="evening"
-            className="bottom-10 left-1/2 w-[clamp(260px,38vw,480px)] -translate-x-1/2"
+            className="sunset-top [--sun-to:34%] bottom-10 left-1/2 w-[clamp(260px,38vw,480px)] -translate-x-1/2"
           />
         </div>
       </div>
