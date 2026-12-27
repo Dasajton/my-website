@@ -29,8 +29,8 @@
     "financepalReport": "FinancePal: monthly report with income, fixed costs and what is left (German interface)",
     "financepalCalendar": "FinancePal: monthly calendar marking days when money comes in or goes out (German interface)",
     "financepalHints": "FinancePal: hints about groceries, a subscription that got more expensive and an instalment (German interface)",
-    "kpiOverview": "KPI dashboard: monthly revenue, open orders and revenue trend at a glance (German interface)",
-    "kpiTile": "Material cost ratio tile: 42.1 percent, up 2.1 percentage points in red, target below 40 percent",
+    "kpiOverview": "KPI dashboard: target achievement, revenue, costs, incoming orders and monthly revenue at a glance (German interface)",
+    "kpiTile": "Target achievement tile: 123.2 percent, 4,310,738 euros of a 3,500,000 euro target",
     "game": "3D game: a character in front of a red gate under a starry sky"
   },
   "projectCards": {
@@ -172,15 +172,15 @@
       "title": "A number alone says nothing.",
       "what": {
         "title": "What happened?",
-        "text": "Material costs 42.1 percent of revenue."
+        "text": "In 2026, the company made just over 4.3 million euros in revenue."
       },
       "good": {
         "title": "Is that good or bad?",
-        "text": "Too high, which is why the value is red."
+        "text": "Good. It has reached 123 percent of its target."
       },
       "compared": {
         "title": "Compared with what?",
-        "text": "With the company's own target, which is below 40 percent."
+        "text": "With the company's own annual target of 3.5 million euros."
       }
     },
     "status": {

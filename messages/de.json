@@ -29,8 +29,8 @@
     "financepalReport": "FinancePal: Monatsauswertung mit Einnahmen, Fixkosten und Rest",
     "financepalCalendar": "FinancePal: Monatskalender mit Tagen, an denen Geld kommt oder geht",
     "financepalHints": "FinancePal: Hinweise zu Lebensmitteln, einem teurer gewordenen Abo und einer Rate",
-    "kpiOverview": "KPI-Dashboard: Monatsumsatz, offene Aufträge und Umsatzverlauf auf einen Blick",
-    "kpiTile": "Kachel Materialkosten-Quote: 42,1 Prozent, in Rot 2,1 Prozentpunkte mehr, Ziel unter 40 Prozent",
+    "kpiOverview": "KPI-Dashboard: Zielerreichung, Umsatz, Kosten, Auftragseingänge und Monatsumsätze auf einen Blick",
+    "kpiTile": "Kachel Zielerreichung: 123,2 Prozent, 4.310.738 Euro von 3.500.000 Euro Ziel",
     "game": "3D-Spiel: Figur vor einem roten Tor unter Sternenhimmel"
   },
   "projectCards": {
@@ -172,15 +172,15 @@
       "title": "Eine Zahl allein sagt nichts.",
       "what": {
         "title": "Was ist passiert?",
-        "text": "Das Material kostet 42,1 Prozent vom Umsatz."
+        "text": "Die Firma hat 2026 gut 4,3 Millionen Euro umgesetzt."
       },
       "good": {
         "title": "Ist das gut oder schlecht?",
-        "text": "Zu hoch, deshalb ist der Wert rot."
+        "text": "Gut. Das Ziel ist zu 123 Prozent erreicht."
       },
       "compared": {
         "title": "Woran wird gemessen?",
-        "text": "Am eigenen Ziel. Es liegt unter 40 Prozent."
+        "text": "Am eigenen Jahresziel von 3,5 Millionen Euro."
       }
     },
     "status": {
