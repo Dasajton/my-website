@@ -22,7 +22,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
 | Blogartikel | `content/blog/de/` und `content/blog/en/`, gleicher Dateiname |
-| Bewegung beim Scrollen | `app/globals.css`, Block "Bewegung beim Scrollen" |
+| Bewegung (Sonne, Mond, Hügel) | `app/globals.css`, Block "Bewegung", gestartet von `components/scene/play-on-view.tsx` |
 | Farben und Schriftgrößen | `app/globals.css`, Nachtfarben im Block `[data-theme="night"]` |
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.

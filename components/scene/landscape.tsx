@@ -8,7 +8,7 @@ const hillColors = {
   },
 };
 
-const hillSvg = { preserveAspectRatio: "none" } as const;
+const hillSvg = { viewBox: "0 0 1440 320", preserveAspectRatio: "none" } as const;
 
 type HillsProps = {
   time: keyof typeof hillColors;
@@ -25,20 +25,19 @@ export function Hills({ time, className }: HillsProps) {
       aria-hidden="true"
       className={cn("hills absolute inset-x-0 -bottom-px overflow-hidden", className)}
     >
-      {/* Die hinteren Hügel sind breiter als die Seite, damit sie sich verschieben können. */}
-      <svg {...hillSvg} viewBox="0 0 1660 320" className="hill-back absolute h-full w-[115.28%]">
+      <svg {...hillSvg} className="hill-back absolute size-full">
         <path
           d="M0 120 C 180 30 340 40 520 120 S 900 210 1100 95 S 1480 60 1660 120 V320 H0 Z"
           fill={back}
         />
       </svg>
-      <svg {...hillSvg} viewBox="0 0 1680 320" className="hill-mid absolute h-full w-[116.67%]">
+      <svg {...hillSvg} className="hill-mid absolute size-full">
         <path
           d="M0 200 C 220 115 420 145 640 205 S 1040 245 1240 165 S 1520 140 1680 200 V320 H0 Z"
           fill={mid}
         />
       </svg>
-      <svg {...hillSvg} viewBox="0 0 1440 320" className="absolute size-full">
+      <svg {...hillSvg} className="absolute size-full">
         <path
           d="M0 268 C 260 212 520 240 760 276 S 1180 284 1440 232 V340 H0 Z"
           fill={front}

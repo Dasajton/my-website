@@ -63,7 +63,7 @@ export default async function HobbyPage({ params }: Props) {
         <div className="absolute inset-0 overflow-hidden">
           <Sun
             time="evening"
-            className="sunset-top [--sun-to:62%] top-9 left-1/2 w-[clamp(300px,42vw,540px)] -translate-x-1/2"
+            className="sunset-top [--sun-to:34%] top-9 left-1/2 w-[clamp(300px,42vw,540px)] -translate-x-1/2"
           />
         </div>
         <Hills time="evening" className="h-[clamp(150px,22vw,290px)]" />

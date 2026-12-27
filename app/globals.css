@@ -246,111 +246,123 @@
 }
 
 /*
- * Bewegung beim Scrollen: Nur Himmel und Hügel bewegen sich, Texte stehen still.
- * Ohne diesen Block steht einfach das fertige Bild da, also in älteren Browsern
- * und wenn jemand auf dem Gerät Bewegungen reduziert hat.
+ * Bewegung: Nur Himmel und Hügel bewegen sich, Texte stehen still. Ohne diesen
+ * Block steht das fertige Bild da, zum Beispiel wenn jemand auf dem Gerät
+ * Bewegungen reduziert hat.
  */
+
+/* Weg der Sonne durch den Projektablauf, von 0 (Zuhören) bis 1 (Übergeben) */
+@property --walk {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* Gestartet von components/scene/play-on-view.tsx, danach zählt nur noch die Zeit. */
+  [data-play] .sunset {
+    animation: sunset 10s cubic-bezier(0.37, 0.1, 0.5, 0.95) both;
+  }
+
+  @media (width < 64rem) {
+    .walk-stop[data-play] {
+      background-color: var(--stop);
+    }
+    .walk-stop[data-play] .walk-light {
+      animation: light-up 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .walk li:nth-child(even) .walk-light {
+      animation-delay: 0.3s;
+    }
+  }
+
+  /* Ab lg stehen die Schritte auf einem Bogen. Alles hier folgt allein aus --walk. */
+  @media (width >= 64rem) {
+    .walk[data-play] {
+      container-type: inline-size;
+      animation: walk 9s cubic-bezier(0.37, 0.15, 0.6, 0.88) both;
+
+      .walk-stop {
+        background-color: var(--stop);
+      }
+      /* Kommt die Sonne an, leuchtet der Schritt auf und bleibt hell. */
+      .walk-light {
+        opacity: clamp(0, (var(--walk) - var(--step) / 3 + 0.015) * 11, 1);
+      }
+      .walker {
+        --glow: calc(var(--walk) * (1 - var(--walk)) * 4);
+        display: block;
+        background-color: color-mix(in oklab, #ff9a6b calc(var(--walk) * 100%), #ffe9b0);
+        box-shadow: 0 0 calc(var(--glow) * 34px) rgb(255 178 102 / 0.55);
+        /* Dieselbe Kurve wie die gepunktete Linie. 32px ist der Abstand der Spalten. */
+        transform: translate(
+          calc((100cqw + 32px) * 0.75 * var(--walk)),
+          calc(110px - 405px * var(--walk) * (1 - var(--walk)))
+        );
+      }
+    }
+    /* Nachts: halb helle Scheibe, die Ellipse darüber macht daraus alle Phasen bis zum Vollmond. */
+    [data-theme="night"] .walk[data-play] .walker {
+      background: linear-gradient(90deg, var(--color-moon-shade) 50%, var(--color-moon) 50%);
+      box-shadow: 0 0 calc(var(--glow) * 34px) rgb(244 236 214 / 0.3);
+
+      &::after {
+        --from-half: calc(var(--walk) - 1 / 3);
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background-color: color-mix(
+          in srgb,
+          var(--color-moon) clamp(0%, var(--from-half) * 100000%, 100%),
+          var(--color-moon-shade)
+        );
+        transform: scaleX(calc(max(var(--from-half), -1 * var(--from-half)) * 1.5));
+      }
+    }
+  }
+
+  .walk[data-play="waiting"],
+  .walk-stop[data-play="waiting"] .walk-light,
+  [data-play="waiting"] .sunset {
+    animation-play-state: paused;
+  }
+
+  /* Tiefe: Was weiter weg ist, zieht beim Scrollen etwas langsamer vorbei. */
   @supports (animation-timeline: view()) {
-    /* Hintere Hügel ziehen langsamer vorbei als der vordere. */
     .hills {
       view-timeline: --hills block;
     }
     .hill-back,
     .hill-mid {
-      animation: drift linear both;
+      animation: sink linear both;
       animation-timeline: --hills;
     }
     .hill-back {
-      --drift: -7%, 12%;
+      --sink: 14%;
     }
     .hill-mid {
-      --drift: -3%, 5%;
+      --sink: 7%;
     }
-
-    /* Sonnenuntergang: am Seitenende, wenn der Abschnitt hereinkommt, oben ab dem ersten Scrollen. */
-    .sunset,
     .sunset-top {
       animation: sunset linear both;
-    }
-    .sunset {
-      animation-timeline: --evening;
-      animation-range: entry 15% entry calc(100% + 60px);
-    }
-    .sunset-top {
       animation-timeline: scroll(root);
-      animation-range: 0px 520px;
-    }
-    .evening {
-      view-timeline: --evening block;
-    }
-
-    /* Projektablauf: Jeder Schritt leuchtet auf, sobald er erreicht ist. */
-    .walk-stop {
-      view-timeline: --stop block;
-      background-color: color-mix(in srgb, var(--color-orbit) 45%, transparent);
-    }
-    .walk-light {
-      animation: light-up linear both;
-      animation-timeline: --stop;
-      animation-range: entry 100% cover 38%;
-    }
-
-    /* Ab lg stehen die Schritte auf einem Bogen, dann wandert die Sonne ihn entlang. */
-    @media (width >= 64rem) {
-      .walk {
-        --walk-start: 26%;
-        --walk-step: 10.5%;
-        container-type: inline-size;
-        view-timeline: --walk block;
-      }
-      .walk-light {
-        --arrival: calc(var(--walk-start) + var(--step) * var(--walk-step));
-        animation-name: appear;
-        animation-timeline: --walk;
-        animation-range: cover calc(var(--arrival) - 0.6%) cover calc(var(--arrival) + 0.4%);
-      }
-      .walker,
-      .walker-height,
-      .walker-disc,
-      .walker-disc::after {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --walk;
-        animation-range: cover var(--walk-start) cover calc(var(--walk-start) + 3 * var(--walk-step));
-      }
-      .walker {
-        display: block;
-        animation-name: walk-along;
-      }
-      .walker-height {
-        animation-name: walk-height;
-      }
-      .walker-disc {
-        animation-name: walk-color;
-      }
-      /* Nachts: halb helle Scheibe, die Ellipse darüber macht daraus alle Phasen bis zum Vollmond. */
-      [data-theme="night"] .walker-disc {
-        background-image: linear-gradient(
-          90deg,
-          var(--color-moon-shade) 50%,
-          var(--color-moon) 50%
-        );
-      }
-      [data-theme="night"] .walker-disc::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        animation-name: walk-phase;
-      }
+      animation-range: 0px 700px;
     }
   }
 }
 
-@keyframes drift {
+.walk-stop {
+  /* Noch nicht erreichter Schritt. Deckend, damit die Linie nicht durchscheint. */
+  --stop: color-mix(in srgb, var(--color-orbit) 45%, var(--color-page));
+}
+
+@keyframes walk {
+  from {
+    --walk: 0;
+  }
   to {
-    transform: translate(var(--drift));
+    --walk: 1;
   }
 }
 
@@ -363,92 +375,16 @@
   }
 }
 
+@keyframes sink {
+  to {
+    transform: translateY(var(--sink));
+  }
+}
+
 @keyframes light-up {
   from {
     opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Drei Spalten weiter, 32px ist der Abstand zwischen den Spalten. */
-@keyframes walk-along {
-  to {
-    transform: translateX(calc((100cqw + 32px) * 0.75));
-  }
-}
-
-/* Höhe entlang der gepunkteten Linie */
-@keyframes walk-height {
-  0%,
-  100% {
-    transform: translateY(110px);
-  }
-  7.8%,
-  92.2% {
-    transform: translateY(73px);
-  }
-  15.9%,
-  84.1% {
-    transform: translateY(45px);
-  }
-  24.4%,
-  75.6% {
-    transform: translateY(26.5px);
-  }
-  33.3%,
-  66.7% {
-    transform: translateY(20px);
-  }
-  41.6%,
-  58.4% {
-    transform: translateY(7.5px);
-  }
-  50% {
-    transform: translateY(3.5px);
-  }
-}
-
-@keyframes walk-color {
-  0% {
-    background-color: #ffe9b0;
-  }
-  33.3% {
-    background-color: #ffd58f;
-  }
-  66.7% {
-    background-color: #ffb87f;
-  }
-  100% {
-    background-color: #ff9a6b;
-  }
-}
-
-@keyframes walk-phase {
-  0% {
-    transform: scaleX(0.54);
-    background-color: var(--color-moon-shade);
-  }
-  33.3% {
-    transform: scaleX(0);
-    background-color: var(--color-moon-shade);
-  }
-  33.4% {
-    transform: scaleX(0);
-    background-color: var(--color-moon);
-  }
-  66.7% {
-    transform: scaleX(0.54);
-    background-color: var(--color-moon);
-  }
-  100% {
-    transform: scaleX(1);
-    background-color: var(--color-moon);
+    transform: scale(0.6);
   }
 }
 

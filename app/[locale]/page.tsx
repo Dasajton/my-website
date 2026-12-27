@@ -6,6 +6,7 @@ import { FinancePalCard, KpiCard } from "@/components/projects/project-cards";
 import { ProjectImage } from "@/components/projects/project-image";
 import { Figure } from "@/components/scene/figures";
 import { Hills, Sun } from "@/components/scene/landscape";
+import { PlayOnView } from "@/components/scene/play-on-view";
 import { DeskScene } from "@/components/scene/scenes";
 import { ButtonLink } from "@/components/site/button-link";
 import { ContactSection } from "@/components/site/contact-section";
@@ -51,7 +52,7 @@ const services = ["websites", "webapps", "automation", "other"] as const;
 
 /**
  * Der Ablauf folgt der Sonne: morgens blass, abends kräftig. Nachts wird der Mond voll.
- * Beim Scrollen wandert sie von Schritt zu Schritt (app/globals.css, "Bewegung beim Scrollen").
+ * Ist der Ablauf zu sehen, wandert sie von Schritt zu Schritt (app/globals.css, "Bewegung").
  */
 const steps = [
   {
@@ -154,42 +155,47 @@ export default async function HomePage({ params }: Props) {
           <h2 id="ablauf" className="heading-2 mb-10">
             {t("process.title")}
           </h2>
-          <div className="walk relative">
+          <PlayOnView className="walk relative">
+            {/* Eine einzige Kurve von der Mitte der ersten bis zur Mitte der letzten Sonne. */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 1176 180"
+              viewBox="0 0 300 180"
               preserveAspectRatio="none"
               fill="none"
-              className="absolute top-0 left-0 h-[180px] w-full max-lg:hidden"
+              className="absolute top-0 left-7 h-[180px] w-[calc((100%+32px)*0.75)] overflow-visible max-lg:hidden"
             >
               <path
-                d="M28 138 C 120 84 220 48 330 48 C 430 26 532 26 632 48 C 742 48 842 84 934 138"
+                d="M0 138 Q 150 -64.5 300 138"
                 stroke="var(--color-orbit)"
-                strokeWidth="3"
-                strokeDasharray="2 10"
+                strokeWidth="4"
+                strokeDasharray="0.1 12"
                 strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
               />
             </svg>
             <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map(({ key, disc, offset }, index) => (
                 <li key={key} className={cn("flex flex-col gap-3", offset)}>
-                  <span aria-hidden="true" className="walk-stop size-14 rounded-full">
+                  <PlayOnView
+                    as="span"
+                    aria-hidden="true"
+                    className="walk-stop size-14 rounded-full"
+                  >
                     <span
                       className={cn("walk-light block size-full rounded-full", disc)}
                       style={{ "--step": index } as React.CSSProperties}
                     />
-                  </span>
+                  </PlayOnView>
                   <h3 className="heading-3 mt-1.5">{t(`process.${key}.title`)}</h3>
                   <p className="max-w-[30em]">{t(`process.${key}.text`)}</p>
                 </li>
               ))}
             </ol>
-            <span aria-hidden="true" className="walker absolute top-0 left-0 hidden">
-              <span className="walker-height block">
-                <span className="walker-disc relative block size-14 overflow-hidden rounded-full" />
-              </span>
-            </span>
-          </div>
+            <span
+              aria-hidden="true"
+              className="walker absolute top-0 left-0 hidden size-14 rounded-full"
+            />
+          </PlayOnView>
         </section>
 
         <section id="ueber-mich" className="wrap scroll-mt-10 pb-28">
@@ -219,13 +225,13 @@ export default async function HomePage({ params }: Props) {
 
       <ContactSection locale={locale} id="kontakt" title={t("contactTitle")} />
 
-      <section aria-labelledby="feierabend" className="evening sky-dusk relative">
+      <PlayOnView as="section" margin="0px" aria-labelledby="feierabend" className="sky-dusk relative">
         {/* Sonne und Figur teilen sich dieselbe Spalte, die Hügel liegen dazwischen. */}
         <div className="wrap absolute inset-x-0 -top-44 bottom-0 flex justify-end overflow-hidden">
           <div className={cn("relative", eveningColumn)}>
             <Sun
               time="evening"
-              className="sunset [--sun-from:-50%] [--sun-to:34%] bottom-[30px] left-1/2 w-[clamp(220px,30vw,390px)] -translate-x-1/2"
+              className="sunset [--sun-from:-40%] [--sun-to:32%] bottom-[30px] left-1/2 w-[clamp(220px,30vw,390px)] -translate-x-1/2"
             />
           </div>
         </div>
@@ -249,7 +255,7 @@ export default async function HomePage({ params }: Props) {
             />
           </div>
         </div>
-      </section>
+      </PlayOnView>
     </Shell>
   );
 }
