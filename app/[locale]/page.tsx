@@ -1,21 +1,31 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Hero } from "@/components/home/hero";
+import { FinancePalCard, KpiCard } from "@/components/projects/project-cards";
+import { ProjectImage } from "@/components/projects/project-image";
+import { Figure } from "@/components/scene/figures";
+import { Hills, Sun } from "@/components/scene/landscape";
+import { DeskScene } from "@/components/scene/scenes";
+import { ButtonLink } from "@/components/site/button-link";
+import { ContactSection } from "@/components/site/contact-section";
+import { Shell } from "@/components/site/shell";
+import { contact, portrait, siteUrl } from "@/data/site";
+import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import { pageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
+type Props = { params: LocaleParams };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "metadata" });
-  return {
-    title: t("title"),
+  return pageMetadata({
+    locale,
+    path: "",
+    title: { absolute: t("title") },
     description: t("description"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { de: "/de", en: "/en" },
-    },
-  };
+  });
 }
 
 const jsonLd = {
@@ -24,30 +34,197 @@ const jsonLd = {
     {
       "@type": "Person",
       name: "David Sajitz",
-      url: "https://davidsajitz.de",
+      url: siteUrl,
       jobTitle: "Fullstack Developer",
-      sameAs: [
-        "https://github.com/dasajton",
-        "https://www.linkedin.com/in/david-sajitz-748b831a4",
-      ],
+      sameAs: [contact.github, contact.linkedin],
     },
     {
       "@type": "WebSite",
       name: "David Sajitz",
-      url: "https://davidsajitz.de",
+      url: siteUrl,
       inLanguage: ["de", "en"],
     },
   ],
 };
 
-export default function HomePage() {
+const services = ["websites", "webapps", "automation", "other"] as const;
+
+/** Der Ablauf folgt der Sonne: morgens blass, abends kräftig. */
+const steps = [
+  { key: "listen", sun: "bg-[#ffe9b0]", offset: "lg:mt-[110px]" },
+  { key: "plan", sun: "bg-[#ffd58f]", offset: "lg:mt-5" },
+  { key: "build", sun: "bg-[#ffb87f]", offset: "lg:mt-5" },
+  { key: "handOver", sun: "bg-[#ff9a6b]", offset: "lg:mt-[110px]" },
+] as const;
+
+const eveningColumn = "w-[260px] lg:mr-[clamp(0px,7vw,100px)] lg:w-[300px]";
+
+export default async function HomePage({ params }: Props) {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "home" });
+  const tContact = await getTranslations({ locale, namespace: "contact" });
+
   return (
-    <>
+    <Shell locale={locale} path="" footerClassName="bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-    </>
+
+      <section className="relative pb-24">
+        <Sun time="day" className="top-[16px] right-[6%] w-[clamp(150px,24vw,310px)]" />
+        <Hills time="day" className="h-[clamp(170px,26vw,340px)]" />
+        <div className="wrap relative flex flex-col items-center gap-[22px] pt-[60px] text-center">
+          <h1 className="heading-1 max-w-[9.5em] text-[clamp(44px,7.4vw,94px)]">
+            {t("title")}
+          </h1>
+          <p className="max-w-[27em] text-[22px] leading-[1.45]">
+            {t.rich("text", {
+              nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
+            })}
+          </p>
+          <ButtonLink href="#kontakt">{tContact("cta")}</ButtonLink>
+          <div className="relative mt-8 w-full max-w-[1040px] pr-[clamp(0px,7vw,90px)]">
+            <ProjectImage
+              locale={locale}
+              name="kpiOverview"
+              sizes="(min-width: 1100px) 950px, 92vw"
+              preload
+              className="rounded-card shadow-[0_40px_90px_rgba(20,58,120,0.28)] max-sm:rounded-2xl"
+            />
+            <ProjectImage
+              locale={locale}
+              name="financepalOverview"
+              sizes="(min-width: 1100px) 220px, 21vw"
+              preload
+              className="absolute right-0 -bottom-12 aspect-[780/1620] w-[21%] rounded-card border-[6px] border-white shadow-[0_30px_70px_rgba(20,58,120,0.35)] max-sm:rounded-2xl max-sm:border-[3px]"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-white">
+        <section aria-labelledby="angebot" className="wrap pt-[72px] pb-28">
+          <h2 id="angebot" className="heading-2 mb-11">
+            {t("services.title")}
+          </h2>
+          <div className="grid gap-x-[72px] gap-y-10 md:grid-cols-2">
+            {services.map((key) => (
+              <div key={key}>
+                <h3 className="mb-2 text-[28px] leading-[1.15] font-bold tracking-[-0.025em]">
+                  {t(`services.${key}.title`)}
+                </h3>
+                <p className="max-w-[28em]">{t(`services.${key}.text`)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="arbeiten" className="wrap pb-[120px]">
+          <div className="mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+            <h2 id="arbeiten" className="heading-2">
+              {t("work.title")}
+            </h2>
+            <Link href={`/${locale}/projects`} className="text-link py-2 text-xl">
+              {t("work.all")}
+            </Link>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.32fr)]">
+            <FinancePalCard locale={locale} />
+            <KpiCard locale={locale} />
+          </div>
+        </section>
+
+        <section aria-labelledby="ablauf" className="wrap pb-32">
+          <h2 id="ablauf" className="heading-2 mb-10">
+            {t("process.title")}
+          </h2>
+          <div className="relative">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1176 180"
+              preserveAspectRatio="none"
+              fill="none"
+              className="absolute top-0 left-0 h-[180px] w-full max-lg:hidden"
+            >
+              <path
+                d="M28 138 C 120 84 220 48 330 48 C 430 26 532 26 632 48 C 742 48 842 84 934 138"
+                stroke="#c7defb"
+                strokeWidth="3"
+                strokeDasharray="2 10"
+                strokeLinecap="round"
+              />
+            </svg>
+            <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map(({ key, sun, offset }) => (
+                <li key={key} className={cn("flex flex-col gap-3", offset)}>
+                  <span aria-hidden="true" className={cn("size-14 rounded-full", sun)} />
+                  <h3 className="heading-3 mt-1.5">{t(`process.${key}.title`)}</h3>
+                  <p className="max-w-[30em]">{t(`process.${key}.text`)}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="ueber-mich" className="wrap scroll-mt-10 pb-28">
+          <div className="grid items-center gap-x-16 gap-y-10 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+            <div className="w-full max-w-[380px]">
+              {portrait ? (
+                <Image
+                  src={portrait}
+                  alt={t("about.portraitAlt")}
+                  width={760}
+                  height={760}
+                  sizes="380px"
+                  className="aspect-square w-full rounded-card object-cover"
+                />
+              ) : (
+                <DeskScene label={t("about.sceneAlt")} />
+              )}
+            </div>
+            <div className="flex flex-col gap-4 text-xl">
+              <h2 className="heading-2">{t("about.title")}</h2>
+              <p className="max-w-[34em]">{t("about.consulting")}</p>
+              <p className="max-w-[34em]">{t("about.training")}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <ContactSection locale={locale} id="kontakt" title={t("contactTitle")} />
+
+      <section aria-labelledby="feierabend" className="sky-dusk relative">
+        {/* Sonne und Figur teilen sich dieselbe Spalte, die Hügel liegen dazwischen. */}
+        <div className="wrap absolute inset-0 flex justify-end">
+          <div className={cn("relative", eveningColumn)}>
+            <Sun
+              time="evening"
+              className="bottom-[30px] left-1/2 w-[clamp(220px,30vw,390px)] -translate-x-1/2"
+            />
+          </div>
+        </div>
+        <Hills time="evening" className="h-[clamp(120px,17vw,220px)]" />
+        <div className="wrap relative flex flex-col justify-between gap-x-12 gap-y-6 pt-24 md:flex-row md:items-end">
+          <div className="flex flex-col items-start gap-3.5 md:pb-[clamp(24px,14vw,190px)]">
+            <h2 id="feierabend" className="heading-2">
+              {t("evening.title")}
+            </h2>
+            <p className="max-w-[24em] text-[21px]">{t("evening.text")}</p>
+            <Link href={`/${locale}/hobby`} className="text-link py-2 text-xl">
+              {t("evening.link")}
+            </Link>
+          </div>
+          <div className={cn("flex shrink-0 justify-center self-end pb-[26px]", eveningColumn)}>
+            <Figure
+              pose="handstand"
+              label={t("evening.figureAlt")}
+              sway
+              className="h-[clamp(230px,25vw,320px)] w-auto"
+            />
+          </div>
+        </div>
+      </section>
+    </Shell>
   );
 }

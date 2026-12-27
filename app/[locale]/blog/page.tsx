@@ -1,58 +1,54 @@
-import { useTranslations, useLocale } from "next-intl";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { getBlogPosts } from "@/lib/mdx";
-import { BlogCard } from "@/components/blog/blog-card";
-import { PageTransition } from "@/components/shared/page-transition";
+import { PageHeader } from "@/components/site/page-header";
+import { Shell } from "@/components/site/shell";
+import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import { formatDate, getBlogPosts } from "@/lib/mdx";
+import { pageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
+type Props = { params: LocaleParams };
+
+const path = "/blog";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "blog" });
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: `/${locale}/blog`,
-      languages: { de: "/de/blog", en: "/en/blog" },
-    },
-  };
+  return pageMetadata({ locale, path, title: t("title"), description: t("text") });
 }
 
-export default function BlogPage() {
-  const t = useTranslations("blog");
-  const locale = useLocale();
+export default async function BlogPage({ params }: Props) {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "blog" });
   const posts = getBlogPosts(locale);
 
   return (
-    <PageTransition>
-      <div className="mx-auto max-w-4xl px-6 py-16">
-        <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="mb-10 text-muted-foreground">{t("description")}</p>
-
-        {posts.length === 0 ? (
-          <p className="text-muted-foreground">
-            {locale === "de"
-              ? "Noch keine Artikel vorhanden."
-              : "No articles yet."}
-          </p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2">
-            {posts.map((post, index) => (
-              <BlogCard
-                key={post.slug}
-                slug={post.slug}
-                frontmatter={post.frontmatter}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
+    <Shell locale={locale} path={path} footerClassName="bg-white">
+      <PageHeader>
+        <h1 className="heading-1 text-[clamp(56px,9.4vw,122px)]">{t("title")}</h1>
+        <p className="text-[22px]">{t("text")}</p>
+      </PageHeader>
+      <div className="bg-white">
+        <div className="wrap flex flex-col gap-14 pt-8 pb-28">
+          {posts.length === 0 && <p>{t("empty")}</p>}
+          {posts.map(({ slug, frontmatter }) => (
+            <article key={slug} className="max-w-[44em]">
+              <time dateTime={frontmatter.date} className="text-[17px]">
+                {formatDate(frontmatter.date, locale)}
+              </time>
+              <h2 className="mt-1 mb-3 text-[clamp(28px,3.4vw,40px)] leading-[1.12] font-bold tracking-[-0.03em]">
+                <Link
+                  href={`/${locale}/blog/${slug}`}
+                  className="underline decoration-2 underline-offset-[6px] hover:text-link-hover"
+                >
+                  {frontmatter.title}
+                </Link>
+              </h2>
+              <p>{frontmatter.description}</p>
+            </article>
+          ))}
+        </div>
       </div>
-    </PageTransition>
+    </Shell>
   );
 }

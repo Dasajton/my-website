@@ -3,6 +3,21 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Alte Adressen aus der Zeit vor dem Relaunch
+  async redirects() {
+    return [
+      {
+        source: "/:locale(de|en)/about",
+        destination: "/:locale#ueber-mich",
+        permanent: false,
+      },
+      {
+        source: "/:locale(de|en)/projects/physique-tracker",
+        destination: "/:locale/projects",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");

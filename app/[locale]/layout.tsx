@@ -1,39 +1,64 @@
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Figtree } from "next/font/google";
+import Script from "next/script";
+import { getTranslations } from "next-intl/server";
+import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import "../globals.css";
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  params: LocaleParams;
 };
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: LocaleParams;
+}): Promise<Metadata> {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "metadata" });
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: t("title"), template: "%s | David Sajitz" },
+    description: t("description"),
+    authors: [{ name: "David Sajitz" }],
+    openGraph: {
+      type: "website",
+      siteName: "David Sajitz",
+      locale: locale === "de" ? "de_DE" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
 export default async function LocaleLayout({ children, params }: Props) {
-  const { locale } = await params;
-
-  if (!routing.locales.includes(locale as "de" | "en")) {
-    notFound();
-  }
-
-  const messages = await getMessages();
+  const locale = await getPageLocale(params);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="flex min-h-screen flex-col">
-        <a
-          href="#main-content"
-          className="fixed left-4 top-4 z-100 -translate-y-16 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform focus:translate-y-0"
-        >
-          {locale === "de" ? "Zum Inhalt springen" : "Skip to content"}
-        </a>
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-      </div>
-    </NextIntlClientProvider>
+    <html lang={locale} className={figtree.variable}>
+      <body className="font-sans antialiased">
+        {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
+          <Script
+            async
+            defer
+            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+            src="https://analytics.davidsajitz.de/script.js"
+          />
+        )}
+        {children}
+      </body>
+    </html>
   );
 }

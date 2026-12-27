@@ -1,37 +1,34 @@
-import { useTranslations, useLocale } from "next-intl";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { PageTransition } from "@/components/shared/page-transition";
+import { PageHeader } from "@/components/site/page-header";
+import { Shell } from "@/components/site/shell";
+import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import { pageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "footer" });
-  return {
-    title: t("impressum"),
-    alternates: {
-      canonical: `/${locale}/impressum`,
-      languages: { de: "/de/impressum", en: "/en/impressum" },
-    },
-  };
+type Props = { params: LocaleParams };
+
+const path = "/impressum";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "nav" });
+  return pageMetadata({ locale, path, title: t("impressum") });
 }
 
-export default function ImpressumPage() {
-  const t = useTranslations("footer");
-  const locale = useLocale();
+export default async function ImpressumPage({ params }: Props) {
+  const locale = await getPageLocale(params);
+  const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <PageTransition>
-      <div className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("impressum")}
-        </h1>
-
-        <div className="space-y-6 text-muted-foreground">
+    <Shell locale={locale} path={path} footerClassName="bg-white">
+      <PageHeader>
+        <h1 className="heading-1 text-[clamp(42px,7vw,88px)]">{t("impressum")}</h1>
+      </PageHeader>
+      <div className="bg-white">
+        <div className="wrap pt-4 pb-24">
+          <div className="max-w-[38em] space-y-10">
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {locale === "de"
                 ? "Angaben gemäß § 5 DDG"
                 : "Information according to § 5 DDG"}
@@ -48,7 +45,7 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {locale === "de" ? "Kontakt" : "Contact"}
             </h2>
             <p>
@@ -57,7 +54,7 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {locale === "de"
                 ? "Verantwortlich für den Inhalt"
                 : "Responsible for content"}
@@ -72,11 +69,11 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-foreground">
+            <h2 className="heading-3 mb-3">
               {locale === "de" ? "Haftungsausschluss" : "Disclaimer"}
             </h2>
 
-            <h3 className="mb-1 mt-4 font-medium text-foreground">
+            <h3 className="mt-5 mb-1 font-bold">
               {locale === "de"
                 ? "Haftung für Inhalte"
                 : "Liability for content"}
@@ -87,7 +84,7 @@ export default function ImpressumPage() {
                 : "The contents of these pages have been created with the greatest care. However, no guarantee can be given for the correctness, completeness and topicality of the contents."}
             </p>
 
-            <h3 className="mb-1 mt-4 font-medium text-foreground">
+            <h3 className="mt-5 mb-1 font-bold">
               {locale === "de"
                 ? "Haftung für Links"
                 : "Liability for links"}
@@ -98,8 +95,9 @@ export default function ImpressumPage() {
                 : "This website contains links to external third-party websites over whose content we have no influence. The respective provider is always responsible for the content of the linked pages."}
             </p>
           </section>
+          </div>
         </div>
       </div>
-    </PageTransition>
+    </Shell>
   );
 }

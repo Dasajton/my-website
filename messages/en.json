@@ -1,61 +1,247 @@
 {
   "metadata": {
-    "title": "David Sajitz — Web Developer & Software Developer",
-    "description": "Personal website of David Sajitz. Fullstack developer for websites, web apps and more."
+    "title": "David Sajitz: websites and web apps",
+    "description": "I'm David from Schalksmühle, Germany. I plan and build websites, web apps and automations for small businesses."
   },
   "nav": {
-    "home": "Home",
+    "label": "Main menu",
+    "skip": "Skip to content",
+    "portfolio": "Portfolio",
+    "hobby": "Hobbies",
     "about": "About",
-    "projects": "Projects",
+    "contact": "Contact",
     "blog": "Blog",
-    "open_menu": "Open menu"
+    "impressum": "Legal notice",
+    "privacy": "Privacy",
+    "otherLanguage": "Deutsch"
   },
-  "hero": {
-    "greeting": "Hi, I'm",
-    "name": "David Sajitz",
-    "tagline": "Fullstack developer with a passion for modern web technologies",
-    "cta_projects": "My Projects",
-    "cta_contact": "Get in Touch"
+  "contact": {
+    "cta": "Start a project",
+    "text": "Two sentences are enough to get going.",
+    "subject": "Project request",
+    "address": "Or write directly to <mail></mail>"
   },
-  "about": {
-    "title": "About Me",
-    "intro_1": "Hi! I'm David, a passionate fullstack developer from Germany. I work with modern web technologies and build websites, web apps and digital solutions for a wide range of requirements.",
-    "intro_2": "My main focus is development with React and Next.js, but I'm also experienced with backend technologies, WordPress and network engineering. I'm always learning and excited about new technologies and approaches.",
-    "skills_title": "Technologies",
-    "services_title": "Services"
+  "images": {
+    "financepalOverview": "FinancePal: available amount and a curve forecasting the account balance (German interface)",
+    "financepalReport": "FinancePal: monthly report with income, fixed costs and what is left (German interface)",
+    "financepalCalendar": "FinancePal: monthly calendar marking days when money comes in or goes out (German interface)",
+    "financepalHints": "FinancePal: hints about groceries, a subscription that got more expensive and an instalment (German interface)",
+    "kpiOverview": "KPI dashboard: monthly revenue, open orders and revenue trend at a glance (German interface)",
+    "kpiTile": "Material cost ratio tile: 42.1 percent, up 2.1 percentage points in red, target below 40 percent",
+    "game": "3D game: a character in front of a red gate under a starry sky"
   },
-  "projects": {
-    "title": "Projects",
-    "description": "A selection of my past work and projects.",
-    "view_project": "View Project",
-    "learn_more": "Learn More",
-    "tech_stack": "Tech Stack"
+  "projectCards": {
+    "financepal": {
+      "title": "FinancePal",
+      "text": "Shows what is really left until the next payday. I built the app for myself and use it."
+    },
+    "kpi": {
+      "title": "KPI dashboard",
+      "text": "Key figures for small and mid-sized companies, clear without a controlling department. Still in progress, shown here as a draft."
+    }
+  },
+  "home": {
+    "title": "Software that takes work off your hands.",
+    "text": "I'm David. I plan and build websites and <nb>web apps</nb> for small businesses.",
+    "services": {
+      "title": "What you can ask me for",
+      "websites": {
+        "title": "Websites",
+        "text": "Built from scratch or tidied up, WordPress included. Set up so you can change text and images yourself."
+      },
+      "webapps": {
+        "title": "Web apps",
+        "text": "For when no existing tool fits your problem."
+      },
+      "automation": {
+        "title": "Automation",
+        "text": "For everything you retype by hand every week."
+      },
+      "other": {
+        "title": "Something else",
+        "text": "Just ask. I'll tell you honestly whether I'm the right person."
+      }
+    },
+    "work": {
+      "title": "What I've built",
+      "all": "See the portfolio"
+    },
+    "process": {
+      "title": "How a project works with me",
+      "listen": {
+        "title": "Listen",
+        "text": "You tell me what annoys you. I keep asking until I understand it."
+      },
+      "plan": {
+        "title": "Plan",
+        "text": "I write the plan, have AI look for gaps and revise it until it holds up."
+      },
+      "build": {
+        "title": "Build",
+        "text": "AI writes much of the code. I decide what gets built, and I check everything."
+      },
+      "handOver": {
+        "title": "Hand over",
+        "text": "You get something that works, and you know how to use it."
+      }
+    },
+    "about": {
+      "title": "About me",
+      "consulting": "At work I advise customers who need new features for their ERP or CRM. I also have experience selling mobile phone contracts over the phone. So I listen first, then explain things in a way people understand.",
+      "training": "I live in Schalksmühle, Germany, and I'm training as a software developer (Fachinformatiker), finishing in summer 2027. I'm already taking on projects.",
+      "portraitAlt": "David Sajitz",
+      "sceneAlt": "Drawing of a person working on a laptop at a desk"
+    },
+    "contactTitle": "What costs you time?",
+    "evening": {
+      "title": "And then the workday is over.",
+      "text": "That's when I practise handstands, and in 2027 I'm taking up painting.",
+      "link": "See my hobbies",
+      "figureAlt": "Figure in a handstand in front of the setting sun"
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "text": "Everything here started as a private project. I like solving my own problems with my own software.",
+    "metaDescription": "Private projects by David Sajitz: FinancePal, a KPI dashboard and a 3D browser game.",
+    "listLabel": "Projects",
+    "back": "Back to the portfolio",
+    "financepalText": "A finance app that shows what is really left until the next payday.",
+    "financepalStatus": "Up and running, in active use",
+    "game": {
+      "title": "A Game",
+      "text": "A small 3D game in the browser, my final project at the Digital Career Institute. I taught myself Three.js for it.",
+      "link": "Play it now"
+    },
+    "contactTitle": "Got a problem like that?"
+  },
+  "financepal": {
+    "title": "FinancePal",
+    "text": "A finance app for a single question: how much can I still spend today?",
+    "problem": {
+      "title": "My balance looked fine. Until the rent went out.",
+      "text": "Instalments, insurance and subscriptions are spread across the month. None of the banking apps I knew showed what was really left before that. So I built my own."
+    },
+    "features": {
+      "title": "What it does for me",
+      "report": {
+        "title": "It explains the month",
+        "text": "One sentence and a few bars show where the money went."
+      },
+      "hints": {
+        "title": "It thinks along",
+        "text": "It speaks up when a budget shrinks too fast or a subscription gets more expensive."
+      },
+      "calendar": {
+        "title": "It looks ahead",
+        "text": "The calendar shows on which days money comes in and on which it goes out."
+      },
+      "note": "All images show sample data. The app itself is in German."
+    },
+    "details": {
+      "title": "What mattered to me",
+      "offline": {
+        "title": "Works offline",
+        "text": "What I enter without a signal is saved and sent later."
+      },
+      "bank": {
+        "title": "Fetches bank transactions",
+        "text": "Through a bank connection, so I don't have to type everything in."
+      },
+      "server": {
+        "title": "Runs on my server",
+        "text": "I host the app myself and decide who uses it."
+      },
+      "tests": {
+        "title": "Tested on every change",
+        "text": "More than 100 test files make sure new features don't break old ones."
+      }
+    },
+    "stack": "<b>Built with</b> Next.js, TypeScript and Supabase. Planned by me, built together with AI, since May 2026.",
+    "contactTitle": "Missing a tool too?"
+  },
+  "kpi": {
+    "title": "KPI dashboard",
+    "text": "Key figures for small and mid-sized companies, clear without a controlling department. Still in progress.",
+    "note": "Draft with sample data, interface in German",
+    "questions": {
+      "title": "A number alone says nothing.",
+      "what": {
+        "title": "What happened?",
+        "text": "Material costs 42.1 percent of revenue."
+      },
+      "good": {
+        "title": "Is that good or bad?",
+        "text": "Too high, which is why the value is red."
+      },
+      "compared": {
+        "title": "Compared with what?",
+        "text": "With the company's own target, which is below 40 percent."
+      }
+    },
+    "status": {
+      "title": "Where it stands",
+      "done": {
+        "title": "Done",
+        "text": "Connect data, define key figures and show them in the dashboard. So far with PostgreSQL databases."
+      },
+      "next": {
+        "title": "Coming next",
+        "text": "Excel files, alerts and reports."
+      }
+    },
+    "ai": {
+      "title": "Why there is no AI in it yet",
+      "text": "I use it every day while building. In the product, the numbers have to be right first. An AI that explains wrong numbers well helps nobody."
+    },
+    "stack": "<b>Built with</b> Next.js, Python and PostgreSQL, since July 2026.",
+    "contactTitle": "Are your numbers stuck too?"
+  },
+  "hobby": {
+    "title": "After work.",
+    "metaTitle": "Hobbies",
+    "metaDescription": "Art, calisthenics and yoga: what David Sajitz does after work.",
+    "text": "This part isn't about projects. It's where I collect what I practise and how it gets better.",
+    "sectionsLabel": "Areas",
+    "art": {
+      "title": "Art",
+      "text": "I'm starting in 2027: painting, drawing, sculpting. Everything hangs here, first attempts included.",
+      "soon": "I'm starting in 2027: painting, drawing, sculpting. My first attempts will go up here.",
+      "figureAlt": "Figure painting at an easel",
+      "worksLabel": "Works",
+      "motto": {
+        "title": "It doesn't have to be good. There just has to be more of it.",
+        "text": "I'm starting from zero and showing it anyway. In a year you'll see what regular practice does."
+      }
+    },
+    "training": {
+      "title": "Calisthenics & yoga",
+      "text": "My goal is a clean, free-standing handstand. Here you can see how far I've got.",
+      "soon": "My goal is a clean, free-standing handstand. I'll show the way there from 2027.",
+      "figureAlt": "Figure in a handstand in front of the setting sun",
+      "sceneAlt": "Two figures, one in the yoga tree pose, one in a handstand",
+      "path": {
+        "title": "The way there",
+        "wall": { "title": "Against the wall", "alt": "Figure in a handstand against a wall" },
+        "tuck": { "title": "Legs tucked", "alt": "Figure in a handstand with tucked legs" },
+        "handstand": { "title": "Free and straight", "alt": "Figure in a free-standing handstand in front of the sun" }
+      },
+      "photosTitle": "Then and now",
+      "yoga": {
+        "title": "Yoga is part of it",
+        "text": "For mobility and calm. I need both in a handstand just as much as in front of a tricky bug."
+      }
+    }
   },
   "blog": {
     "title": "Blog",
-    "description": "Articles and thoughts on web development and technology.",
-    "read_more": "Read More"
+    "text": "What I learn while building.",
+    "back": "Back to the blog",
+    "empty": "No articles yet."
   },
-  "contact": {
-    "title": "Contact",
-    "description": "Have a project in mind or just want to say hello? Feel free to send me an email or connect with me.",
-    "email_label": "Email",
-    "social_label": "Social Media"
-  },
-  "footer": {
-    "copyright": "David Sajitz. All rights reserved.",
-    "impressum": "Legal Notice",
-    "privacy": "Privacy Policy"
-  },
-  "theme": {
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System",
-    "toggle": "Toggle theme"
-  },
-  "locale": {
-    "switch": "Switch language",
-    "de": "Deutsch",
-    "en": "English"
+  "notFound": {
+    "title": "This page doesn't exist.",
+    "text": "It may have moved, or the link was wrong.",
+    "link": "Go to the start page"
   }
 }

@@ -1,47 +1,37 @@
 import type { MetadataRoute } from "next";
-import { getProjectSlugs, getBlogSlugs } from "@/lib/mdx";
+import { art, training } from "@/data/hobby";
+import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
+import { getBlogPost, getBlogSlugs } from "@/lib/mdx";
 
-const BASE_URL = "https://davidsajitz.de";
+const pages = [
+  "",
+  "/projects",
+  "/projects/financepal",
+  "/projects/kpi-dashboard",
+  "/hobby",
+  ...(art.published ? ["/hobby/kunst"] : []),
+  ...(training.published ? ["/hobby/calisthenics-yoga"] : []),
+  "/blog",
+  "/impressum",
+  "/privacy",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/about", "/projects", "/blog", "/impressum", "/privacy"];
+  const entry = (locale: string, page: string) => ({
+    url: `${siteUrl}/${locale}${page}`,
+    alternates: {
+      languages: Object.fromEntries(
+        routing.locales.map((l) => [l, `${siteUrl}/${l}${page}`])
+      ),
+    },
+  });
 
-  const staticEntries = staticPages.flatMap((page) =>
-    routing.locales.map((locale) => ({
-      url: `${BASE_URL}/${locale}${page}`,
-      lastModified: new Date(),
-      alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}${page}`])
-        ),
-      },
-    }))
-  );
-
-  const projectEntries = routing.locales.flatMap((locale) =>
-    getProjectSlugs(locale).map((slug) => ({
-      url: `${BASE_URL}/${locale}/projects/${slug}`,
-      lastModified: new Date(),
-      alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}/projects/${slug}`])
-        ),
-      },
-    }))
-  );
-
-  const blogEntries = routing.locales.flatMap((locale) =>
-    getBlogSlugs(locale).map((slug) => ({
-      url: `${BASE_URL}/${locale}/blog/${slug}`,
-      lastModified: new Date(),
-      alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}/blog/${slug}`])
-        ),
-      },
-    }))
-  );
-
-  return [...staticEntries, ...projectEntries, ...blogEntries];
+  return routing.locales.flatMap((locale) => [
+    ...pages.map((page) => entry(locale, page)),
+    ...getBlogSlugs(locale).map((slug) => ({
+      ...entry(locale, `/blog/${slug}`),
+      lastModified: getBlogPost(locale, slug)?.frontmatter.date,
+    })),
+  ]);
 }
