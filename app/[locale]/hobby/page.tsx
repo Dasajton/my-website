@@ -76,7 +76,7 @@ export default async function HobbyPage({ params }: Props) {
       <div className="bg-cream">
         <section
           aria-label={t("sectionsLabel")}
-          className="wrap relative -top-10 grid items-start gap-6 pb-[72px] md:grid-cols-2"
+          className="wrap grid items-start gap-6 pt-4 pb-[112px] md:grid-cols-2"
         >
           <AreaCard
             href={`/${locale}/hobby/kunst`}
