@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Script from "next/script";
 import { getTranslations } from "next-intl/server";
-import { themeScript } from "@/components/site/theme-toggle";
 import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
+import { themeScript } from "@/lib/theme-script";
 import "../globals.css";
 
 const figtree = Figtree({

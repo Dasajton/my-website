@@ -2,14 +2,7 @@
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-
-const storageKey = "ansicht";
-
-/**
- * Läuft im <head>, bevor etwas gezeichnet wird. So blitzt beim Laden nie kurz
- * der Tag auf. Ohne gespeicherte Wahl bleibt es immer beim Tag.
- */
-export const themeScript = `try{if(localStorage.getItem("${storageKey}")==="night")document.documentElement.dataset.theme="night"}catch{}`;
+import { themeStorageKey } from "@/lib/theme-script";
 
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
@@ -22,7 +15,7 @@ const isNight = () => document.documentElement.dataset.theme === "night";
 let unsaved = false;
 function wantsNight() {
   try {
-    const saved = localStorage.getItem(storageKey);
+    const saved = localStorage.getItem(themeStorageKey);
     if (saved) return saved === "night";
   } catch {}
   return unsaved;
@@ -33,7 +26,7 @@ function setNight(night: boolean) {
   if (night) document.documentElement.dataset.theme = "night";
   else delete document.documentElement.dataset.theme;
   try {
-    localStorage.setItem(storageKey, night ? "night" : "day");
+    localStorage.setItem(themeStorageKey, night ? "night" : "day");
   } catch {
     // Dann gilt die Wahl nur bis zum nächsten Laden.
   }
