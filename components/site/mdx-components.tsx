@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import Link from "next/link";
+import { externalProps } from "@/lib/external-link";
 
 /** Textbausteine für Beiträge in MDX */
 export const mdxComponents: MDXComponents = {
@@ -12,7 +13,7 @@ export const mdxComponents: MDXComponents = {
   h3: ({ children }) => <h3 className="heading-3 mt-10 mb-3">{children}</h3>,
   p: ({ children }) => <p className="mb-5">{children}</p>,
   a: ({ href, children }) => (
-    <Link href={href ?? "#"} className="text-link">
+    <Link href={href ?? "#"} className="text-link" {...externalProps(href ?? "#")}>
       {children}
     </Link>
   ),

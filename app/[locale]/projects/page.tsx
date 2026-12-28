@@ -8,10 +8,13 @@ import { ContactSection } from "@/components/site/contact-section";
 import { Shell } from "@/components/site/shell";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
+import { externalProps } from "@/lib/external-link";
 
 type Props = { params: LocaleParams };
 
 const path = "/projects";
+
+const gameUrl = "https://a-simple-game-project.vercel.app";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getPageLocale(params);
@@ -71,7 +74,8 @@ export default async function PortfolioPage({ params }: Props) {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.43fr)_minmax(0,1fr)]">
             <KpiCard locale={locale} heading="h2" />
             <a
-              href="https://a-simple-game-project.vercel.app"
+              href={gameUrl}
+              {...externalProps(gameUrl)}
               className="lift flex min-w-0 flex-col justify-between overflow-hidden rounded-card bg-mist"
             >
               <div className="px-[clamp(24px,3vw,40px)] pt-10 pb-8">

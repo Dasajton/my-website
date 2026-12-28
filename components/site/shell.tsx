@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { FloatingHeader } from "./floating-header";
 import { LanguageSwitch } from "./language-switch";
 import { ThemeToggle } from "./theme-toggle";
+import { externalProps } from "@/lib/external-link";
 
 type ShellProps = {
   locale: Locale;
@@ -103,8 +104,12 @@ export async function Shell({
       <footer className={cn("relative", footerClassName)}>
         <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 pt-7 pb-9 text-base [&_a]:py-1 [&_a]:underline [&_a]:underline-offset-[5px] [&_a:hover]:text-link-hover">
           <div className="flex flex-wrap gap-x-7 gap-y-3">
-            <a href={contact.github}>GitHub</a>
-            <a href={contact.linkedin}>LinkedIn</a>
+            <a href={contact.github} {...externalProps(contact.github)}>
+              GitHub
+            </a>
+            <a href={contact.linkedin} {...externalProps(contact.linkedin)}>
+              LinkedIn
+            </a>
           </div>
           <div className="flex flex-wrap gap-x-7 gap-y-3">
             <Link href={`/${locale}/impressum`}>{t("impressum")}</Link>
