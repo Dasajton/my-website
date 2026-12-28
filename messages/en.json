@@ -14,7 +14,6 @@
     "travel": "Travel",
     "about": "About",
     "contact": "Contact",
-    "blog": "Blog",
     "impressum": "Legal notice",
     "privacy": "Privacy"
   },
@@ -265,12 +264,6 @@
       "previous": "Back",
       "next": "Next"
     }
-  },
-  "blog": {
-    "title": "Blog",
-    "text": "What I learn while building.",
-    "back": "Back to the blog",
-    "empty": "No articles yet."
   },
   "notFound": {
     "title": "This page doesn't exist.",

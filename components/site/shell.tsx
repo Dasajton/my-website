@@ -103,7 +103,6 @@ export async function Shell({
       <footer className={cn("relative", footerClassName)}>
         <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 pt-7 pb-9 text-base [&_a]:py-1 [&_a]:underline [&_a]:underline-offset-[5px] [&_a:hover]:text-link-hover">
           <div className="flex flex-wrap gap-x-7 gap-y-3">
-            <Link href={`/${locale}/blog`}>{t("blog")}</Link>
             <a href={contact.github}>GitHub</a>
             <a href={contact.linkedin}>LinkedIn</a>
           </div>

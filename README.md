@@ -21,7 +21,6 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | E-Mail-Adresse und Profile | `data/site.ts` |
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
-| Blogartikel | `content/blog/de/` und `content/blog/en/`, gleicher Dateiname |
 | Reisebeiträge | `content/travel/` und `public/images/travel/`, siehe unten |
 | Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |
 | Scrollleiste | `app/globals.css`, Block "Scrollleiste" |

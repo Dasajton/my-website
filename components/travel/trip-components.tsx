@@ -1,6 +1,6 @@
 import { Children, isValidElement } from "react";
 import type { MDXComponents } from "mdx/types";
-import { mdxComponents } from "@/components/blog/mdx-components";
+import { mdxComponents } from "@/components/site/mdx-components";
 import { Gallery, type GalleryPhoto } from "./gallery";
 
 type ImageProps = { src?: string; alt?: string; title?: string };
@@ -18,7 +18,7 @@ function photosIn(children: React.ReactNode): GalleryPhoto[] | null {
   return photos.length > 0 && photos.length === parts.length ? photos : null;
 }
 
-/** Wie im Blog, nur werden aufeinanderfolgende Bilder zur Galerie. */
+/** Die üblichen Textbausteine, nur werden aufeinanderfolgende Bilder zur Galerie. */
 export function tripComponents(slug: string): MDXComponents {
   return {
     ...mdxComponents,

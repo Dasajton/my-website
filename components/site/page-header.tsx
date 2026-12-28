@@ -4,7 +4,7 @@ type PageHeaderProps = {
   children: React.ReactNode;
 };
 
-/** Niedriger Himmel für Seiten, auf denen der Text zählt: Blog und Rechtliches. */
+/** Niedriger Himmel für Seiten, auf denen der Text zählt: Impressum und Datenschutz. */
 export function PageHeader({ children }: PageHeaderProps) {
   return (
     <section className="relative pb-[clamp(110px,13vw,170px)]">

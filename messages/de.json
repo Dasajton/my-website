@@ -14,7 +14,6 @@
     "travel": "Reisen",
     "about": "Über mich",
     "contact": "Kontakt",
-    "blog": "Blog",
     "impressum": "Impressum",
     "privacy": "Datenschutz"
   },
@@ -265,12 +264,6 @@
       "previous": "Zurück",
       "next": "Weiter"
     }
-  },
-  "blog": {
-    "title": "Blog",
-    "text": "Was ich beim Bauen lerne.",
-    "back": "Zurück zum Blog",
-    "empty": "Noch keine Artikel vorhanden."
   },
   "notFound": {
     "title": "Diese Seite gibt es nicht.",

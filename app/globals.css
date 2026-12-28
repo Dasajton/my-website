@@ -249,11 +249,10 @@
  * Auf Touchgeräten und bei erzwungenen Kontrastfarben bleibt die Leiste des Systems.
  */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  :is(html, pre)::-webkit-scrollbar {
+  html::-webkit-scrollbar {
     width: 14px;
-    height: 14px;
   }
-  :is(html, pre)::-webkit-scrollbar-thumb {
+  html::-webkit-scrollbar-thumb {
     min-height: 56px;
     border: 3px solid transparent; /* Luft zwischen Griff und Rand */
     border-radius: 999px;
@@ -267,22 +266,12 @@
   html::-webkit-scrollbar-track {
     background: var(--sky-dusk);
   }
-  /* Codeblöcke sind auch nachts hell, ihr Griff behält deshalb die Textfarbe. */
-  pre::-webkit-scrollbar-thumb {
-    background-color: currentColor;
-  }
-  pre::-webkit-scrollbar-track {
-    margin-inline: 18px; /* hält den Griff aus den runden Ecken */
-  }
 }
 
 /* Firefox kennt nur zwei Farben, keinen Verlauf und keine eigene Form. */
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-color: var(--color-button) var(--color-sky-soft);
-  }
-  pre {
-    scrollbar-color: currentColor transparent;
   }
 }
 
@@ -594,21 +583,6 @@
 /* Hinter der Großansicht scrollt die Seite nicht mit. */
 html:has(dialog[open]) {
   overflow: hidden;
-}
-
-/* Code in Blogartikeln (rehype-pretty-code) */
-[data-rehype-pretty-code-figure] pre {
-  overflow-x: auto;
-  border-radius: var(--radius-card);
-  background-color: #edf4fe; /* Die Codefarben sind für hellen Grund gemacht, auch nachts. */
-  color: #0d2145;
-  padding: 1.25rem 1.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-[data-rehype-pretty-code-figure] code {
-  display: grid;
 }
 
 /*

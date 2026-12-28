@@ -1,8 +1,8 @@
 import type { MDXComponents } from "mdx/types";
-import type { ComponentPropsWithoutRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+/** Textbausteine für Beiträge in MDX */
 export const mdxComponents: MDXComponents = {
   h2: ({ children }) => (
     <h2 className="mt-14 mb-4 text-[34px] leading-[1.12] font-bold tracking-[-0.03em] first:mt-0">
@@ -27,17 +27,8 @@ export const mdxComponents: MDXComponents = {
       {children}
     </blockquote>
   ),
-  code: (props: ComponentPropsWithoutRef<"code">) =>
-    // rehype-pretty-code markiert fertig eingefärbte Blöcke mit data-theme
-    "data-theme" in props ? (
-      <code {...props} />
-    ) : (
-      <code className="rounded bg-mist px-1.5 py-0.5 text-[0.88em]">
-        {props.children}
-      </code>
-    ),
-  figure: (props: ComponentPropsWithoutRef<"figure">) => (
-    <figure className="mb-7" {...props} />
+  code: ({ children }) => (
+    <code className="rounded bg-mist px-1.5 py-0.5 text-[0.88em]">{children}</code>
   ),
   img: ({ src, alt }) => (
     <Image
