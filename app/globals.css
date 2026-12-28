@@ -185,8 +185,12 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 5px;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: text-underline-offset 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   @variant hover {
     color: var(--color-link-hover);
+    text-underline-offset: 8px;
   }
 }
 
@@ -199,6 +203,23 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     transform: none;
+  }
+}
+
+/* Das Bild in einer Karte kommt beim Zeigen ein kleines Stück näher. */
+@utility zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    & > :is(img, svg),
+    & > div > img {
+      transform-origin: 50% 100%;
+      transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @variant hover {
+      & > :is(img, svg),
+      & > div > img {
+        scale: 1.025;
+      }
+    }
   }
 }
 
@@ -625,7 +646,7 @@ html:has(dialog[open]) {
 }
 
 /*
- * Bewegung: Nur Himmel und Hügel bewegen sich, Texte stehen still. Ohne diesen
+ * Bewegung: Himmel und Hügel bewegen sich, Inhalte blenden einmal ein. Ohne diesen
  * Block steht das fertige Bild da, zum Beispiel wenn jemand auf dem Gerät
  * Bewegungen reduziert hat.
  */
@@ -701,6 +722,38 @@ html:has(dialog[open]) {
     }
   }
 
+  /* Auftakt: Beim Öffnen einer Seite kommt ihr Kopf Stück für Stück herein. */
+  .intro > :not(nav),
+  .enter {
+    animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--order, 0) * 90ms);
+  }
+  .intro > :nth-child(2) {
+    --order: 1;
+  }
+  .intro > :nth-child(3) {
+    --order: 2;
+  }
+  .intro > :nth-child(n + 4) {
+    --order: 3;
+  }
+  .sun-rise {
+    animation: sun-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* Gesteuert von components/site/reveal.tsx, gedruckt wird immer alles. */
+  @media screen {
+    /* Was beim Öffnen schon zu sehen ist, schließt sich dem Auftakt an. */
+    .reveal {
+      animation: enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--order, 4) * 90ms);
+    }
+    .reveal[data-reveal="waiting"] {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
   .walk[data-play="waiting"],
   .walk-stop[data-play="waiting"] .walk-light,
   [data-play="waiting"] .sunset {
@@ -724,9 +777,13 @@ html:has(dialog[open]) {
       --sink: 7%;
     }
     .sunset-top {
-      animation: sunset linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 700px;
+      animation:
+        sunset linear both,
+        sun-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-timeline: scroll(root), auto;
+      animation-range:
+        0px 700px,
+        normal;
     }
   }
 }
@@ -751,6 +808,20 @@ html:has(dialog[open]) {
   }
   to {
     transform: translateY(var(--sun-to));
+  }
+}
+
+/* Eigene Eigenschaft translate, damit transform für Sonnenlauf und Karten frei bleibt. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes sun-rise {
+  from {
+    translate: var(--tw-translate-x, 0px) 22%;
   }
 }
 

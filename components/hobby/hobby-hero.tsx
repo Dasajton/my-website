@@ -43,7 +43,7 @@ export async function HobbyHero({
       )}
       <Hills time="evening" className="h-[clamp(110px,16vw,210px)]" />
       <div className={cn("wrap relative grid items-end gap-y-4 pt-7", columns)}>
-        <div className="flex flex-col items-start gap-[22px] pb-4 md:pb-[clamp(16px,17vw,230px)]">
+        <div className="intro flex flex-col items-start gap-[22px] pb-4 md:pb-[clamp(16px,17vw,230px)]">
           <nav aria-label={t("metaTitle")} className="flex flex-wrap gap-2.5">
             {areas.map((area) => (
               <Link
@@ -66,7 +66,7 @@ export async function HobbyHero({
           </h1>
           <div className="max-w-[23em] text-[22px] leading-[1.45] text-pretty">{text}</div>
         </div>
-        <div className="flex justify-center pb-7">{children}</div>
+        <div className="enter flex justify-center pb-7 [--order:2]">{children}</div>
       </div>
     </section>
   );

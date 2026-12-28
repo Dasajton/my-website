@@ -27,6 +27,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |
 | Scrollleiste | `app/globals.css`, Block "Scrollleiste" |
 | Bewegung (Sonne, Mond, Hügel) | `app/globals.css`, Block "Bewegung", gestartet von `components/scene/play-on-view.tsx` |
+| Einblenden | Klasse `intro` am Kopf einer Seite, Klasse `reveal` an allem, was beim Scrollen kommt (`components/site/reveal.tsx`) |
 | Farben und Schriftgrößen | `app/globals.css`, Nachtfarben im Block `[data-theme="night"]` |
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.

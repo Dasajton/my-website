@@ -90,7 +90,7 @@ export default async function HomePage({ params }: Props) {
       <section className="relative pb-24">
         <Sun time="day" className="top-[16px] right-[6%] w-[clamp(150px,24vw,310px)]" />
         <Hills time="day" className="h-[clamp(170px,26vw,340px)]" />
-        <div className="wrap relative flex flex-col items-center gap-[22px] pt-[60px] text-center">
+        <div className="intro wrap relative flex flex-col items-center gap-[22px] pt-[60px] text-center">
           <h1 className="heading-1 max-w-[9.5em] text-[clamp(44px,7.4vw,94px)]">
             {t("title")}
           </h1>
@@ -121,12 +121,12 @@ export default async function HomePage({ params }: Props) {
 
       <div className="bg-page">
         <section aria-labelledby="angebot" className="wrap pt-[72px] pb-28">
-          <h2 id="angebot" className="heading-2 mb-11">
+          <h2 id="angebot" className="reveal heading-2 mb-11">
             {t("services.title")}
           </h2>
           <div className="grid gap-x-[72px] gap-y-10 md:grid-cols-2">
             {services.map((key) => (
-              <div key={key}>
+              <div key={key} className="reveal">
                 <h3 className="mb-2 text-[28px] leading-[1.15] font-bold tracking-[-0.025em]">
                   {t(`services.${key}.title`)}
                 </h3>
@@ -137,7 +137,7 @@ export default async function HomePage({ params }: Props) {
         </section>
 
         <section aria-labelledby="arbeiten" className="wrap pb-[120px]">
-          <div className="mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+          <div className="reveal mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
             <h2 id="arbeiten" className="heading-2">
               {t("work.title")}
             </h2>
@@ -152,7 +152,7 @@ export default async function HomePage({ params }: Props) {
         </section>
 
         <section aria-labelledby="ablauf" className="wrap pb-32">
-          <h2 id="ablauf" className="heading-2 mb-10">
+          <h2 id="ablauf" className="reveal heading-2 mb-10">
             {t("process.title")}
           </h2>
           <PlayOnView className="walk relative">
@@ -200,7 +200,7 @@ export default async function HomePage({ params }: Props) {
 
         <section id="ueber-mich" className="wrap scroll-mt-27 pb-28">
           <div className="grid items-center gap-x-16 gap-y-10 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-            <div className="w-full max-w-[380px]">
+            <div className="reveal w-full max-w-[380px]">
               {portrait ? (
                 <Image
                   src={portrait}
@@ -214,7 +214,7 @@ export default async function HomePage({ params }: Props) {
                 <DeskScene label={t("about.sceneAlt")} />
               )}
             </div>
-            <div className="flex flex-col gap-4 text-xl">
+            <div className="reveal flex flex-col gap-4 text-xl">
               <h2 className="heading-2">{t("about.title")}</h2>
               <p className="max-w-[34em]">{t("about.consulting")}</p>
               <p className="max-w-[34em]">{t("about.training")}</p>
@@ -237,7 +237,7 @@ export default async function HomePage({ params }: Props) {
         </div>
         <Hills time="evening" className="h-[clamp(120px,17vw,220px)]" />
         <div className="wrap relative flex flex-col justify-between gap-x-12 gap-y-6 pt-24 md:flex-row md:items-end">
-          <div className="flex flex-col items-start gap-3.5 md:pb-[clamp(24px,14vw,190px)]">
+          <div className="reveal flex flex-col items-start gap-3.5 md:pb-[clamp(24px,14vw,190px)]">
             <h2 id="feierabend" className="heading-2">
               {t("evening.title")}
             </h2>

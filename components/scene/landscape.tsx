@@ -80,7 +80,7 @@ export function Sun({ time, className }: SunProps) {
       aria-hidden="true"
       className={cn(
         "absolute aspect-square rounded-full",
-        time === "day" ? "bg-sun-day night:moon night:w-[clamp(46px,9vw,120px)] max-md:night:top-0" : "bg-sun-evening",
+        time === "day" ? "sun-rise bg-sun-day night:moon night:w-[clamp(46px,9vw,120px)] max-md:night:top-0" : "bg-sun-evening",
         className
       )}
     />

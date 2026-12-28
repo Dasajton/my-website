@@ -19,7 +19,7 @@ async function PostCard({ post, locale, wide }: PostCardProps) {
     <Link
       href={`/${locale}${postPath(post.area, post.slug)}`}
       lang={post.contentLocale}
-      className={cn("lift block min-w-0", wide && "md:col-span-2")}
+      className={cn("reveal lift block min-w-0", wide && "md:col-span-2")}
     >
       <Image
         {...cover}
@@ -56,7 +56,7 @@ export function PostList({ posts, locale, title }: PostListProps) {
 
   return (
     <section aria-labelledby="beitraege" className="wrap pt-[72px] pb-[104px]">
-      <h2 id="beitraege" className="heading-2 mb-8">
+      <h2 id="beitraege" className="reveal heading-2 mb-8">
         {title}
       </h2>
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">

@@ -69,7 +69,7 @@ export default async function PostPage({ params }: Props) {
         <header className="relative">
           <Hills time="evening" className="bottom-[16%] h-[clamp(90px,14vw,180px)]" />
           <div className="absolute inset-x-0 bottom-0 h-[16%] bg-cream" />
-          <div className="wrap relative flex flex-col items-start gap-4 pt-10">
+          <div className="intro wrap relative flex flex-col items-start gap-4 pt-10">
             <Link href={`/${locale}/hobby/${areaPaths[post.area]}`} className="text-link py-2">
               {t(`${post.area}.back`)}
             </Link>

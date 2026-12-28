@@ -77,7 +77,7 @@ export default async function ArtPage({ params }: Props) {
             className="wrap gap-6 pt-[72px] pb-[88px] sm:columns-2 lg:columns-3"
           >
             {artworks.map((work) => (
-              <figure key={work.src} className="mb-10 break-inside-avoid">
+              <figure key={work.src} className="reveal mb-10 break-inside-avoid">
                 <Image
                   src={work.src}
                   alt={work.alt[locale]}
@@ -95,7 +95,7 @@ export default async function ArtPage({ params }: Props) {
           </section>
         )}
         <PostList posts={posts} locale={locale} title={tPosts("title")} />
-        <section className="wrap pb-[120px]">
+        <section className="reveal wrap pb-[120px]">
           <h2 className="heading-2 mb-5 max-w-[15em]">
             <Sentences text={t("motto.title")} />
           </h2>

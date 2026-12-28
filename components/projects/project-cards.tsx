@@ -18,7 +18,7 @@ export async function FinancePalCard({ locale, heading: Heading = "h3" }: CardPr
   return (
     <Link
       href={`/${locale}/projects/financepal`}
-      className="lift flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-sky-soft px-[clamp(24px,3vw,40px)] pt-10"
+      className="reveal lift zoom flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-sky-soft px-[clamp(24px,3vw,40px)] pt-10"
     >
       <div>
         <Heading className={titleClass}>{t("title")}</Heading>
@@ -40,7 +40,7 @@ export async function KpiCard({ locale, heading: Heading = "h3" }: CardProps) {
   return (
     <Link
       href={`/${locale}/projects/kpi-dashboard`}
-      className="lift flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-panel pt-10 pl-[clamp(24px,3vw,40px)] text-white"
+      className="reveal lift zoom flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-panel pt-10 pl-[clamp(24px,3vw,40px)] text-white"
     >
       <div className="pr-10">
         <Heading className={titleClass}>{t("title")}</Heading>
@@ -50,7 +50,7 @@ export async function KpiCard({ locale, heading: Heading = "h3" }: CardProps) {
         locale={locale}
         name="kpiOverview"
         sizes="(min-width: 960px) 1000px, 160vw"
-        className="aspect-[1737/1130] rounded-tl-card object-left-top"
+        className="aspect-[1737/1130] rounded-tl-card origin-bottom-right object-left-top"
       />
     </Link>
   );

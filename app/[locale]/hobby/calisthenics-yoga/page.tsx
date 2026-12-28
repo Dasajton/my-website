@@ -79,10 +79,10 @@ export default async function TrainingPage({ params }: Props) {
 
       <div className="bg-cream">
         <section aria-labelledby="weg" className="wrap pt-[72px] pb-8">
-          <h2 id="weg" className="heading-2 mb-8">
+          <h2 id="weg" className="reveal heading-2 mb-8">
             {t("path.title")}
           </h2>
-          <ol className="grid gap-y-8 md:grid-cols-3">
+          <ol className="reveal grid gap-y-8 md:grid-cols-3">
             {steps.map((pose) => (
               <li key={pose} className="group flex flex-col gap-4">
                 <ClimbScene
@@ -119,7 +119,7 @@ export default async function TrainingPage({ params }: Props) {
 
         <PostList posts={posts} locale={locale} title={tPosts("title")} />
 
-        <section className="wrap pt-[72px] pb-[120px]">
+        <section className="reveal wrap pt-[72px] pb-[120px]">
           <h2 className="heading-2 mb-5">{t("yoga.title")}</h2>
           <p className="max-w-[32em] text-[21px]">{t("yoga.text")}</p>
         </section>

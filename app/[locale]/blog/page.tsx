@@ -35,7 +35,7 @@ export default async function BlogPage({ params }: Props) {
               <Link
                 href={`/${locale}${path}/${article.slug}`}
                 lang={article.contentLocale}
-                className="lift grid items-center gap-x-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+                className="reveal lift grid items-center gap-x-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
               >
                 <Screens
                   slug={article.slug}

@@ -35,7 +35,7 @@ function AreaCard({ href, scene, title, text }: AreaCardProps) {
   return (
     <Link
       href={href}
-      className="lift block min-w-0 overflow-hidden rounded-card bg-card md:max-lg:last:col-span-2"
+      className="reveal lift zoom block min-w-0 overflow-hidden rounded-card bg-card md:max-lg:last:col-span-2"
     >
       {scene}
       <div className="px-[clamp(24px,3vw,36px)] pt-7 pb-9">
@@ -79,7 +79,7 @@ export default async function HobbyPage({ params }: Props) {
           />
         </div>
         <Hills time="evening" className="h-[clamp(150px,22vw,290px)]" />
-        <div className="wrap relative flex flex-col items-center gap-5 pt-[76px] text-center">
+        <div className="intro wrap relative flex flex-col items-center gap-5 pt-[76px] text-center">
           <h1 className="heading-1 text-[clamp(52px,9.4vw,122px)]">{t("title")}</h1>
           <p className="max-w-[20em] text-[22px] leading-[1.45] font-medium text-balance">
             {t("text")}

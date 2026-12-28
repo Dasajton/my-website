@@ -36,7 +36,7 @@ export default async function PortfolioPage({ params }: Props) {
       <section className="relative pb-[clamp(130px,17vw,220px)]">
         <Sun time="day" className="-top-[52px] right-[14%] w-[clamp(130px,19vw,240px)] md:top-6" />
         <Hills time="day" className="h-[clamp(120px,17vw,220px)]" />
-        <div className="wrap relative flex flex-col gap-5 pt-14">
+        <div className="intro wrap relative flex flex-col gap-5 pt-14">
           <h1 className="heading-1 text-[clamp(56px,9.4vw,122px)]">{t("title")}</h1>
           <p className="max-w-[27em] text-[22px] leading-[1.45]">{t("text")}</p>
         </div>
@@ -46,7 +46,7 @@ export default async function PortfolioPage({ params }: Props) {
         <section aria-label={t("listLabel")} className="wrap grid gap-6 pt-4 pb-24">
           <Link
             href={`/${locale}/projects/financepal`}
-            className="lift grid items-center overflow-hidden rounded-card bg-sky-soft lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+            className="reveal lift zoom grid items-center overflow-hidden rounded-card bg-sky-soft lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
           >
             <div className="flex flex-col gap-3.5 p-[clamp(28px,5vw,64px)]">
               <h2 className="heading-2">FinancePal</h2>
@@ -76,7 +76,7 @@ export default async function PortfolioPage({ params }: Props) {
             <a
               href={gameUrl}
               {...externalProps(gameUrl)}
-              className="lift flex min-w-0 flex-col justify-between overflow-hidden rounded-card bg-mist"
+              className="reveal lift zoom flex min-w-0 flex-col justify-between overflow-hidden rounded-card bg-mist"
             >
               <div className="px-[clamp(24px,3vw,40px)] pt-10 pb-8">
                 <h2 className="mb-2.5 text-[32px] leading-[1.1] font-bold tracking-[-0.025em]">

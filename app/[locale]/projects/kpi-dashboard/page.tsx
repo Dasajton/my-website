@@ -33,7 +33,7 @@ export default async function KpiDashboardPage({ params }: Props) {
       <section className="relative pb-10">
         <Sun time="day" className="top-[30px] right-[8%] w-[clamp(140px,20vw,260px)] max-md:-top-6" />
         <Hills time="day" className="h-[clamp(170px,26vw,340px)]" />
-        <div className="wrap relative flex flex-col gap-5 pt-8">
+        <div className="intro wrap relative flex flex-col gap-5 pt-8">
           <BackToPortfolio locale={locale} />
           <h1 className="heading-1 text-[clamp(42px,7.6vw,98px)]">{t("title")}</h1>
           <p className="max-w-[25em] text-2xl leading-[1.4]">{t("text")}</p>
@@ -53,11 +53,11 @@ export default async function KpiDashboardPage({ params }: Props) {
 
       <div className="bg-page">
         <section aria-labelledby="fragen" className="wrap pt-20 pb-[104px]">
-          <h2 id="fragen" className="heading-2 mb-11 max-w-[14em]">
+          <h2 id="fragen" className="reveal heading-2 mb-11 max-w-[14em]">
             {t("questions.title")}
           </h2>
           <div className="grid items-center gap-x-[72px] gap-y-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div className="rounded-card bg-sky-soft p-[clamp(24px,5vw,64px)]">
+            <div className="reveal rounded-card bg-sky-soft p-[clamp(24px,5vw,64px)]">
               <ProjectImage
                 locale={locale}
                 name="kpiTile"
@@ -65,7 +65,7 @@ export default async function KpiDashboardPage({ params }: Props) {
                 className="rounded-card"
               />
             </div>
-            <ul className="flex flex-col gap-[26px]">
+            <ul className="reveal flex flex-col gap-[26px]">
               {questions.map((key) => (
                 <li key={key}>
                   <h3 className="heading-3 mb-1">{t(`questions.${key}.title`)}</h3>
@@ -78,7 +78,7 @@ export default async function KpiDashboardPage({ params }: Props) {
       </div>
 
       <section aria-labelledby="stand" className="bg-mist">
-        <div className="wrap py-24">
+        <div className="reveal wrap py-24">
           <h2 id="stand" className="heading-2 mb-10">
             {t("status.title")}
           </h2>
