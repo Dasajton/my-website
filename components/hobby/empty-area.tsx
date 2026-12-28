@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Shell } from "@/components/site/shell";
+import type { Area } from "@/data/hobby";
 import type { Locale } from "@/i18n/routing";
 import { HobbyHero } from "./hobby-hero";
 
 type EmptyAreaProps = {
   locale: Locale;
   path: string;
-  area: "art" | "training";
+  area: Area;
   titleClassName: string;
   /** Figur vor der Sonne */
   children: React.ReactNode;

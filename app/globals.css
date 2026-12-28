@@ -4,8 +4,8 @@
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
 
 /*
- * "Tag und Abend": Arbeit und Reisen liegen unter dem Tageshimmel, das Hobby unter
- * dem Sonnenuntergang. Radien: Karten und Bilder 24px, Buttons immer Pille.
+ * "Tag und Abend": Die Arbeit liegt unter dem Tageshimmel, das Hobby unter dem
+ * Sonnenuntergang. Radien: Karten und Bilder 24px, Buttons immer Pille.
  * Jede Farbe hat weiter unten ihr Gegenstück für die Nacht.
  */
 @theme static {
@@ -30,8 +30,8 @@
   --color-sun-desk: #ffffff;
   --color-hill-day-back: #b4d5fd;
   --color-hill-day-mid: #d3e6ff;
-  --color-mountain: #9cc3f4;
-  --color-snow: #ffffff;
+  --color-mountain: #d99aa6;
+  --color-snow: #fff1e8;
 
   --color-cream: #fff6ef;
   --color-card: #ffffff;
@@ -93,8 +93,8 @@
   --color-sun-desk: #f4ecd6;
   --color-hill-day-back: #2a4280;
   --color-hill-day-mid: #1b2c5a;
-  --color-mountain: #38529a;
-  --color-snow: #b9c9ee;
+  --color-mountain: #573361;
+  --color-snow: #cdb0c4;
 
   --color-cream: #1c1530;
   --color-card: #2c2145;
@@ -555,8 +555,8 @@
 }
 
 /*
- * Galerie in Reisebeiträgen: Alle Fotos einer Zeile sind gleich hoch, nichts wird
- * beschnitten. Den Anteil an der Zeile rechnet components/travel/gallery.tsx aus,
+ * Galerie in Beiträgen: Alle Fotos einer Zeile sind gleich hoch, nichts wird
+ * beschnitten. Den Anteil an der Zeile rechnet components/posts/gallery.tsx aus,
  * --wide für große und --narrow für schmale Bildschirme.
  */
 .gallery {

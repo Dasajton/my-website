@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/site";
 import { routing } from "@/i18n/routing";
-import { getTripSlugs } from "@/lib/travel";
+import { areaPaths, areas } from "@/data/hobby";
+import { getPostSlugs, postPath } from "@/lib/posts";
 
 const pages = [
   "",
@@ -9,9 +10,7 @@ const pages = [
   "/projects/financepal",
   "/projects/kpi-dashboard",
   "/hobby",
-  "/hobby/kunst",
-  "/hobby/calisthenics-yoga",
-  "/travel",
+  ...areas.map((area) => `/hobby/${areaPaths[area]}`),
   "/impressum",
   "/privacy",
 ];
@@ -28,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routing.locales.flatMap((locale) => [
     ...pages.map((page) => entry(locale, page)),
-    ...getTripSlugs().map((slug) => entry(locale, `/travel/${slug}`)),
+    ...areas.flatMap((area) =>
+      getPostSlugs(area).map((slug) => entry(locale, postPath(area, slug)))
+    ),
   ]);
 }

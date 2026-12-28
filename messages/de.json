@@ -11,7 +11,6 @@
     "skip": "Zum Inhalt springen",
     "portfolio": "Portfolio",
     "hobby": "Hobby",
-    "travel": "Reisen",
     "about": "Über mich",
     "contact": "Kontakt",
     "impressum": "Impressum",
@@ -203,8 +202,8 @@
   "hobby": {
     "title": "Feierabend.",
     "metaTitle": "Hobby",
-    "metaDescription": "Kunst, Calisthenics und Yoga: was David Sajitz nach der Arbeit macht.",
-    "text": "Hier geht es nicht um Aufträge. Hier sammle ich, was ich übe, und wie es besser wird.",
+    "metaDescription": "Kunst, Calisthenics, Yoga und Reisen: was David Sajitz nach der Arbeit macht.",
+    "text": "Hier geht es nicht um Aufträge. Hier sammle ich, was ich übe und wo ich unterwegs bin.",
     "sectionsLabel": "Bereiche",
     "art": {
       "title": "Kunst",
@@ -220,7 +219,8 @@
       "motto": {
         "title": "Es muss nicht gut sein. Es muss mehr werden.",
         "text": "Ich fange bei null an und zeige es trotzdem. In einem Jahr sieht man dann, was regelmäßiges Üben bringt."
-      }
+      },
+      "back": "Zurück zu Kunst"
     },
     "training": {
       "title": "Calisthenics & Yoga",
@@ -235,34 +235,46 @@
       "sceneAlt": "Zwei Figuren, eine in der Yoga-Haltung Baum, eine im Handstand",
       "path": {
         "title": "Der Weg dahin",
-        "wall": { "title": "An der Wand", "alt": "Figur im Handstand an der Wand" },
-        "tuck": { "title": "Beine angezogen", "alt": "Figur im Handstand mit angezogenen Beinen" },
-        "handstand": { "title": "Frei und gerade", "alt": "Figur im freien Handstand vor der Sonne" }
+        "wall": {
+          "title": "An der Wand",
+          "alt": "Figur im Handstand an der Wand"
+        },
+        "tuck": {
+          "title": "Beine angezogen",
+          "alt": "Figur im Handstand mit angezogenen Beinen"
+        },
+        "handstand": {
+          "title": "Frei und gerade",
+          "alt": "Figur im freien Handstand vor der Sonne"
+        }
       },
       "photosTitle": "Früher und heute",
       "yoga": {
         "title": "Yoga gehört dazu",
         "text": "Für Beweglichkeit und Ruhe. Beides brauche ich im Handstand genauso wie vor einem kniffligen Fehler im Code."
-      }
-    }
-  },
-  "travel": {
-    "title": "Unterwegs.",
-    "metaTitle": "Reisen",
-    "metaDescription": "Reisen, Ausflüge und Abenteuer von David Sajitz, mit vielen Fotos.",
-    "text": "Reisen, Ausflüge und kleine Abenteuer. Für mich zum Erinnern, für dich zum Stöbern.",
-    "figureAlt": "Figur mit Rucksack und Wanderstock vor einer Bergkette",
-    "empty": {
-      "title": "Hier gibt es noch nichts zu sehen.",
-      "text": "Bald kommen die ersten Beiträge mit Fotos von meinen Reisen und Ausflügen dazu."
+      },
+      "back": "Zurück zu Calisthenics & Yoga"
     },
-    "listLabel": "Beiträge",
-    "back": "Alle Reisen",
-    "lightbox": {
-      "title": "Fotos in groß",
-      "close": "Schließen",
-      "previous": "Zurück",
-      "next": "Weiter"
+    "travel": {
+      "title": "Reisen",
+      "metaDescription": "Reisen, Ausflüge und Abenteuer von David Sajitz, mit vielen Fotos.",
+      "text": "Reisen, Ausflüge und kleine Abenteuer. Für mich zum Erinnern, für dich zum Stöbern.",
+      "soon": "Reisen, Ausflüge und kleine Abenteuer. Die ersten Beiträge mit Fotos kommen bald.",
+      "figureAlt": "Figur mit Rucksack und Wanderstock vor einer Bergkette",
+      "empty": {
+        "title": "Hier gibt es noch nichts zu sehen.",
+        "text": "Bald kommen die ersten Beiträge mit Fotos von meinen Reisen und Ausflügen dazu."
+      },
+      "back": "Alle Reisen"
+    },
+    "posts": {
+      "title": "Beiträge",
+      "lightbox": {
+        "title": "Fotos in groß",
+        "close": "Schließen",
+        "previous": "Zurück",
+        "next": "Weiter"
+      }
     }
   },
   "notFound": {

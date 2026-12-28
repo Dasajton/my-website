@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
-import { getPhoto } from "@/lib/travel";
+import type { Area } from "@/data/hobby";
+import { getPhoto } from "@/lib/posts";
 
 export type GalleryPhoto = { file: string; alt: string; caption?: string };
 
@@ -31,9 +32,11 @@ function layoutRows(ratios: number[], target: number, minimum: number): Cell[] {
   return cells;
 }
 
-export async function Gallery({ slug, photos }: { slug: string; photos: GalleryPhoto[] }) {
+type GalleryProps = { area: Area; slug: string; photos: GalleryPhoto[] };
+
+export async function Gallery({ area, slug, photos }: GalleryProps) {
   const items = await Promise.all(
-    photos.map(async (photo) => ({ ...photo, image: await getPhoto(slug, photo.file) }))
+    photos.map(async (photo) => ({ ...photo, image: await getPhoto(area, slug, photo.file) }))
   );
   const ratios = items.map(({ image }) => image.width / image.height);
   const wide = layoutRows(ratios, 2.9, 1.5);

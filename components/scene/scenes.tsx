@@ -49,6 +49,38 @@ export function TrainingScene({ label }: { label: string }) {
   );
 }
 
+export function TravelScene({ label }: { label: string }) {
+  return (
+    <svg
+      {...svgProps}
+      aria-label={label}
+      viewBox="0 0 640 440"
+      className="block h-auto w-full"
+    >
+      <rect width="640" height="440" fill="var(--color-peach)" />
+      <circle cx="220" cy="200" r="120" fill="var(--color-sun-evening)" />
+      <g strokeWidth="10">
+        <path
+          d="M-20 380 L92 250 L170 316 L330 118 L436 262 L508 190 L670 380 Z"
+          fill="var(--color-mountain)"
+          stroke="var(--color-mountain)"
+        />
+        <path
+          d="M330 118 L382 188 L352 208 L328 184 L300 212 L268 194 Z"
+          fill="var(--color-snow)"
+          stroke="var(--color-snow)"
+        />
+      </g>
+      <path
+        d="M0 340 C 160 310 300 336 420 346 S 580 350 640 330 V440 H0 Z"
+        fill="var(--color-hill-evening-mid)"
+      />
+      <path d="M0 394 C 180 370 420 376 640 394 V440 H0 Z" fill="var(--color-card)" />
+      <g transform="translate(392 86) scale(.7)">{figures.hiker}</g>
+    </svg>
+  );
+}
+
 /** Steht bei "Über mich", bis es ein Porträt gibt (siehe data/site.ts). */
 export function DeskScene({ label }: { label: string }) {
   return (

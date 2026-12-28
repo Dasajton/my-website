@@ -1,6 +1,7 @@
 /**
- * Macht Fotos fertig für einen Reisebeitrag:
- *   npm run reisefotos -- <Ordner mit Fotos> <Ordnername der Reise>
+ * Macht Fotos fertig für einen Beitrag unter "Hobby":
+ *   npm run fotos -- <Ordner mit Fotos> <Bereich>/<Ordnername des Beitrags>
+ * Bereiche: kunst, calisthenics-yoga, reisen
  * Verkleinert sie, wandelt sie in WebP um und entfernt alle Metadaten, vor allem den
  * GPS-Standort. Die Originale bleiben unverändert.
  */
@@ -8,13 +9,14 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const [source, slug] = process.argv.slice(2);
-if (!source || !/^[a-z0-9-]+$/.test(slug ?? "")) {
-  console.error("So geht es: npm run reisefotos -- <Ordner mit Fotos> <ordnername-der-reise>");
+const [source, post] = process.argv.slice(2);
+if (!source || !/^(kunst|calisthenics-yoga|reisen)\/[a-z0-9-]+$/.test(post ?? "")) {
+  console.error("So geht es: npm run fotos -- <Ordner mit Fotos> <bereich>/<ordnername>");
+  console.error("Bereiche: kunst, calisthenics-yoga, reisen");
   process.exit(1);
 }
 
-const target = path.join("public", "images", "travel", slug);
+const target = path.join("public", "images", "hobby", post);
 fs.mkdirSync(target, { recursive: true });
 
 const all = fs.readdirSync(source).filter((file) => !file.startsWith("."));

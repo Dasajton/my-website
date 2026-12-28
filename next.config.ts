@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
         destination: "/:locale/projects",
         permanent: true,
       },
+      // Reisen liegen seit Dezember 2026 unter Hobby.
+      {
+        source: "/:locale(de|en)/travel/:slug*",
+        destination: "/:locale/hobby/reisen/:slug*",
+        permanent: true,
+      },
     ];
   },
 };

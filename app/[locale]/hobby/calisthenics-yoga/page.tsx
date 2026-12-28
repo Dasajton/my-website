@@ -3,12 +3,14 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { EmptyArea } from "@/components/hobby/empty-area";
 import { HobbyHero } from "@/components/hobby/hobby-hero";
+import { PostList } from "@/components/posts/post-list";
 import { Figure } from "@/components/scene/figures";
 import { ClimbScene } from "@/components/scene/scenes";
 import { Shell } from "@/components/site/shell";
 import { hasTraining, trainingPhotos } from "@/data/hobby";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
+import { getPosts, getPostSlugs } from "@/lib/posts";
 
 type Props = { params: LocaleParams };
 
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale,
     path,
     title: t("title"),
-    description: hasTraining ? t("text") : t("soon"),
+    description: hasTraining || getPostSlugs("training").length > 0 ? t("text") : t("soon"),
   });
 }
 
@@ -33,7 +35,10 @@ export default async function TrainingPage({ params }: Props) {
   const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "hobby.training" });
 
-  if (!hasTraining) {
+  const tPosts = await getTranslations({ locale, namespace: "hobby.posts" });
+  const posts = getPosts(locale, "training");
+
+  if (!hasTraining && posts.length === 0) {
     return (
       <EmptyArea
         locale={locale}
@@ -73,7 +78,7 @@ export default async function TrainingPage({ params }: Props) {
       </HobbyHero>
 
       <div className="bg-cream">
-        <section aria-labelledby="weg" className="wrap pt-[72px] pb-[104px]">
+        <section aria-labelledby="weg" className="wrap pt-[72px] pb-8">
           <h2 id="weg" className="heading-2 mb-8">
             {t("path.title")}
           </h2>
@@ -91,26 +96,30 @@ export default async function TrainingPage({ params }: Props) {
           </ol>
         </section>
 
-        <section aria-labelledby="fotos" className="wrap pb-[104px]">
-          <h2 id="fotos" className="heading-2 mb-8">
-            {t("photosTitle")}
-          </h2>
-          <div className="grid items-end gap-6 md:grid-cols-2">
-            {trainingPhotos.map((photo) => (
-              <Image
-                key={photo.src}
-                src={photo.src}
-                alt={photo.alt[locale]}
-                width={photo.width}
-                height={photo.height}
-                sizes="(min-width: 768px) 46vw, 92vw"
-                className="h-auto w-full rounded-card"
-              />
-            ))}
-          </div>
-        </section>
+        {hasTraining && (
+          <section aria-labelledby="fotos" className="wrap pt-[72px] pb-8">
+            <h2 id="fotos" className="heading-2 mb-8">
+              {t("photosTitle")}
+            </h2>
+            <div className="grid items-end gap-6 md:grid-cols-2">
+              {trainingPhotos.map((photo) => (
+                <Image
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt[locale]}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(min-width: 768px) 46vw, 92vw"
+                  className="h-auto w-full rounded-card"
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
-        <section className="wrap pb-[120px]">
+        <PostList posts={posts} locale={locale} title={tPosts("title")} />
+
+        <section className="wrap pt-[72px] pb-[120px]">
           <h2 className="heading-2 mb-5">{t("yoga.title")}</h2>
           <p className="max-w-[32em] text-[21px]">{t("yoga.text")}</p>
         </section>

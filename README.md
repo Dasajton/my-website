@@ -1,7 +1,8 @@
 # davidsajitz.de
 
 Persönliche Website mit Next.js, Tailwind CSS und next-intl (Deutsch und Englisch).
-Arbeit und Reisen liegen unter dem Tageshimmel, das Hobby unter dem Sonnenuntergang.
+Die Arbeit liegt unter dem Tageshimmel, das Hobby mit Kunst, Calisthenics & Yoga und
+Reisen unter dem Sonnenuntergang.
 
 ## Lokal starten
 
@@ -21,7 +22,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | E-Mail-Adresse und Profile | `data/site.ts` |
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
-| Reisebeiträge | `content/travel/` und `public/images/travel/`, siehe unten |
+| Beiträge unter Hobby | `content/hobby/` und `public/images/hobby/`, siehe unten |
 | Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |
 | Scrollleiste | `app/globals.css`, Block "Scrollleiste" |
 | Bewegung (Sonne, Mond, Hügel) | `app/globals.css`, Block "Bewegung", gestartet von `components/scene/play-on-view.tsx` |
@@ -29,34 +30,35 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.
 
-## Kunst und Calisthenics & Yoga füllen
+## Hobby füllen
 
-Beide Seiten sind online. Solange sie leer sind, weisen sie darauf hin, dass bald
-die ersten Inhalte kommen.
+Alle drei Bereiche sind online. Solange einer leer ist, weist er darauf hin, dass bald
+die ersten Inhalte kommen. Es gibt zwei Wege, die sich mischen lassen:
 
-1. Bilder nach `public/images/hobby/` legen.
-2. In `data/hobby.ts` eintragen.
+- **Einzelne Bilder** für Kunst und Calisthenics & Yoga: Datei nach
+  `public/images/hobby/` legen und in `data/hobby.ts` eintragen. Sie erscheinen in der
+  Galerie oder unter "Früher und heute".
+- **Beiträge** mit Text und Fotos, in allen drei Bereichen gleich:
 
-Mit dem ersten Eintrag erscheint automatisch die Galerie oder die Trainingsseite.
+## Beitrag anlegen
 
-## Reisebeitrag anlegen
-
-Jede Reise hat einen eigenen Ordner. Der Ordnername steht später in der Adresse,
-also nur Kleinbuchstaben, Zahlen und Bindestriche.
+Jeder Beitrag hat einen eigenen Ordner in seinem Bereich: `kunst`, `calisthenics-yoga`
+oder `reisen`. Der Ordnername steht später in der Adresse, also nur Kleinbuchstaben,
+Zahlen und Bindestriche.
 
 1. Fotos fertig machen:
 
    ```bash
-   npm run reisefotos -- ~/Bilder/harz harz-2027
+   npm run fotos -- ~/Bilder/harz reisen/harz-2027
    ```
 
-   Das verkleinert die Fotos, legt sie nach `public/images/travel/harz-2027/` und
+   Das verkleinert die Fotos, legt sie nach `public/images/hobby/reisen/harz-2027/` und
    entfernt den gespeicherten Standort. Danach stehen im Terminal fertige Zeilen für
    den Beitrag. Bitte nie Originale direkt in den Ordner kopieren: Das Repository ist
    öffentlich, und in Handyfotos steckt oft die genaue Position.
 
-2. `content/travel/harz-2027/de.mdx` anlegen, für Englisch zusätzlich `en.mdx`. Fehlt
-   eine Sprache, erscheint der Beitrag in der anderen.
+2. `content/hobby/reisen/harz-2027/de.mdx` anlegen, für Englisch zusätzlich `en.mdx`.
+   Fehlt eine Sprache, erscheint der Beitrag in der anderen. `place` ist freiwillig.
 
    ```mdx
    ---

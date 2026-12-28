@@ -1,6 +1,7 @@
 import { Children, isValidElement } from "react";
 import type { MDXComponents } from "mdx/types";
 import { mdxComponents } from "@/components/site/mdx-components";
+import type { Area } from "@/data/hobby";
 import { Gallery, type GalleryPhoto } from "./gallery";
 
 type ImageProps = { src?: string; alt?: string; title?: string };
@@ -19,13 +20,13 @@ function photosIn(children: React.ReactNode): GalleryPhoto[] | null {
 }
 
 /** Die üblichen Textbausteine, nur werden aufeinanderfolgende Bilder zur Galerie. */
-export function tripComponents(slug: string): MDXComponents {
+export function postComponents(area: Area, slug: string): MDXComponents {
   return {
     ...mdxComponents,
     p: ({ children }) => {
       const photos = photosIn(children);
       return photos ? (
-        <Gallery slug={slug} photos={photos} />
+        <Gallery area={area} slug={slug} photos={photos} />
       ) : (
         <p className="mb-5">{children}</p>
       );

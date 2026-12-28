@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Hills, Sun } from "@/components/scene/landscape";
-import { PainterScene, TrainingScene } from "@/components/scene/scenes";
+import { PainterScene, TrainingScene, TravelScene } from "@/components/scene/scenes";
 import { Shell } from "@/components/site/shell";
-import { hasArt, hasTraining } from "@/data/hobby";
+import { areaPaths, areas, hasArt, hasTraining } from "@/data/hobby";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
+import { getPostSlugs } from "@/lib/posts";
 
 type Props = { params: LocaleParams };
 
@@ -34,11 +35,11 @@ function AreaCard({ href, scene, title, text }: AreaCardProps) {
   return (
     <Link
       href={href}
-      className="lift block min-w-0 overflow-hidden rounded-card bg-card"
+      className="lift block min-w-0 overflow-hidden rounded-card bg-card md:max-lg:last:col-span-2"
     >
       {scene}
       <div className="px-[clamp(24px,3vw,36px)] pt-7 pb-9">
-        <h2 className="mb-2 text-4xl leading-[1.1] font-bold tracking-[-0.03em]">
+        <h2 className="mb-2 text-4xl leading-[1.1] lg:text-[30px] font-bold tracking-[-0.03em]">
           {title}
         </h2>
         <p className="max-w-[30em]">{text}</p>
@@ -50,6 +51,17 @@ function AreaCard({ href, scene, title, text }: AreaCardProps) {
 export default async function HobbyPage({ params }: Props) {
   const locale = await getPageLocale(params);
   const t = await getTranslations({ locale, namespace: "hobby" });
+
+  const scenes = {
+    art: <PainterScene label={t("art.figureAlt")} />,
+    training: <TrainingScene label={t("training.sceneAlt")} />,
+    travel: <TravelScene label={t("travel.figureAlt")} />,
+  };
+  const filled = {
+    art: hasArt || getPostSlugs("art").length > 0,
+    training: hasTraining || getPostSlugs("training").length > 0,
+    travel: getPostSlugs("travel").length > 0,
+  };
 
   return (
     <Shell
@@ -78,20 +90,17 @@ export default async function HobbyPage({ params }: Props) {
       <div className="bg-cream">
         <section
           aria-label={t("sectionsLabel")}
-          className="wrap grid items-start gap-6 pt-4 pb-[112px] md:grid-cols-2"
+          className="wrap grid gap-6 pt-4 pb-[112px] md:grid-cols-2 lg:grid-cols-3"
         >
-          <AreaCard
-            href={`/${locale}/hobby/kunst`}
-            scene={<PainterScene label={t("art.figureAlt")} />}
-            title={t("art.title")}
-            text={hasArt ? t("art.text") : t("art.soon")}
-          />
-          <AreaCard
-            href={`/${locale}/hobby/calisthenics-yoga`}
-            scene={<TrainingScene label={t("training.sceneAlt")} />}
-            title={t("training.title")}
-            text={hasTraining ? t("training.text") : t("training.soon")}
-          />
+          {areas.map((area) => (
+            <AreaCard
+              key={area}
+              href={`/${locale}/hobby/${areaPaths[area]}`}
+              scene={scenes[area]}
+              title={t(`${area}.title`)}
+              text={t(filled[area] ? `${area}.text` : `${area}.soon`)}
+            />
+          ))}
         </section>
       </div>
     </Shell>

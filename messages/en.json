@@ -11,7 +11,6 @@
     "skip": "Skip to content",
     "portfolio": "Portfolio",
     "hobby": "Hobbies",
-    "travel": "Travel",
     "about": "About",
     "contact": "Contact",
     "impressum": "Legal notice",
@@ -203,8 +202,8 @@
   "hobby": {
     "title": "After work.",
     "metaTitle": "Hobbies",
-    "metaDescription": "Art, calisthenics and yoga: what David Sajitz does after work.",
-    "text": "This part isn't about projects. It's where I collect what I practise and how it gets better.",
+    "metaDescription": "Art, calisthenics, yoga and travel: what David Sajitz does after work.",
+    "text": "This part isn't about projects. It's where I collect what I practise and where I've been.",
     "sectionsLabel": "Areas",
     "art": {
       "title": "Art",
@@ -220,7 +219,8 @@
       "motto": {
         "title": "It doesn't have to be good. There just has to be more of it.",
         "text": "I'm starting from zero and showing it anyway. In a year you'll see what regular practice does."
-      }
+      },
+      "back": "Back to art"
     },
     "training": {
       "title": "Calisthenics & yoga",
@@ -235,34 +235,46 @@
       "sceneAlt": "Two figures, one in the yoga tree pose, one in a handstand",
       "path": {
         "title": "The way there",
-        "wall": { "title": "Against the wall", "alt": "Figure in a handstand against a wall" },
-        "tuck": { "title": "Legs tucked", "alt": "Figure in a handstand with tucked legs" },
-        "handstand": { "title": "Free and straight", "alt": "Figure in a free-standing handstand in front of the sun" }
+        "wall": {
+          "title": "Against the wall",
+          "alt": "Figure in a handstand against a wall"
+        },
+        "tuck": {
+          "title": "Legs tucked",
+          "alt": "Figure in a handstand with tucked legs"
+        },
+        "handstand": {
+          "title": "Free and straight",
+          "alt": "Figure in a free-standing handstand in front of the sun"
+        }
       },
       "photosTitle": "Then and now",
       "yoga": {
         "title": "Yoga is part of it",
         "text": "For mobility and calm. I need both in a handstand just as much as in front of a tricky bug."
-      }
-    }
-  },
-  "travel": {
-    "title": "On the road.",
-    "metaTitle": "Travel",
-    "metaDescription": "Trips, day tours and adventures by David Sajitz, with plenty of photos.",
-    "text": "Trips, day tours and small adventures. For me to remember, for you to browse.",
-    "figureAlt": "Figure with a backpack and a walking stick in front of a mountain range",
-    "empty": {
-      "title": "Nothing to see here yet.",
-      "text": "The first posts with photos from my trips and day tours will be up here soon."
+      },
+      "back": "Back to calisthenics & yoga"
     },
-    "listLabel": "Posts",
-    "back": "All trips",
-    "lightbox": {
-      "title": "Large photos",
-      "close": "Close",
-      "previous": "Back",
-      "next": "Next"
+    "travel": {
+      "title": "Travel",
+      "metaDescription": "Trips, day tours and adventures by David Sajitz, with plenty of photos.",
+      "text": "Trips, day tours and small adventures. For me to remember, for you to browse.",
+      "soon": "Trips, day tours and small adventures. The first posts with photos are coming soon.",
+      "figureAlt": "Figure with a backpack and a walking stick in front of a mountain range",
+      "empty": {
+        "title": "Nothing to see here yet.",
+        "text": "The first posts with photos from my trips and day tours will be up here soon."
+      },
+      "back": "All trips"
+    },
+    "posts": {
+      "title": "Posts",
+      "lightbox": {
+        "title": "Large photos",
+        "close": "Close",
+        "previous": "Back",
+        "next": "Next"
+      }
     }
   },
   "notFound": {

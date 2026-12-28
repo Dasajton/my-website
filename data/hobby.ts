@@ -1,10 +1,21 @@
 import type { Locale } from "@/i18n/routing";
 
+/** Bereiche unter "Hobby" in der Reihenfolge der Karten, mit ihrem Teil der Adresse */
+export const areaPaths = {
+  art: "kunst",
+  training: "calisthenics-yoga",
+  travel: "reisen",
+} as const;
+
+export type Area = keyof typeof areaPaths;
+
+export const areas = Object.keys(areaPaths) as Area[];
+
 /**
- * Inhalte für Kunst und Calisthenics & Yoga.
- * Bilder nach public/images/hobby/ legen und hier eintragen. Solange ein Bereich
- * leer ist, zeigt seine Seite den Hinweis, dass bald die ersten Inhalte kommen.
- * Mit dem ersten Eintrag erscheint automatisch die richtige Seite.
+ * Bilder für Kunst und Calisthenics & Yoga.
+ * Dateien nach public/images/hobby/ legen und hier eintragen. Längere Beiträge mit
+ * Text und Fotos liegen unter content/hobby/ (siehe lib/posts.ts). Solange es in einem
+ * Bereich beides nicht gibt, zeigt seine Seite den Hinweis, dass bald etwas kommt.
  */
 export type Photo = {
   src: string;

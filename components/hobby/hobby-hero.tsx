@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Hills, Sun } from "@/components/scene/landscape";
+import { Hills, Mountains, Sun } from "@/components/scene/landscape";
+import { areaPaths, areas, type Area } from "@/data/hobby";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 type HobbyHeroProps = {
   locale: Locale;
-  active: "art" | "training";
+  active: Area;
   titleClassName: string;
   text: React.ReactNode;
   /** Figur vor der Sonne */
@@ -24,11 +25,6 @@ export async function HobbyHero({
 }: HobbyHeroProps) {
   const t = await getTranslations({ locale, namespace: "hobby" });
 
-  const areas = [
-    { key: "art", href: `/${locale}/hobby/kunst` },
-    { key: "training", href: `/${locale}/hobby/calisthenics-yoga` },
-  ] as const;
-
   return (
     <section className="relative">
       {/* Sonne und Figur teilen sich dieselbe Spalte, die Hügel liegen dazwischen. */}
@@ -40,23 +36,28 @@ export async function HobbyHero({
           />
         </div>
       </div>
+      {active === "travel" && (
+        <div className="absolute inset-0 overflow-hidden">
+          <Mountains className="h-[clamp(230px,34vw,440px)] max-md:w-[130%]" />
+        </div>
+      )}
       <Hills time="evening" className="h-[clamp(110px,16vw,210px)]" />
       <div className={cn("wrap relative grid items-end gap-y-4 pt-7", columns)}>
         <div className="flex flex-col items-start gap-[22px] pb-4 md:pb-[clamp(16px,17vw,230px)]">
           <nav aria-label={t("metaTitle")} className="flex flex-wrap gap-2.5">
             {areas.map((area) => (
               <Link
-                key={area.key}
-                href={area.href}
-                aria-current={area.key === active ? "page" : undefined}
+                key={area}
+                href={`/${locale}/hobby/${areaPaths[area]}`}
+                aria-current={area === active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-[22px] py-3 font-semibold",
-                  area.key === active
+                  area === active
                     ? "bg-button text-on-button hover:bg-button-hover"
                     : "bg-pill hover:bg-pill-hover"
                 )}
               >
-                {t(`${area.key}.title`)}
+                {t(`${area}.title`)}
               </Link>
             ))}
           </nav>
