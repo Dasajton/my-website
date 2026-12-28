@@ -77,7 +77,8 @@ Zahlen und Bindestriche.
    ![Pause auf der Hütte](huette.webp)
    ```
 
-Fotos direkt untereinander werden zu einer Galerie. In den eckigen Klammern steht, was
+Fotos direkt untereinander werden zu einer Galerie, bei Reisen zu einem Karussell zum
+Durchwischen. Ein Klick zeigt das Foto im Vollbild. In den eckigen Klammern steht, was
 zu sehen ist (für Vorleseprogramme), in Anführungszeichen eine Bildunterschrift, wenn du
 eine möchtest. Vom Datum erscheinen nur Monat und Jahr, sortiert wird nach dem ganzen
 Datum. Solange es keinen Beitrag gibt, zeigt die Seite einen Hinweis, dass bald etwas kommt.

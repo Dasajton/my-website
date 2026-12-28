@@ -580,6 +580,45 @@
   }
 }
 
+/*
+ * Karussell in Reisebeiträgen: läuft bis an den Bildschirmrand, beginnt aber auf einer
+ * Linie mit dem Text. Sehr breite Fotos werden hier am Rand etwas beschnitten, in der
+ * Großansicht sind sie ganz zu sehen.
+ */
+.carousel {
+  /* cqw misst den Abschnitt um den Streifen (carousel-strip.tsx), also die Textbreite. */
+  --edge: calc((100vw - 100cqw) / 2);
+  --height: clamp(250px, 72vw, 420px);
+  display: flex;
+  gap: 10px;
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  & > li {
+    flex: none;
+    width: min(var(--height) * var(--ratio), 86vw);
+    scroll-snap-align: start;
+  }
+  & a {
+    height: var(--height);
+  }
+  & a:focus-visible {
+    outline-offset: -4px;
+  }
+  @media (width >= 48rem) {
+    --height: clamp(300px, 40vw, 520px);
+    gap: 16px;
+    & > li {
+      width: min(var(--height) * var(--ratio), 100cqw);
+    }
+  }
+}
+
 /* Hinter der Großansicht scrollt die Seite nicht mit. */
 html:has(dialog[open]) {
   overflow: hidden;

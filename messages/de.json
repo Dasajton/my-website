@@ -269,6 +269,7 @@
     },
     "posts": {
       "title": "Beiträge",
+      "carousel": "Fotos zum Durchblättern",
       "lightbox": {
         "title": "Fotos in groß",
         "close": "Schließen",
