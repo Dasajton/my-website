@@ -40,7 +40,10 @@ export function Lightbox({ labels, children }: LightboxProps) {
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
 
-    const links = [...root.current!.querySelectorAll<HTMLAnchorElement>("a[data-photo]")];
+    // Bilder für die andere Ansicht (Tag oder Nacht) sind ausgeblendet und zählen nicht mit.
+    const links = [
+      ...root.current!.querySelectorAll<HTMLAnchorElement>("a[data-photo]"),
+    ].filter((a) => a.getClientRects().length > 0);
     const start = links.indexOf(link);
     flushSync(() => {
       setIndex(start);

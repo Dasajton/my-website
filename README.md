@@ -36,7 +36,8 @@ Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerkläru
 Jeder Artikel hat einen eigenen Ordner unter `content/blog/` mit `de.mdx` und `en.mdx`.
 Als Vorlage dient `content/blog/ap2-trainer/`. Screenshots einer App liegen paarweise
 unter `public/images/blog/<Ordnername>/` als `<name>-desktop.webp` und
-`<name>-handy.webp`. Im Text zeigt diese Zeile beide zusammen, ein Klick vergrößert sie:
+`<name>-handy.webp`. Hat die App einen dunklen Modus, kommen `<name>-desktop-nacht.webp`
+und `<name>-handy-nacht.webp` dazu, sie erscheinen in der Nachtansicht. Im Text zeigt diese Zeile beide zusammen, ein Klick vergrößert sie:
 
 ```mdx
 <Screens name="heute" alt="Was ist zu sehen?" caption="Bildunterschrift" />

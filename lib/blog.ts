@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 import type { Locale } from "@/i18n/routing";
@@ -40,7 +41,9 @@ export function getArticles(locale: Locale): Article[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Bild eines Artikels oder null, wenn es die Datei nicht gibt */
 export async function getArticleImage(slug: string, file: string) {
+  if (!fs.existsSync(path.join(imagesDirectory, slug, file))) return null;
   const { width, height } = await sharp(path.join(imagesDirectory, slug, file)).metadata();
   return { src: `/images/blog/${slug}/${file}`, width, height };
 }
