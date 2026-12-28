@@ -35,6 +35,8 @@ export async function generateMetadata({
     title: { default: t("title"), template: "%s | David Sajitz" },
     description: t("description"),
     authors: [{ name: "David Sajitz" }],
+    // Name unter dem Symbol auf dem iPhone, sonst stünde dort der Seitentitel.
+    appleWebApp: { title: "David Sajitz", capable: false },
     openGraph: {
       type: "website",
       siteName: "David Sajitz",
