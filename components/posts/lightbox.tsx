@@ -49,7 +49,7 @@ export function Lightbox({ labels, children }: LightboxProps) {
           src: a.href,
           srcSet: a.dataset.photo,
           alt: a.querySelector("img")?.alt ?? "",
-          caption: a.nextElementSibling?.textContent,
+          caption: a.dataset.caption ?? a.nextElementSibling?.textContent,
         }))
       );
     });

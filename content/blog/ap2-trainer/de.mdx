@@ -1,0 +1,68 @@
+---
+title: "Keine Berufsschule, also habe ich mir eine Lern-App gebaut"
+description: "Ich bereite mich ohne Berufsschule auf die Abschlussprüfung Teil 2 vor. Dafür habe ich eine App gebaut, die meinen Lerntag plant, mich prüft und meine Antworten von einer KI korrigieren lässt."
+date: "2026-12-28"
+screens: "heute"
+screensAlt: "Startseite des AP2-Trainers mit dem Plan für den Tag"
+---
+
+Ich mache eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung. Eine Berufsschule besuche ich dabei nicht. Es gibt also keinen Unterricht, keine Klassenarbeiten und niemanden, der mir sagt, was als Nächstes drankommt. Den Stoff bringe ich mir selbst bei.
+
+Im Frühjahr 2027 steht die schriftliche Abschlussprüfung Teil 2 an, kurz AP2. Dafür wollte ich drei Dinge: überall lernen können, meinen Fortschritt sehen und jemanden haben, der mich prüft und korrigiert. Daraus ist der AP2-Trainer entstanden.
+
+## Jeden Tag ein fertiger Plan
+
+Beim Lernen ohne Schule kostet schon die Frage Kraft, womit man anfängt. Die App nimmt sie mir ab. Sie kennt den Prüfungstermin, weiß, was ich schon kann, und stellt mir daraus jeden Tag einen Plan zusammen: Wiederholungen, ein neues Thema, ein paar Aufgaben. Verpasse ich einen Tag, verteilt sie den Rest neu.
+
+<Screens name="heute" alt="Tagesplan mit Countdown bis zur Prüfung, erledigten und offenen Schritten" caption="Die Startseite: Countdown, Plan für heute und mein Stand. Alle Bilder zeigen Beispieldaten." />
+
+## Lesen, abfragen, behalten
+
+Der Stoff ist in 79 Themen aufgeteilt, von Pseudocode über Netzpläne bis zum Tarifrecht. Jedes Thema beginnt mit einer kurzen Erklärung, danach kommen Fragen und Karten dazu.
+
+<Screens name="thema" alt="Thema SQL JOINs mit Erklärung, Beispielcode und passenden Aufgaben" caption="Ein Thema zum Lesen, daneben die passenden Aufgaben." />
+
+Für Fachbegriffe gibt es zusätzlich 866 Karteikarten. Was ich sicher weiß, kommt seltener wieder, was ich vergesse, früher. So wiederhole ich vor allem das, was noch nicht sitzt.
+
+<Screens name="karte" alt="Aufgedeckte Karteikarte mit den Knöpfen Noch nicht und Gewusst" caption="Karteikarten sind mein Programm für zwischendurch." />
+
+## Die KI als Prüfer und Tutor
+
+Das hat mir ohne Lehrer am meisten gefehlt: jemand, der meine Antwort liest. Bei Aufgaben mit freiem Text übernimmt das eine KI. Sie vergibt Punkte nach festen Kriterien und soll so streng sein wie eine IHK-Korrektur. Zu jedem Punkt schreibt sie, warum es ihn gab oder was gefehlt hat. Danach berichtigt sie meine Fehler und sagt mir, was ich als Nächstes üben soll. Diagramme zeichne ich auf Papier und schicke ein Foto davon.
+
+<Screens name="ki" alt="KI-Korrektur einer Pseudocode-Aufgabe mit 22 von 25 Punkten und Begründung" caption="Beispiel einer Korrektur: Punkte, Begründung und der wichtigste Fehler zuerst." />
+
+Die KI kann sich irren. Deshalb gibt es zu jeder Aufgabe eine Musterlösung, mit der ich vergleichen kann. SQL-Aufgaben brauchen gar keine KI: Die App führt meine Abfrage auf einer kleinen Übungsdatenbank aus und prüft das Ergebnis.
+
+## Prüfung unter echten Bedingungen
+
+Für alle drei schriftlichen Bereiche kann ich eine Simulation starten, mit echter Dauer, ohne Hilfen und mit Note nach dem IHK-Schlüssel. Wer lieber auf Papier schreibt, druckt die Aufgaben aus und lässt nur die Uhr laufen.
+
+<Screens name="simulation" alt="Simulation der WiSo-Prüfung mit 30 Aufgaben und laufender Uhr" caption="30 Aufgaben in 60 Minuten: die Simulation für Wirtschafts- und Sozialkunde." />
+
+## Sehen, wo ich stehe
+
+Unter „Stand“ sehe ich, wie sicher ich in jedem Bereich bin, wie viel ich gelernt habe und welche Themen am schwächsten sind. Das ist ehrlicher als mein Bauchgefühl.
+
+<Screens name="fortschritt" alt="Fortschritt mit Lernstand, Lernzeit, Simulationen und schwächsten Themen" caption="Der Fortschritt zeigt auch, was noch fehlt." />
+
+## Woher der Lernstoff kommt
+
+Der Stoff hat zwei Quellen:
+
+- **Recherche im Internet:** öffentliche Themenlisten zur Prüfung, Auswertungen früherer Prüfungen und die Gesetzestexte, zum Beispiel für Arbeitsrecht und Datenschutz.
+- **Material, das ich selbst einpflege:** die aktuellen Vorgaben zur Prüfung und meine Lernbücher. Die Bücher scanne ich nach und nach ein und gebe sie der KI, mit der ich die App baue, als PDF mit.
+
+Auf dieser Grundlage entstehen Erklärungen, Fragen und ganze Prüfungssimulationen. Je mehr Material dazukommt, desto näher kommen die Übungen an die echte Prüfung heran. Die App ist nur für mich und mit einem Passwort geschützt.
+
+## Wie sie gebaut ist
+
+Der AP2-Trainer ist eine PWA, also eine Website, die sich wie eine App installieren lässt. Dieselbe Anwendung läuft am Rechner und auf dem Handy, der Fortschritt gleicht sich ab. Ohne Netz kann ich weiterlernen, nur die KI-Korrektur braucht eine Verbindung.
+
+Dahinter stecken React und TypeScript, ein kleiner Server mit Hono und SQLite und für die Korrektur die API von Claude. Damit die Kosten nicht davonlaufen, hat die KI ein festes Monatslimit. Alles läuft als Docker-Container auf meinem eigenen Server.
+
+Viel Code hat auch hier die KI geschrieben. Was die App können soll und ob sie mir beim Lernen wirklich hilft, entscheide ich.
+
+## Wie es weitergeht
+
+Als Nächstes kommen die Inhalte aus meinen Büchern dazu und damit mehr Aufgaben im Stil der Prüfung. Und dann zählt nur noch eines: jeden Tag den Plan öffnen und anfangen.

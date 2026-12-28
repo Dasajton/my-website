@@ -1,9 +1,8 @@
-import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
 import sharp from "sharp";
 import { areaPaths, type Area } from "@/data/hobby";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { getSlugs, readMdx } from "@/lib/mdx";
 
 /**
  * Beiträge für alle Hobby-Bereiche: ein Ordner pro Beitrag mit de.mdx und en.mdx unter
@@ -35,31 +34,15 @@ export function postPath(area: Area, slug: string): string {
   return `/hobby/${areaPaths[area]}/${slug}`;
 }
 
-export function getPostSlugs(area: Area): string[] {
-  const directory = path.join(postsDirectory, areaPaths[area]);
-  if (!fs.existsSync(directory)) return [];
-  return fs
-    .readdirSync(directory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
-}
+const areaDirectory = (area: Area) => path.join(postsDirectory, areaPaths[area]);
+
+export const getPostSlugs = (area: Area) => getSlugs(areaDirectory(area));
 
 export function getPost(locale: Locale, area: Area, slug: string): Post | null {
-  if (!getPostSlugs(area).includes(slug)) return null;
-
-  const file = (l: Locale) =>
-    path.join(postsDirectory, areaPaths[area], slug, `${l}.mdx`);
-  const contentLocale = [locale, ...routing.locales].find((l) => fs.existsSync(file(l)));
-  if (!contentLocale) return null;
-
-  const { data, content } = matter(fs.readFileSync(file(contentLocale), "utf-8"));
-  return {
-    ...(data as Omit<Post, "area" | "slug" | "content" | "contentLocale">),
-    area,
-    slug,
-    content,
-    contentLocale,
-  };
+  const file = readMdx(areaDirectory(area), slug, locale);
+  if (!file) return null;
+  const { data, ...rest } = file;
+  return { ...(data as Omit<Post, "area" | "slug" | keyof typeof rest>), ...rest, area, slug };
 }
 
 /** Alle Beiträge eines Bereichs, neueste zuerst */

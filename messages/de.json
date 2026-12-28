@@ -10,6 +10,7 @@
     "night": "Nachtansicht",
     "skip": "Zum Inhalt springen",
     "portfolio": "Portfolio",
+    "blog": "Blog",
     "hobby": "Hobby",
     "about": "Über mich",
     "contact": "Kontakt",
@@ -198,6 +199,12 @@
     },
     "stack": "<b>Gebaut mit</b> Next.js, Python und PostgreSQL, seit Juli 2026.",
     "contactTitle": "Stecken deine Zahlen auch fest?"
+  },
+  "blog": {
+    "title": "Blog",
+    "text": "Was ich baue, wie ich es angehe und was ich dabei lerne.",
+    "metaDescription": "Artikel von David Sajitz über eigene Apps, KI und was er beim Bauen lernt.",
+    "back": "Alle Artikel"
   },
   "hobby": {
     "title": "Feierabend.",

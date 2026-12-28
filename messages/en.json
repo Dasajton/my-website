@@ -10,6 +10,7 @@
     "night": "Night view",
     "skip": "Skip to content",
     "portfolio": "Portfolio",
+    "blog": "Blog",
     "hobby": "Hobbies",
     "about": "About",
     "contact": "Contact",
@@ -198,6 +199,12 @@
     },
     "stack": "<b>Built with</b> Next.js, Python and PostgreSQL, since July 2026.",
     "contactTitle": "Are your numbers stuck too?"
+  },
+  "blog": {
+    "title": "Blog",
+    "text": "What I build, how I go about it and what I learn along the way.",
+    "metaDescription": "Articles by David Sajitz about his own apps, AI and what he learns while building.",
+    "back": "All articles"
   },
   "hobby": {
     "title": "After work.",

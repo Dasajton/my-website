@@ -13,7 +13,7 @@ type ShellProps = {
   /** Pfad ohne Sprache, zum Beispiel "/projects". Startseite: "". */
   path: string;
   sky?: "day" | "evening";
-  active?: "portfolio" | "hobby";
+  active?: "portfolio" | "blog" | "hobby";
   footerClassName?: string;
   children: React.ReactNode;
 };
@@ -30,6 +30,7 @@ export async function Shell({
 
   const navItems = [
     { key: "portfolio", href: `/${locale}/projects` },
+    { key: "blog", href: `/${locale}/blog` },
     { key: "hobby", href: `/${locale}/hobby` },
     { key: "about", href: `/${locale}#ueber-mich` },
     { key: "contact", href: `/${locale}#kontakt` },

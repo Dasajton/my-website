@@ -1,0 +1,68 @@
+---
+title: "No vocational school, so I built my own study app"
+description: "I'm preparing for my final IT exam without attending vocational school. So I built an app that plans my study day, tests me and has an AI correct my answers."
+date: "2026-12-28"
+screens: "heute"
+screensAlt: "Home screen of the AP2 trainer with the plan for the day"
+---
+
+I'm training as a software developer in Germany. Most trainees split their time between a company and a vocational school. I don't attend one. So there are no lessons, no class tests and nobody who tells me what comes next. I teach myself the material.
+
+In spring 2027 I'm taking the written part of my final exam, called AP2. For that I wanted three things: to study anywhere, to see my progress, and to have someone who tests and corrects me. That's how the AP2 trainer came about.
+
+## A ready-made plan every day
+
+When you study without a school, even deciding where to start takes energy. The app does that for me. It knows the exam date and what I can already do, and turns that into a daily plan: reviews, a new topic, a few exercises. If I miss a day, it spreads out the rest again.
+
+<Screens name="heute" alt="Daily plan with a countdown to the exam and finished and open steps" caption="The home screen: countdown, today's plan and my progress. The app is in German, and all pictures show sample data." />
+
+## Read, recall, remember
+
+The material is split into 79 topics, from pseudocode and project network diagrams to collective bargaining law. Each topic starts with a short explanation, followed by questions and cards.
+
+<Screens name="thema" alt="Topic on SQL joins with an explanation, sample code and matching exercises" caption="A topic to read, with the matching exercises next to it." />
+
+There are also 866 flash cards for technical terms. What I know well comes back less often, what I forget comes back sooner. That way I mostly review what hasn't stuck yet.
+
+<Screens name="karte" alt="Flash card turned over, with buttons for not yet and known" caption="Flash cards are what I do in between." />
+
+## AI as examiner and tutor
+
+This is what I missed most without a teacher: someone who reads my answer. For exercises with free text, an AI does that. It awards points by fixed criteria and is told to be as strict as a real examiner. For every point it says why I got it or what was missing. Then it corrects my mistakes and tells me what to practise next. I draw diagrams on paper and send a photo.
+
+<Screens name="ki" alt="AI correction of a pseudocode exercise with 22 of 25 points and reasons" caption="Example of a correction: points, reasons and the most important mistake first." />
+
+The AI can be wrong. That's why every exercise has a model solution to compare with. SQL exercises don't need AI at all: the app runs my query on a small practice database and checks the result.
+
+## Exams under real conditions
+
+I can start a simulation for all three written parts, with the real duration, no help and a grade based on the official scale. If I'd rather write on paper, I print the exercises and just let the clock run.
+
+<Screens name="simulation" alt="Simulation of the economics and social studies exam with 30 questions and a running clock" caption="30 questions in 60 minutes: the simulation for economics and social studies." />
+
+## Seeing where I stand
+
+The progress page shows how confident I am in each area, how much I've studied and which topics are weakest. That's more honest than my gut feeling.
+
+<Screens name="fortschritt" alt="Progress page with levels, study time, simulations and weakest topics" caption="The progress page also shows what's still missing." />
+
+## Where the material comes from
+
+The material has two sources:
+
+- **Online research:** public topic lists for the exam, reviews of past exams and the laws themselves, for example on employment and data protection.
+- **Material I add myself:** the current exam requirements and my textbooks. I scan the books bit by bit and give them as PDFs to the AI I build the app with.
+
+Explanations, questions and complete exam simulations are built on that. The more material I add, the closer the exercises get to the real exam. The app is just for me and protected by a password.
+
+## How it's built
+
+The AP2 trainer is a PWA, a website that can be installed like an app. The same application runs on my computer and my phone, and my progress syncs between them. I can keep studying offline, only the AI correction needs a connection.
+
+Behind it are React and TypeScript, a small server with Hono and SQLite, and the Claude API for corrections. To keep costs in check, the AI has a fixed monthly limit. Everything runs in a Docker container on my own server.
+
+As with my other projects, AI wrote much of the code. I decide what the app should do and whether it really helps me study.
+
+## What's next
+
+Next I'm adding the content from my books, and with it more exercises in the style of the exam. After that only one thing counts: opening the plan every day and getting started.

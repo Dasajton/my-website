@@ -22,6 +22,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | E-Mail-Adresse und Profile | `data/site.ts` |
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
+| Blogartikel | `content/blog/` und `public/images/blog/`, siehe unten |
 | Beiträge unter Hobby | `content/hobby/` und `public/images/hobby/`, siehe unten |
 | Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |
 | Scrollleiste | `app/globals.css`, Block "Scrollleiste" |
@@ -29,6 +30,19 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | Farben und Schriftgrößen | `app/globals.css`, Nachtfarben im Block `[data-theme="night"]` |
 
 Die E-Mail-Adresse steht zusätzlich im Impressum und in der Datenschutzerklärung.
+
+## Blogartikel schreiben
+
+Jeder Artikel hat einen eigenen Ordner unter `content/blog/` mit `de.mdx` und `en.mdx`.
+Als Vorlage dient `content/blog/ap2-trainer/`. Screenshots einer App liegen paarweise
+unter `public/images/blog/<Ordnername>/` als `<name>-desktop.webp` und
+`<name>-handy.webp`. Im Text zeigt diese Zeile beide zusammen, ein Klick vergrößert sie:
+
+```mdx
+<Screens name="heute" alt="Was ist zu sehen?" caption="Bildunterschrift" />
+```
+
+Bitte nur Beispieldaten zeigen, keine Zugänge und keine echten persönlichen Daten.
 
 ## Hobby füllen
 
