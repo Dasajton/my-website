@@ -15,7 +15,12 @@ export const images = {
     width: 780,
     height: 1650,
   },
-  financepalReport: { src: `${projects}/financepal-auswertung.webp`, width: 780, height: 1650 },
+  financepalReport: {
+    src: `${projects}/financepal-monat.webp`,
+    night: `${projects}/financepal-monat-nacht.webp`,
+    width: 780,
+    height: 1650,
+  },
   financepalCalendar: {
     src: `${projects}/financepal-kalender.webp`,
     night: `${projects}/financepal-kalender-nacht.webp`,
