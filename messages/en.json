@@ -91,7 +91,7 @@
       "title": "About me",
       "work": "At work I'm a software developer first and foremost. I help build new products, both for customers and for use in-house. Often it's about making business processes simpler and turning data into useful overviews, in other words business intelligence. I also work on the company website.",
       "consulting": "I also advise customers who need new features for their ERP or CRM, and I have experience selling mobile phone contracts over the phone. So I listen first, then explain things in a way people understand.",
-      "training": "I live in Schalksmühle, Germany, and I'm training as a software developer (Fachinformatiker), finishing in summer 2027. I'm already taking on projects.",
+      "training": "I live in Schalksmühle, Germany, and finish my training as a software developer (Fachinformatiker) in summer 2027. I'm already taking on projects.",
       "portraitAlt": "David Sajitz",
       "sceneAlt": "Drawing of a person working on a laptop at a desk",
       "link": "More about me"
@@ -144,11 +144,11 @@
       },
       "private": {
         "title": "On my own projects",
-        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase"
+        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase, Directus (CMS), Hermes (AI agent)"
       },
       "languages": {
         "title": "Languages",
-        "text": "Fluent German, English at C1 level"
+        "text": "Fluent German, English at C1 level, native Polish"
       }
     },
     "more": {

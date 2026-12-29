@@ -216,8 +216,8 @@ export default async function HomePage({ params }: Props) {
             </div>
             <div className="reveal flex flex-col gap-4 text-xl">
               <h2 className="heading-2">{t("about.title")}</h2>
-              <p className="max-w-[34em]">{t("about.training")}</p>
               <p className="max-w-[34em]">{t("about.work")}</p>
+              <p className="max-w-[34em]">{t("about.training")}</p>
               <Link href={`/${locale}/ueber-mich`} className="text-link self-start py-2">
                 {t("about.link")}
               </Link>

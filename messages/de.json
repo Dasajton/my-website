@@ -91,7 +91,7 @@
       "title": "Über mich",
       "work": "Im Betrieb bin ich in erster Linie Softwareentwickler. Ich arbeite an neuen Produkten mit, für Kunden und fürs eigene Haus. Oft geht es darum, kaufmännische Abläufe einfacher zu machen und aus Daten brauchbare Übersichten zu bauen, also um Business Intelligence. Auch am Webauftritt arbeite ich mit.",
       "consulting": "Dazu berate ich Kunden, die neue Funktionen für ihr ERP oder CRM brauchen, und bringe Erfahrung im Telefonvertrieb für Mobilfunk mit. Ich höre also erst zu und erkläre dann so, dass man es versteht.",
-      "training": "Ich wohne in Schalksmühle und mache eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung, Abschluss im Sommer 2027. Aufträge nehme ich schon jetzt an.",
+      "training": "Ich wohne in Schalksmühle und schließe im Sommer 2027 meine Ausbildung zum Fachinformatiker für Anwendungsentwicklung ab. Aufträge nehme ich schon jetzt an.",
       "portraitAlt": "David Sajitz",
       "sceneAlt": "Gezeichnete Figur, die am Schreibtisch am Laptop arbeitet",
       "link": "Mehr über mich"
@@ -144,11 +144,11 @@
       },
       "private": {
         "title": "Bei eigenen Projekten",
-        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase"
+        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase, Directus (CMS), Hermes (KI-Agent)"
       },
       "languages": {
         "title": "Sprachen",
-        "text": "Deutsch fließend, Englisch auf C1-Niveau"
+        "text": "Deutsch fließend, Englisch auf C1-Niveau, Polnisch als Muttersprache"
       }
     },
     "more": {
