@@ -106,7 +106,7 @@
   },
   "aboutPage": {
     "metaTitle": "Über mich",
-    "metaDescription": "Wer David Sajitz ist: Softwareentwickler in Ausbildung aus Schalksmühle, sein Weg, seine Werkzeuge und wie er mit KI arbeitet.",
+    "metaDescription": "Wer David Sajitz ist: Softwareentwickler aus Schalksmühle, sein Weg, seine Werkzeuge und wie er arbeitet.",
     "title": "Ich bin David.",
     "text": "Ich bin 32, wohne in Schalksmühle und baue Software. Tagsüber im Betrieb, danach an meinen eigenen Ideen.",
     "path": {
@@ -123,9 +123,9 @@
         "text": "Ich fange als Fachinformatiker für Anwendungsentwicklung an. Ohne Berufsschule, den Stoff bringe ich mir selbst bei."
       },
       "apps": {
-        "date": "2026",
-        "title": "Eigene Apps",
-        "text": "Nach der Arbeit entstehen FinancePal, das KPI-Dashboard und der AP2-Trainer."
+        "date": "Seit 2026",
+        "title": "Websites und Apps",
+        "text": "Ich baue eigene Ideen und setze um, was andere brauchen, von der Website bis zur Web-App."
       },
       "degree": {
         "date": "Sommer 2027",
@@ -154,10 +154,10 @@
     "more": {
       "label": "Mehr über mich"
     },
-    "ai": {
-      "title": "Viel Code schreibt die KI. Den Kopf hinhalten muss ich.",
-      "text": "Ich plane, entscheide, was gebaut wird, und prüfe das Ergebnis. Wie das aussieht, kannst du an meiner Lern-App nachlesen.",
-      "link": "Zum Artikel"
+    "blog": {
+      "title": "Beim Bauen denke ich laut.",
+      "text": "Im Blog stehen Berichte und Gedanken zu meiner Arbeit: wie ich an Projekte herangehe, was gut lief und was ich beim nächsten Mal anders mache.",
+      "link": "Zum Blog"
     },
     "evening": {
       "title": "Nach Feierabend",
@@ -183,7 +183,10 @@
       },
       "message": "Was kostet dich Zeit?",
       "placeholder": "Zum Beispiel: Jede Woche tippen wir Bestellungen aus E-Mails in eine Excel-Liste.",
-      "name": "Dein Name",
+      "name": "Dein Name (optional)",
+      "phone": "Telefon oder Handy (optional)",
+      "phoneHint": "Falls du lieber telefonierst, rufe ich dich an.",
+      "phoneInMail": "Telefon",
       "submit": "E-Mail öffnen",
       "copy": "Text kopieren",
       "copied": "Kopiert",

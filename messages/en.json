@@ -106,7 +106,7 @@
   },
   "aboutPage": {
     "metaTitle": "About me",
-    "metaDescription": "Who David Sajitz is: a software developer in training from Schalksmühle, Germany, his path, his tools and how he works with AI.",
+    "metaDescription": "Who David Sajitz is: a software developer from Schalksmühle, Germany, his path, his tools and how he works.",
     "title": "I'm David.",
     "text": "I'm 32, live in Schalksmühle, Germany, and build software. At work during the day, on my own ideas after that.",
     "path": {
@@ -123,9 +123,9 @@
         "text": "I start training as a software developer (Fachinformatiker). Without vocational school, so I teach myself the material."
       },
       "apps": {
-        "date": "2026",
-        "title": "My own apps",
-        "text": "After work I build FinancePal, the KPI dashboard and the AP2 trainer."
+        "date": "Since 2026",
+        "title": "Websites and apps",
+        "text": "I build my own ideas and make what other people need, from websites to web apps."
       },
       "degree": {
         "date": "Summer 2027",
@@ -154,10 +154,10 @@
     "more": {
       "label": "More about me"
     },
-    "ai": {
-      "title": "AI writes much of the code. I answer for it.",
-      "text": "I plan, decide what gets built and check the result. My study app shows what that looks like.",
-      "link": "Read the article"
+    "blog": {
+      "title": "I think out loud while I build.",
+      "text": "The blog holds reports and thoughts on my work: how I approach projects, what went well and what I'd do differently next time.",
+      "link": "Go to the blog"
     },
     "evening": {
       "title": "After work",
@@ -183,7 +183,10 @@
       },
       "message": "What costs you time?",
       "placeholder": "For example: every week we retype orders from emails into a spreadsheet.",
-      "name": "Your name",
+      "name": "Your name (optional)",
+      "phone": "Phone or mobile (optional)",
+      "phoneHint": "If you'd rather talk, I'll call you.",
+      "phoneInMail": "Phone",
       "submit": "Open email",
       "copy": "Copy text",
       "copied": "Copied",

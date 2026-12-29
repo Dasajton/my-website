@@ -23,7 +23,9 @@ export function MessageForm() {
     const topic = data.get("topic");
     const name = String(data.get("name")).trim();
     const subject = topic ? `${t("subject")}: ${t(`topics.${topic as (typeof topics)[number]}`)}` : t("subject");
-    const body = [String(data.get("message")).trim(), name].filter(Boolean).join("\r\n\r\n");
+    const phone = String(data.get("phone")).trim();
+    const sender = [name, phone && `${t("phoneInMail")}: ${phone}`].filter(Boolean).join("\r\n");
+    const body = [String(data.get("message")).trim(), sender].filter(Boolean).join("\r\n\r\n");
     return { subject, body };
   }
 
@@ -69,6 +71,22 @@ export function MessageForm() {
           {t("name")}
         </label>
         <input id="name" name="name" autoComplete="name" className={field} />
+      </div>
+      <div>
+        <label htmlFor="phone" className="mb-1 block text-xl font-bold">
+          {t("phone")}
+        </label>
+        <p id="phone-hint" className="mb-3 text-base">
+          {t("phoneHint")}
+        </p>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          aria-describedby="phone-hint"
+          className={field}
+        />
       </div>
       <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
         <button

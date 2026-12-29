@@ -102,14 +102,14 @@ export default async function AboutPage({ params }: Props) {
         <section aria-label={t("more.label")} className="wrap grid gap-6 pb-28 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)]">
           <div className="reveal flex flex-col items-start gap-4 rounded-card bg-panel p-[clamp(28px,4.4vw,56px)] text-white">
             <h2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-bold tracking-[-0.03em] text-balance">
-              {t("ai.title")}
+              {t("blog.title")}
             </h2>
-            <p className="max-w-[32em]">{t("ai.text")}</p>
+            <p className="max-w-[32em]">{t("blog.text")}</p>
             <Link
-              href={`/${locale}/blog/ap2-trainer`}
+              href={`/${locale}/blog`}
               className="mt-auto py-2 text-xl font-semibold underline underline-offset-[5px] hover:underline-offset-8 focus-visible:outline-white"
             >
-              {t("ai.link")}
+              {t("blog.link")}
             </Link>
           </div>
           <div className="reveal relative isolate flex min-h-[360px] flex-col items-start gap-4 overflow-hidden rounded-card bg-peach p-[clamp(28px,4.4vw,56px)]">
