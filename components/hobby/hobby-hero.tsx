@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Hills, Mountains, Sun } from "@/components/scene/landscape";
 import { areaPaths, areas, type Area } from "@/data/hobby";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,7 @@ export async function HobbyHero({
             {areas.map((area) => (
               <Link
                 key={area}
-                href={`/${locale}/hobby/${areaPaths[area]}`}
+                href={localePath(locale, `/hobby/${areaPaths[area]}`)}
                 aria-current={area === active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-[22px] py-3 font-semibold",

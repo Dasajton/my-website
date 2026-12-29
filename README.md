@@ -22,6 +22,7 @@ Adresse liegt. Ohne die Angabe ist der Zwischenstand im Internet erreichbar.
 | E-Mail-Adresse und Profile | `data/site.ts` |
 | Porträt bei "Über mich" | Bild nach `public/images/`, dann `portrait` in `data/site.ts` |
 | Projektbilder | `public/images/projects/` und `data/images.ts`, die dunkle Variante für nachts als `night` |
+| Adressen je Sprache (`/de/projekte`, `/en/projects`) | `i18n/paths.ts`, Links im Code immer mit `localePath` |
 | Blogartikel | `content/blog/` und `public/images/blog/`, siehe unten |
 | Beiträge unter Hobby | `content/hobby/` und `public/images/hobby/`, siehe unten |
 | Mitlaufendes Menü | `components/site/floating-header.tsx`, Aussehen in `app/globals.css`, Block "Mitlaufendes Menü" |

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
 import { getPhoto, postPath, type Post } from "@/lib/posts";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ async function PostCard({ post, locale, wide }: PostCardProps) {
 
   return (
     <Link
-      href={`/${locale}${postPath(post.area, post.slug)}`}
+      href={localePath(locale, postPath(post.area, post.slug))}
       lang={post.contentLocale}
       className={cn("reveal lift block min-w-0", wide && "md:col-span-2")}
     >

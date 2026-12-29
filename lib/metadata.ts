@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localePath } from "@/i18n/paths";
 import { routing, type Locale } from "@/i18n/routing";
 
 type PageMetadataOptions = {
@@ -19,9 +20,9 @@ export function pageMetadata({
     title,
     description,
     alternates: {
-      canonical: `/${locale}${path}`,
+      canonical: localePath(locale, path),
       languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `/${l}${path}`])
+        routing.locales.map((l) => [l, localePath(l, path)])
       ),
     },
   };

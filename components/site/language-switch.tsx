@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localePath } from "@/i18n/paths";
 import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +43,7 @@ export function LanguageSwitch({ locale, path, label }: LanguageSwitchProps) {
               </span>
             ) : (
               <Link
-                href={`/${l}${path}`}
+                href={localePath(l, path)}
                 hrefLang={l}
                 lang={l}
                 scroll={false}

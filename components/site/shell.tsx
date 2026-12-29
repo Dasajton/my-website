@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Stars } from "@/components/scene/landscape";
 import { contact } from "@/data/site";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { FloatingHeader } from "./floating-header";
@@ -31,11 +32,11 @@ export async function Shell({
   const t = await getTranslations({ locale, namespace: "nav" });
 
   const navItems = [
-    { key: "portfolio", href: `/${locale}/projects` },
-    { key: "blog", href: `/${locale}/blog` },
-    { key: "hobby", href: `/${locale}/hobby` },
-    { key: "about", href: `/${locale}/ueber-mich` },
-    { key: "contact", href: `/${locale}/kontakt` },
+    { key: "portfolio", href: localePath(locale, "/projects") },
+    { key: "blog", href: localePath(locale, "/blog") },
+    { key: "hobby", href: localePath(locale, "/hobby") },
+    { key: "about", href: localePath(locale, "/ueber-mich") },
+    { key: "contact", href: localePath(locale, "/kontakt") },
   ] as const;
 
   return (
@@ -115,8 +116,8 @@ export async function Shell({
             </a>
           </div>
           <div className="flex flex-wrap gap-x-7 gap-y-3">
-            <Link href={`/${locale}/impressum`}>{t("impressum")}</Link>
-            <Link href={`/${locale}/privacy`}>{t("privacy")}</Link>
+            <Link href={localePath(locale, "/impressum")}>{t("impressum")}</Link>
+            <Link href={localePath(locale, "/privacy")}>{t("privacy")}</Link>
           </div>
         </div>
       </footer>

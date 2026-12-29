@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
 import { ProjectImage } from "./project-image";
 
@@ -17,7 +18,7 @@ export async function FinancePalCard({ locale, heading: Heading = "h3" }: CardPr
 
   return (
     <Link
-      href={`/${locale}/projects/financepal`}
+      href={localePath(locale, "/projects/financepal")}
       className="reveal lift zoom flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-sky-soft px-[clamp(24px,3vw,40px)] pt-10"
     >
       <div>
@@ -39,7 +40,7 @@ export async function KpiCard({ locale, heading: Heading = "h3" }: CardProps) {
 
   return (
     <Link
-      href={`/${locale}/projects/kpi-dashboard`}
+      href={localePath(locale, "/projects/kpi-dashboard")}
       className="reveal lift zoom flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-card bg-panel pt-10 pl-[clamp(24px,3vw,40px)] text-white"
     >
       <div className="pr-10">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/site";
-import { routing } from "@/i18n/routing";
+import { localePath } from "@/i18n/paths";
+import { routing, type Locale } from "@/i18n/routing";
 import { areaPaths, areas } from "@/data/hobby";
 import { getArticleSlugs } from "@/lib/blog";
 import { getPostSlugs, postPath } from "@/lib/posts";
@@ -20,11 +21,11 @@ const pages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entry = (locale: string, page: string) => ({
-    url: `${siteUrl}/${locale}${page}`,
+  const entry = (locale: Locale, page: string) => ({
+    url: siteUrl + localePath(locale, page),
     alternates: {
       languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${siteUrl}/${l}${page}`])
+        routing.locales.map((l) => [l, siteUrl + localePath(l, page)])
       ),
     },
   });

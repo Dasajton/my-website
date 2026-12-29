@@ -10,6 +10,7 @@ import { postComponents } from "@/components/posts/post-components";
 import { PostMeta } from "@/components/posts/post-meta";
 import { Shell } from "@/components/site/shell";
 import { areaPaths, areas } from "@/data/hobby";
+import { localePath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 import { getPageLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
@@ -70,7 +71,7 @@ export default async function PostPage({ params }: Props) {
           <Hills time="evening" className="bottom-[16%] h-[clamp(90px,14vw,180px)]" />
           <div className="absolute inset-x-0 bottom-0 h-[16%] bg-cream" />
           <div className="intro wrap relative flex flex-col items-start gap-4 pt-10">
-            <Link href={`/${locale}/hobby/${areaPaths[post.area]}`} className="text-link py-2">
+            <Link href={localePath(locale, `/hobby/${areaPaths[post.area]}`)} className="text-link py-2">
               {t(`${post.area}.back`)}
             </Link>
             <h1

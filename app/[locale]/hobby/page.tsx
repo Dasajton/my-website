@@ -5,6 +5,7 @@ import { Hills, Sun } from "@/components/scene/landscape";
 import { PainterScene, TrainingScene, TravelScene } from "@/components/scene/scenes";
 import { Shell } from "@/components/site/shell";
 import { areaPaths, areas, hasArt, hasTraining } from "@/data/hobby";
+import { localePath } from "@/i18n/paths";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { getPostSlugs } from "@/lib/posts";
@@ -95,7 +96,7 @@ export default async function HobbyPage({ params }: Props) {
           {areas.map((area) => (
             <AreaCard
               key={area}
-              href={`/${locale}/hobby/${areaPaths[area]}`}
+              href={localePath(locale, `/hobby/${areaPaths[area]}`)}
               scene={scenes[area]}
               title={t(`${area}.title`)}
               text={t(filled[area] ? `${area}.text` : `${area}.soon`)}

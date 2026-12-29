@@ -8,6 +8,7 @@ import { Lightbox } from "@/components/posts/lightbox";
 import { mdxComponents } from "@/components/site/mdx-components";
 import { PageHeader } from "@/components/site/page-header";
 import { Shell } from "@/components/site/shell";
+import { localePath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/blog";
 import { getPageLocale } from "@/lib/locale";
@@ -52,7 +53,7 @@ export default async function ArticlePage({ params }: Props) {
     <Shell locale={locale} path={`/blog/${slug}`} active="blog" footerClassName="bg-page">
       <article>
         <PageHeader>
-          <Link href={`/${locale}/blog`} className="text-link py-2">
+          <Link href={localePath(locale, "/blog")} className="text-link py-2">
             {t("back")}
           </Link>
           <h1

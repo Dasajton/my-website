@@ -8,6 +8,7 @@ import { Hills, Sun } from "@/components/scene/landscape";
 import { ContactSection } from "@/components/site/contact-section";
 import { Shell } from "@/components/site/shell";
 import { portrait } from "@/data/site";
+import { localePath } from "@/i18n/paths";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -106,7 +107,7 @@ export default async function AboutPage({ params }: Props) {
             </h2>
             <p className="max-w-[32em]">{t("blog.text")}</p>
             <Link
-              href={`/${locale}/blog`}
+              href={localePath(locale, "/blog")}
               className="mt-auto py-2 text-xl font-semibold underline underline-offset-[5px] hover:underline-offset-8 focus-visible:outline-white"
             >
               {t("blog.link")}
@@ -117,7 +118,7 @@ export default async function AboutPage({ params }: Props) {
               {t("evening.title")}
             </h2>
             <p className="max-w-[18em]">{t("evening.text")}</p>
-            <Link href={`/${locale}/hobby`} className="text-link mt-auto py-2 text-xl">
+            <Link href={localePath(locale, "/hobby")} className="text-link mt-auto py-2 text-xl">
               {t("evening.link")}
             </Link>
             <span aria-hidden="true" className="absolute -right-10 -bottom-14 -z-1 size-[210px] rounded-full bg-sun-evening" />

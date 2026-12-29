@@ -12,6 +12,7 @@ import { ButtonLink } from "@/components/site/button-link";
 import { ContactSection } from "@/components/site/contact-section";
 import { Shell } from "@/components/site/shell";
 import { contact, portrait, siteUrl } from "@/data/site";
+import { localePath } from "@/i18n/paths";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -99,7 +100,7 @@ export default async function HomePage({ params }: Props) {
               nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
             })}
           </p>
-          <ButtonLink href={`/${locale}/kontakt`}>{tContact("cta")}</ButtonLink>
+          <ButtonLink href={localePath(locale, "/kontakt")}>{tContact("cta")}</ButtonLink>
           <div className="relative mt-8 w-full max-w-[1040px] pr-[clamp(0px,7vw,90px)]">
             <ProjectImage
               locale={locale}
@@ -141,7 +142,7 @@ export default async function HomePage({ params }: Props) {
             <h2 id="arbeiten" className="heading-2">
               {t("work.title")}
             </h2>
-            <Link href={`/${locale}/projects`} className="text-link py-2 text-xl">
+            <Link href={localePath(locale, "/projects")} className="text-link py-2 text-xl">
               {t("work.all")}
             </Link>
           </div>
@@ -218,7 +219,7 @@ export default async function HomePage({ params }: Props) {
               <h2 className="heading-2">{t("about.title")}</h2>
               <p className="max-w-[34em]">{t("about.work")}</p>
               <p className="max-w-[34em]">{t("about.training")}</p>
-              <Link href={`/${locale}/ueber-mich`} className="text-link self-start py-2">
+              <Link href={localePath(locale, "/ueber-mich")} className="text-link self-start py-2">
                 {t("about.link")}
               </Link>
             </div>
@@ -245,7 +246,7 @@ export default async function HomePage({ params }: Props) {
               {t("evening.title")}
             </h2>
             <p className="max-w-[24em] text-[21px]">{t("evening.text")}</p>
-            <Link href={`/${locale}/hobby`} className="text-link py-2 text-xl">
+            <Link href={localePath(locale, "/hobby")} className="text-link py-2 text-xl">
               {t("evening.link")}
             </Link>
           </div>

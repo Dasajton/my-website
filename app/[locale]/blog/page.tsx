@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Screens } from "@/components/blog/screens";
 import { PageHeader } from "@/components/site/page-header";
 import { Shell } from "@/components/site/shell";
+import { localePath } from "@/i18n/paths";
 import { formatDate, getArticles } from "@/lib/blog";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
@@ -33,7 +34,7 @@ export default async function BlogPage({ params }: Props) {
           {getArticles(locale).map((article) => (
             <li key={article.slug}>
               <Link
-                href={`/${locale}${path}/${article.slug}`}
+                href={localePath(locale, `${path}/${article.slug}`)}
                 lang={article.contentLocale}
                 className="reveal lift grid items-center gap-x-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
               >

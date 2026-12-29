@@ -6,6 +6,7 @@ import { ProjectImage } from "@/components/projects/project-image";
 import { Hills, Sun } from "@/components/scene/landscape";
 import { ContactSection } from "@/components/site/contact-section";
 import { Shell } from "@/components/site/shell";
+import { localePath } from "@/i18n/paths";
 import { getPageLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { externalProps } from "@/lib/external-link";
@@ -45,7 +46,7 @@ export default async function PortfolioPage({ params }: Props) {
       <div className="bg-page">
         <section aria-label={t("listLabel")} className="wrap grid gap-6 pt-4 pb-24">
           <Link
-            href={`/${locale}/projects/financepal`}
+            href={localePath(locale, "/projects/financepal")}
             className="reveal lift zoom grid items-center overflow-hidden rounded-card bg-sky-soft lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
           >
             <div className="flex flex-col gap-3.5 p-[clamp(28px,5vw,64px)]">
