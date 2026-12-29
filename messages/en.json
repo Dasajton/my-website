@@ -93,7 +93,8 @@
       "consulting": "I also advise customers who need new features for their ERP or CRM, and I have experience selling mobile phone contracts over the phone. So I listen first, then explain things in a way people understand.",
       "training": "I live in Schalksmühle, Germany, and I'm training as a software developer (Fachinformatiker), finishing in summer 2027. I'm already taking on projects.",
       "portraitAlt": "David Sajitz",
-      "sceneAlt": "Drawing of a person working on a laptop at a desk"
+      "sceneAlt": "Drawing of a person working on a laptop at a desk",
+      "link": "More about me"
     },
     "contactTitle": "What costs you time?",
     "evening": {
@@ -101,6 +102,113 @@
       "text": "That's when I practise handstands, and in 2027 I'm taking up painting.",
       "link": "See my hobbies",
       "figureAlt": "Figure in a handstand in front of the setting sun"
+    }
+  },
+  "aboutPage": {
+    "metaTitle": "About me",
+    "metaDescription": "Who David Sajitz is: a software developer in training from Schalksmühle, Germany, his path, his tools and how he works with AI.",
+    "title": "I'm David.",
+    "text": "I'm 32, live in Schalksmühle, Germany, and build software. At work during the day, on my own ideas after that.",
+    "path": {
+      "title": "My path",
+      "sceneAlt": "Figure with a backpack hiking up a slope with a flag at the top",
+      "course": {
+        "date": "Before that",
+        "title": "Digital Career Institute",
+        "text": "My final project is a small 3D game in the browser. I taught myself Three.js for it."
+      },
+      "training": {
+        "date": "September 2024",
+        "title": "Apprenticeship",
+        "text": "I start training as a software developer (Fachinformatiker). Without vocational school, so I teach myself the material."
+      },
+      "apps": {
+        "date": "2026",
+        "title": "My own apps",
+        "text": "After work I build FinancePal, the KPI dashboard and the AP2 trainer."
+      },
+      "degree": {
+        "date": "Summer 2027",
+        "title": "Qualification",
+        "text": "I sit the written exam in spring and finish in summer. I'm already taking on projects."
+      }
+    },
+    "day": {
+      "title": "What I do during the day"
+    },
+    "tools": {
+      "title": "What I work with",
+      "work": {
+        "title": "At work",
+        "text": "C# and .NET, Angular, React, SQL Server"
+      },
+      "private": {
+        "title": "On my own projects",
+        "text": "Next.js, TypeScript, Python, PostgreSQL, Supabase"
+      },
+      "languages": {
+        "title": "Languages",
+        "text": "Fluent German, English at C1 level"
+      }
+    },
+    "more": {
+      "label": "More about me"
+    },
+    "ai": {
+      "title": "AI writes much of the code. I answer for it.",
+      "text": "I plan, decide what gets built and check the result. My study app shows what that looks like.",
+      "link": "Read the article"
+    },
+    "evening": {
+      "title": "After work",
+      "text": "Handstands, yoga and, from 2027, paint.",
+      "link": "See my hobbies",
+      "figureAlt": "Figure in the yoga tree pose in front of the setting sun"
+    },
+    "contactTitle": "And who are you?"
+  },
+  "contactPage": {
+    "metaTitle": "Contact",
+    "metaDescription": "Write to David Sajitz about websites, web apps, automation or something else. Two sentences are enough to get going.",
+    "title": "Write to me.",
+    "text": "Two sentences are enough to get going. I'll ask about the rest.",
+    "form": {
+      "title": "Your message",
+      "topic": "What is it about?",
+      "topics": {
+        "website": "Website",
+        "webapp": "Web app",
+        "automation": "Automation",
+        "other": "Something else"
+      },
+      "message": "What costs you time?",
+      "placeholder": "For example: every week we retype orders from emails into a spreadsheet.",
+      "name": "Your name",
+      "submit": "Open email",
+      "copy": "Copy text",
+      "copied": "Copied",
+      "subject": "Request",
+      "note": "Your email app opens with the finished text. Nothing is sent until you press send there. This page doesn't store anything."
+    },
+    "direct": {
+      "title": "Rather write directly?",
+      "copy": "Copy address",
+      "linkedin": "Or message me on <link>LinkedIn</link>."
+    },
+    "next": {
+      "title": "What happens next",
+      "read": {
+        "title": "I read it myself",
+        "text": "Your message goes straight to my inbox."
+      },
+      "ask": {
+        "title": "I ask questions",
+        "text": "Until I understand what annoys you."
+      },
+      "answer": {
+        "title": "You get an honest answer",
+        "text": "Even if I'm not the right person for it."
+      }
     }
   },
   "portfolio": {

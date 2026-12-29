@@ -10,8 +10,13 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:locale(de|en)/about",
-        destination: "/:locale#ueber-mich",
-        permanent: false,
+        destination: "/:locale/ueber-mich",
+        permanent: true,
+      },
+      {
+        source: "/:locale(de|en)/contact",
+        destination: "/:locale/kontakt",
+        permanent: true,
       },
       {
         source: "/:locale(de|en)/projects/physique-tracker",

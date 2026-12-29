@@ -99,7 +99,7 @@ export default async function HomePage({ params }: Props) {
               nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
             })}
           </p>
-          <ButtonLink href="#kontakt">{tContact("cta")}</ButtonLink>
+          <ButtonLink href={`/${locale}/kontakt`}>{tContact("cta")}</ButtonLink>
           <div className="relative mt-8 w-full max-w-[1040px] pr-[clamp(0px,7vw,90px)]">
             <ProjectImage
               locale={locale}
@@ -218,7 +218,9 @@ export default async function HomePage({ params }: Props) {
               <h2 className="heading-2">{t("about.title")}</h2>
               <p className="max-w-[34em]">{t("about.training")}</p>
               <p className="max-w-[34em]">{t("about.work")}</p>
-              <p className="max-w-[34em]">{t("about.consulting")}</p>
+              <Link href={`/${locale}/ueber-mich`} className="text-link self-start py-2">
+                {t("about.link")}
+              </Link>
             </div>
           </div>
         </section>

@@ -13,6 +13,8 @@ const pages = [
   "/blog",
   "/hobby",
   ...areas.map((area) => `/hobby/${areaPaths[area]}`),
+  "/ueber-mich",
+  "/kontakt",
   "/impressum",
   "/privacy",
 ];

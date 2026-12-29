@@ -32,7 +32,7 @@ export async function ContactSection({
       <div className="reveal wrap flex flex-col items-center gap-[22px] pt-[88px] pb-[104px] text-center">
         <h2 className="heading-1 text-[clamp(42px,6.4vw,82px)]">{title}</h2>
         <p className="text-[22px]">{t("text")}</p>
-        <ButtonLink href={mailto}>{t("cta")}</ButtonLink>
+        <ButtonLink href={`/${locale}/kontakt`}>{t("cta")}</ButtonLink>
         <p className="text-base">
           {t.rich("address", {
             mail: () => (

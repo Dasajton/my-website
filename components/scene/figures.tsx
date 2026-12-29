@@ -90,7 +90,21 @@ const hiker = (
   </>
 );
 
-export const figures = { handstand, wall, tuck, tree, painter, painterBlank, hiker };
+const desk = (
+  <>
+    <path d="M212 248 H362" stroke={INK} strokeWidth="12" />
+    <path d="M232 250 L224 346 M342 250 L350 346" stroke={INK} strokeWidth="10" />
+    <path d="M262 236 H306 L326 184" stroke={INK} strokeWidth="9" />
+    <path d="M92 292 H152 M122 292 V346" stroke={INK} strokeWidth="10" />
+    <Leg hip={[126, 268]} knee={[190, 272]} foot={[187, 339]} size={0.8} />
+    <path d="M187 340 H204" stroke={INK} strokeWidth="14" />
+    <Torso chest={[132, 188]} hip={[124, 244]} size={0.66} />
+    <Head at={[142, 122]} r={23} />
+    <Arm shoulder={[134, 190]} elbow={[178, 234]} hand={[256, 226]} size={0.82} />
+  </>
+);
+
+export const figures = { handstand, wall, tuck, tree, painter, painterBlank, hiker, desk };
 
 const viewBoxes: Record<keyof typeof figures, string> = {
   handstand: "0 0 300 441",
@@ -100,6 +114,7 @@ const viewBoxes: Record<keyof typeof figures, string> = {
   painter: "60 70 460 372",
   painterBlank: "60 70 460 372",
   hiker: "20 80 280 361",
+  desk: "80 90 290 262",
 };
 
 type FigureProps = {

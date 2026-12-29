@@ -93,7 +93,8 @@
       "consulting": "Dazu berate ich Kunden, die neue Funktionen für ihr ERP oder CRM brauchen, und bringe Erfahrung im Telefonvertrieb für Mobilfunk mit. Ich höre also erst zu und erkläre dann so, dass man es versteht.",
       "training": "Ich wohne in Schalksmühle und mache eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung, Abschluss im Sommer 2027. Aufträge nehme ich schon jetzt an.",
       "portraitAlt": "David Sajitz",
-      "sceneAlt": "Gezeichnete Figur, die am Schreibtisch am Laptop arbeitet"
+      "sceneAlt": "Gezeichnete Figur, die am Schreibtisch am Laptop arbeitet",
+      "link": "Mehr über mich"
     },
     "contactTitle": "Was kostet dich Zeit?",
     "evening": {
@@ -101,6 +102,113 @@
       "text": "Da übe ich den Handstand und fange 2027 mit dem Malen an.",
       "link": "Hobby ansehen",
       "figureAlt": "Figur im Handstand vor der Abendsonne"
+    }
+  },
+  "aboutPage": {
+    "metaTitle": "Über mich",
+    "metaDescription": "Wer David Sajitz ist: Softwareentwickler in Ausbildung aus Schalksmühle, sein Weg, seine Werkzeuge und wie er mit KI arbeitet.",
+    "title": "Ich bin David.",
+    "text": "Ich bin 32, wohne in Schalksmühle und baue Software. Tagsüber im Betrieb, danach an meinen eigenen Ideen.",
+    "path": {
+      "title": "Mein Weg",
+      "sceneAlt": "Figur mit Rucksack wandert einen Hang hinauf, oben steht eine Fahne",
+      "course": {
+        "date": "Davor",
+        "title": "Digital Career Institute",
+        "text": "Mein Abschlussprojekt ist ein kleines 3D-Spiel im Browser. Three.js habe ich mir dafür selbst beigebracht."
+      },
+      "training": {
+        "date": "September 2024",
+        "title": "Ausbildung",
+        "text": "Ich fange als Fachinformatiker für Anwendungsentwicklung an. Ohne Berufsschule, den Stoff bringe ich mir selbst bei."
+      },
+      "apps": {
+        "date": "2026",
+        "title": "Eigene Apps",
+        "text": "Nach der Arbeit entstehen FinancePal, das KPI-Dashboard und der AP2-Trainer."
+      },
+      "degree": {
+        "date": "Sommer 2027",
+        "title": "Abschluss",
+        "text": "Im Frühjahr schreibe ich die Prüfung, im Sommer bin ich fertig. Aufträge nehme ich schon jetzt an."
+      }
+    },
+    "day": {
+      "title": "Was ich tagsüber mache"
+    },
+    "tools": {
+      "title": "Womit ich arbeite",
+      "work": {
+        "title": "Im Betrieb",
+        "text": "C# und .NET, Angular, React, SQL Server"
+      },
+      "private": {
+        "title": "Bei eigenen Projekten",
+        "text": "Next.js, TypeScript, Python, PostgreSQL, Supabase"
+      },
+      "languages": {
+        "title": "Sprachen",
+        "text": "Deutsch fließend, Englisch auf C1-Niveau"
+      }
+    },
+    "more": {
+      "label": "Mehr über mich"
+    },
+    "ai": {
+      "title": "Viel Code schreibt die KI. Den Kopf hinhalten muss ich.",
+      "text": "Ich plane, entscheide, was gebaut wird, und prüfe das Ergebnis. Wie das aussieht, kannst du an meiner Lern-App nachlesen.",
+      "link": "Zum Artikel"
+    },
+    "evening": {
+      "title": "Nach Feierabend",
+      "text": "Handstand, Yoga und ab 2027 auch Farbe.",
+      "link": "Hobby ansehen",
+      "figureAlt": "Figur in der Yoga-Haltung Baum vor der Abendsonne"
+    },
+    "contactTitle": "Und wer bist du?"
+  },
+  "contactPage": {
+    "metaTitle": "Kontakt",
+    "metaDescription": "Schreib David Sajitz: Websites, Web-Apps, Automatisierung oder etwas anderes. Zwei Sätze reichen für den Anfang.",
+    "title": "Schreib mir.",
+    "text": "Zwei Sätze reichen für den Anfang. Was fehlt, frage ich dich.",
+    "form": {
+      "title": "Deine Nachricht",
+      "topic": "Worum geht es?",
+      "topics": {
+        "website": "Website",
+        "webapp": "Web-App",
+        "automation": "Automatisierung",
+        "other": "Etwas anderes"
+      },
+      "message": "Was kostet dich Zeit?",
+      "placeholder": "Zum Beispiel: Jede Woche tippen wir Bestellungen aus E-Mails in eine Excel-Liste.",
+      "name": "Dein Name",
+      "submit": "E-Mail öffnen",
+      "copy": "Text kopieren",
+      "copied": "Kopiert",
+      "subject": "Anfrage",
+      "note": "Dein Mailprogramm öffnet sich mit dem fertigen Text. Abgeschickt wird erst, wenn du dort auf Senden klickst. Auf dieser Seite wird nichts gespeichert."
+    },
+    "direct": {
+      "title": "Lieber direkt?",
+      "copy": "Adresse kopieren",
+      "linkedin": "Oder schreib mir auf <link>LinkedIn</link>."
+    },
+    "next": {
+      "title": "So geht es weiter",
+      "read": {
+        "title": "Ich lese es selbst",
+        "text": "Deine Nachricht landet direkt in meinem Postfach."
+      },
+      "ask": {
+        "title": "Ich frage nach",
+        "text": "So lange, bis ich verstanden habe, was dich nervt."
+      },
+      "answer": {
+        "title": "Du bekommst eine ehrliche Antwort",
+        "text": "Auch dann, wenn ich nicht der Richtige dafür bin."
+      }
     }
   },
   "portfolio": {

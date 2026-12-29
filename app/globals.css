@@ -28,6 +28,10 @@
   --color-orbit: #c7defb;
   --color-sun-day: rgb(255 255 255 / 0.75);
   --color-sun-desk: #ffffff;
+  --color-sun-path: #ffd58f;
+  --color-canvas-plane: #ffffff;
+  --color-field: #ffffff;
+  --color-field-edge: #7f93b8;
   --color-hill-day-back: #b4d5fd;
   --color-hill-day-mid: #d3e6ff;
   --color-mountain: #d99aa6;
@@ -91,6 +95,10 @@
   --color-frame: #3a5393;
   --color-orbit: #3a5393;
   --color-sun-desk: #f4ecd6;
+  --color-sun-path: #f4ecd6;
+  --color-canvas-plane: #a9b9e0;
+  --color-field: #0f1a38;
+  --color-field-edge: #6d86c4;
   --color-hill-day-back: #2a4280;
   --color-hill-day-mid: #1b2c5a;
   --color-mountain: #573361;
@@ -737,6 +745,9 @@ html:has(dialog[open]) {
   .intro > :nth-child(n + 4) {
     --order: 3;
   }
+  .plane {
+    animation: plane 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
   .sun-rise {
     animation: sun-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
@@ -816,6 +827,14 @@ html:has(dialog[open]) {
   from {
     opacity: 0;
     translate: 0 16px;
+  }
+}
+
+@keyframes plane {
+  from {
+    opacity: 0;
+    translate: -150px 90px;
+    rotate: 9deg;
   }
 }
 
