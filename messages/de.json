@@ -115,12 +115,12 @@
       "course": {
         "date": "Davor",
         "title": "Digital Career Institute",
-        "text": "Mein Abschlussprojekt ist ein kleines 3D-Spiel im Browser. Three.js habe ich mir dafür selbst beigebracht."
+        "text": "Weiterbildung zum Web- und Softwareentwickler. Dort war ich auch Tutor für deutsch- und englischsprachige Schüler."
       },
       "training": {
         "date": "September 2024",
         "title": "Ausbildung",
-        "text": "Ich fange als Fachinformatiker für Anwendungsentwicklung an. Ohne Berufsschule, den Stoff bringe ich mir selbst bei."
+        "text": "Fachinformatiker für Anwendungsentwicklung bei einem ERP-Hersteller. Dort dreht sich alles um die Logik hinter Geschäftsprozessen und um Business Intelligence."
       },
       "apps": {
         "date": "Seit 2026",
@@ -144,7 +144,7 @@
       },
       "private": {
         "title": "Bei eigenen Projekten",
-        "text": "Next.js, TypeScript, Python, PostgreSQL, Supabase"
+        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase"
       },
       "languages": {
         "title": "Sprachen",

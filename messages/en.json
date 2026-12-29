@@ -115,12 +115,12 @@
       "course": {
         "date": "Before that",
         "title": "Digital Career Institute",
-        "text": "My final project is a small 3D game in the browser. I taught myself Three.js for it."
+        "text": "Training as a web and software developer. I also tutored German- and English-speaking students there."
       },
       "training": {
         "date": "September 2024",
         "title": "Apprenticeship",
-        "text": "I start training as a software developer (Fachinformatiker). Without vocational school, so I teach myself the material."
+        "text": "Training as a software developer (Fachinformatiker) at an ERP vendor. It's all about the logic behind business processes, and business intelligence."
       },
       "apps": {
         "date": "Since 2026",
@@ -144,7 +144,7 @@
       },
       "private": {
         "title": "On my own projects",
-        "text": "Next.js, TypeScript, Python, PostgreSQL, Supabase"
+        "text": "Next.js, React Native, TypeScript, Python, PostgreSQL, Supabase"
       },
       "languages": {
         "title": "Languages",
